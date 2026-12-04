@@ -81,8 +81,16 @@ const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
     version: "1.0.0", date: "January 1, 2026", isoDate: "2026-01-01", source: "curated",
     items: [
-      { tag: "feature", title: "HelloGrowthCRM Launch", description: "Initial release with core CRM, AI lead scoring, built-in dialer, and analytics dashboard." },
-      { tag: "infra", title: "SOC 2 Type II Attestation", description: "Achieved SOC 2 Type II attestation for enterprise-grade security." },
+      {
+        tag: "feature",
+        title: "HelloGrowthCRM Launch",
+        description: "Initial release with core CRM, AI lead scoring, built-in dialer, and analytics dashboard.",
+      },
+      {
+        tag: "infra",
+        title: "SOC 2 Compliance",
+        description: "SOC 2 work was announced with this release; this server does not verify its status. Ask the company for security documentation.",
+      },
     ],
   },
 ];

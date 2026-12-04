@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { defineTool, ok } from "./tool-types.js";
 import { COUNTRY_PRICING, MANAGED_REVOPS, SYNCED_AT } from "../data/website-mirror.js";
+import { LIVE_INTEGRATION_COUNT } from "./integrations.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Pricing data — mirrored from hellocrmwebsite pricing-constants.ts (THE
@@ -84,7 +85,7 @@ const GLOBAL_PLANS = [
     popular: true,
     features: [
       "Everything in Free, PLUS:",
-      "Unlimited leads, contacts & deals on one visual pipeline",
+      "Unlimited leads, contacts & deals",
       "AI lead scoring & enrichment",
       "Built-in dialer with call tracking & recording",
       "Bulk WhatsApp broadcasts & SMS campaigns",
@@ -126,8 +127,8 @@ const GLOBAL_PLANS = [
       "Audit trails, compliance reporting & full activity audit",
       "White-label customer portal & custom agents",
       "SLA policies, approval flows & multi-currency commerce",
-      "Unlimited exports + scheduled reports",
-      "All 200+ integrations + custom integration support",
+      "Unlimited exports",
+      `All ${LIVE_INTEGRATION_COUNT} live integrations + custom integration support`,
       "Managed RevOps included — dedicated RevOps Specialists run your pipeline (Growth Engine + RevOps Partner tiers)",
       "Custom training (up to 4 sessions/year)",
       "Priority phone support",
@@ -223,7 +224,7 @@ const INDIA_PLANS = [
       "Audit trails, compliance reporting & full activity audit",
       "White-label customer portal & custom agents",
       "SLA policies, approval flows & multi-currency commerce",
-      "Unlimited exports + scheduled reports",
+      "Unlimited exports",
       "Test cases for SaaS / QA teams",
       "All 200+ integrations + custom integration support",
       "Custom training (up to 4 sessions/year)",
