@@ -165,6 +165,9 @@ import {
   solutionsGetManagedRevops,
 } from "./solutions.js";
 
+// ── Site-wide page index ─────────────────────────────────────────────────────
+import { siteGetPageIndex, siteListPages } from "./site-pages.js";
+
 import type { RegisteredTool } from "./tool-types.js";
 import { applyToolAnnotations } from "./annotations.js";
 import { applyToolTitles } from "./titles.js";
@@ -313,6 +316,10 @@ export const tools: RegisteredTool[] = [
   // Solutions (WhatsApp use cases, Managed RevOps)
   solutionsListWhatsappUseCases,
   solutionsGetManagedRevops,
+
+  // Site-wide page index
+  siteGetPageIndex,
+  siteListPages,
 ];
 
 // Attach MCP annotations (readOnlyHint / destructiveHint / idempotentHint /

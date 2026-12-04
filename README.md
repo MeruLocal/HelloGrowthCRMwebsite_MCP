@@ -252,7 +252,7 @@ of the website source files (see [`WEBSITE_DATA_TOOLS.md`](WEBSITE_DATA_TOOLS.md
 | Company (2) | `company_get_profile`, `company_get_contacts` |
 | SEO (5) | `seo_get_site_config`, `seo_get_hreflang`, `seo_get_canonical`, `seo_get_sitemaps`, `seo_get_schema` |
 | Products (2) | `products_list`, `product_get` |
-| Integrations (3) | `integrations_list`, `integrations_get`, `integrations_list_categories` — 630-entry catalog, 116 categories |
+| Integrations (3) | `integrations_list`, `integrations_get`, `integrations_list_categories` — 200+ live integrations across 115 categories; 592-entry catalog, each marked live / backend-ready / scaffolded |
 | AI Agents / Agentic AI (4) | `agents_list`, `agents_get`, `agents_get_autonomy_levels`, `agents_list_comparisons` — 12 agents, autonomy matrix, 4 vs-competitor pages |
 | Glossary (2) | `glossary_list_terms`, `glossary_get_term` — 58 terms |
 | Templates (2) | `templates_list`, `templates_get` — 42 templates in 7 categories |

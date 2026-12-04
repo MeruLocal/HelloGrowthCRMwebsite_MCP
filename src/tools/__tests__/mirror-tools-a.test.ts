@@ -257,20 +257,23 @@ describe("glossary tools", () => {
 describe("guides tools", () => {
   it("guides_list returns guides with category labels", async () => {
     const { json } = await run(guidesList);
+    const featureGuides = json.feature_guides as { slug: string; category_label: string }[];
+    const editorialGuides = json.editorial_guides as { slug: string }[];
     expect(json.total).toBe(json.filtered_count);
+    expect(json.total as number).toBeGreaterThanOrEqual(32);
     const cats = json.categories as { slug: string; label: string }[];
     expect(cats.length).toBe(7);
-    const guides = json.guides as { slug: string; category_label: string }[];
-    expect(guides.some((g) => g.slug === "contact-management")).toBe(true);
-    expect(guides.every((g) => typeof g.category_label === "string")).toBe(true);
+    expect(featureGuides.some((g) => g.slug === "contact-management")).toBe(true);
+    expect(featureGuides.every((g) => typeof g.category_label === "string")).toBe(true);
+    expect(editorialGuides.length).toBeGreaterThan(0);
   });
 
   it("guides_list filters by keyword across name and category label", async () => {
     const byName = await run(guidesList, { search: "dialer" });
-    expect((byName.json.guides as unknown[]).length).toBeGreaterThan(0);
+    expect((byName.json.feature_guides as unknown[]).length).toBeGreaterThan(0);
     expect(byName.json.filtered_count as number).toBeLessThan(byName.json.total as number);
     const byCategory = await run(guidesList, { search: "AI-Powered" });
-    expect((byCategory.json.guides as unknown[]).length).toBeGreaterThan(0);
+    expect((byCategory.json.feature_guides as unknown[]).length).toBeGreaterThan(0);
   });
 
   it("guides_get resolves a known slug with deep-dive URL", async () => {

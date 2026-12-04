@@ -1,33 +1,45 @@
 import { z } from "zod";
 import { defineTool, ok } from "./tool-types.js";
 import { COUNTRY_PRICING, MANAGED_REVOPS, SYNCED_AT } from "../data/website-mirror.js";
-// The integration figure is DERIVED from the mirrored catalog rows (see
-// src/tools/integrations.ts). Typing a digit here is how "630+ integrations"
-// survived three months inside a plan feature bullet after the website
-// retired the number — 630 counts 371 scaffolded rows that are not built.
-import { LIVE_INTEGRATION_COUNT, INTEGRATION_CATEGORY_COUNT } from "./integrations.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Pricing data — sourced from hellocrmwebsite/src/lib/pricing-usa-data.ts,
-// pricing-india-data.ts and managed-revops-content.ts (synced 2026-08-06)
-//
-// REWRITTEN 2026-08-06. The previous GLOBAL_PLANS was a full plan generation
-// behind the website and was quoting plans that no longer exist:
-//
-//   • "Professional" was renamed to "Growth" and its monthly rate moved
-//     $12 → $13. AI credits were 2,500/user/mo, not 50,000.
-//     Founder set USD monthly Growth back to $12 on 2026-10-15 (USD annual $10 unchanged).
-//   • The Free tier caps tightened: 150 leads / 20 accounts / 100 tasks /
-//     2 templates (this file claimed 200 / 50 / 500 / 5).
-//   • "Growth Engine" and "RevOps Partner" are NOT CRM plan tiers. They are
-//     Managed RevOps service retainers — Growth lists the service as an add-on
-//     and Enterprise bundles it. They are exposed by pricing_get_managed_revops
-//     below, at their current prices ($1,499 / $3,999, not $1,500 / $4,000).
-//     The prices themselves were close to right; listing them as per-seat CRM
-//     tiers is what made them misleading.
-//   • "Enterprise" (custom pricing) was missing entirely from the global ladder.
+// Pricing data — mirrored from hellocrmwebsite pricing-constants.ts (THE
+// canonical per-seat list prices), pricing-usa-data.ts, pricing-india-data.ts,
+// free-plan.ts and managed-revops-content.ts. Synced 2026-12-04 @ 6eb729a73.
 //
 // The live ladder in every market is: Free Forever → Growth → Enterprise.
+//
+// REPRICED 2026-12-04. What this file was telling clients, and why it was wrong:
+//
+//   • Growth annual was "$10/user/month (billed annually)". Founder decision
+//     D-EXP-62 (2026-11-12) made the USD annual price USD 100 per user per
+//     YEAR. pricing-constants.ts is explicit that no monthly equivalent of it
+//     may be published and that the $10 figure is retired.
+//
+//   • India monthly was ₹1,099. That rate matched no Razorpay plan and no GST
+//     arithmetic. The real figure is ₹899/user/mo on BOTH billing modes, always
+//     stated "+ 18% GST" (the app's live GST mode is `gst_added`, so a seat
+//     bills at ₹1,060.82/mo). The FAQ also claimed India prices INCLUDE GST —
+//     the exact opposite of how the website is required to present them.
+//
+//   • "630+ integrations across 116 categories" was the raw catalog length,
+//     392 entries of which are scaffolded and not built. The published figure
+//     is the live count: 200+ across 115 categories.
+//
+//   • "Unlimited users" was never a plan term; the website says "No seat
+//     minimums — add users anytime".
+//
+//   • The Free tier claimed 20 accounts, 2 email templates and 3 custom
+//     fields. The website removed all three numbers (free-plan.ts states only
+//     confirmed figures: 1 user, 150 leads, 100 tasks, 1 pipeline).
+//
+//   • "SLA-backed 99.9% uptime" is gone: no uptime measurement source is
+//     wired up, so the figure is unprovable in diligence (website rule CL-13).
+//
+//   • Managed RevOps retainers are $1,500 / $4,000, not $1,499 / $3,999. They
+//     are NOT CRM plan tiers — they are flat monthly service retainers, listed
+//     as an add-on on Growth and bundled with Enterprise, and are exposed by
+//     pricing_get_managed_revops below.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const GLOBAL_PLANS = [
@@ -36,44 +48,43 @@ const GLOBAL_PLANS = [
     slug: "free",
     price_annual: "$0",
     price_monthly: "$0",
-    billing: "Free forever · No credit card · 1 user · 150 leads · Never expires",
+    billing: "Free forever · No credit card · 1 user · 150 leads",
     best_for: "Our default starter — not a trial",
     ai_credits: "50 total",
-    limits: { users: 1, leads: 150, accounts: 20, pipelines: 1, tasks: 100 },
+    // Accounts carry no published cap — the website states only the four
+    // figures the product enforces.
+    limits: { users: 1, leads: 150, pipelines: 1, tasks: 100 },
     features: [
       "Lead & Contact Management (150 leads/contacts cap)",
-      "Accounts (20 cap) + 1 deal pipeline",
+      "Accounts + 1 pipeline",
       "Pipeline Management (Kanban)",
       "Task Board (100 tasks, Kanban only)",
       "Basic activity logging",
-      "2 Basic Email Templates",
-      "3 Custom Fields",
+      "Basic Email Templates",
+      "Custom Fields",
       "WhatsApp click-to-chat only (no API-backed inbox)",
-      "AI Writing Assistant (capped, 5 uses/month)",
-      "AI Chatbot — 1 conversation/month",
+      "AI Writing Assistant (small monthly allowance)",
       "Mobile dashboard (read-only)",
       "30-day analytics",
-      "1 Growth Audit included",
       "Community support",
       "\"Powered by HelloGrowthCRM\" branding shown",
     ],
-    cta_url: "https://app.hellogrowthcrm.com/signup",
+    cta_url: "https://app.hellogrowthcrm.com/signup?utm_source=website&utm_medium=cta&utm_campaign=start_free&utm_content=pricing-usa-1",
   },
   {
     name: "Growth",
     slug: "growth",
-    price_annual: "$10/user/month (billed annually)",
-    // $12 per HG-004 (2026-08-12, pricing-constants.ts in hellocrmwebsite) —
-    // the canonical decision postdates this file's 8/6 rewrite which had $13.
+    // A PER-YEAR price. Never publish a derived monthly equivalent of it.
+    price_annual: "USD 100/user/year, billed annually",
     price_monthly: "$12/user/month",
-    billing: "Per-user pricing · Annual or monthly billing · 14-day free trial",
-    best_for: "Growing sales teams outside India (US, UK, Canada, Australia, UAE, Singapore, New Zealand)",
+    billing: "Annual billing · No seat minimums — add users anytime · 14-day free trial",
+    best_for: "Growing US sales teams",
     ai_credits: "2,500 per user/month",
     limits: { leads: "Unlimited", accounts: "Unlimited", pipelines: "Unlimited", tasks: "Unlimited" },
     popular: true,
     features: [
       "Everything in Free, PLUS:",
-      "Unlimited leads, contacts & deals with unlimited pipelines",
+      "Unlimited leads, contacts & deals on one visual pipeline",
       "AI lead scoring & enrichment",
       "Built-in dialer with call tracking & recording",
       "Bulk WhatsApp broadcasts & SMS campaigns",
@@ -85,17 +96,17 @@ const GLOBAL_PLANS = [
       "Products, proposals, invoices, expenses & revenue tracking",
       "Customer portal, referrals, references & landing pages",
       "Tickets + knowledge base",
-      `API access & all ${LIVE_INTEGRATION_COUNT} live integrations across ${INTEGRATION_CATEGORY_COUNT} categories`,
+      "API access & all 200+ integrations",
       "Custom fields, modules, pipeline stages & workflows",
       "Territory & team management with map view",
       "AI-assisted sales forecasting",
       "Role-based access control",
       "Priority support + dedicated onboarding",
-      "Managed RevOps add-on available — our specialists run your pipeline (from $1,499/mo flat)",
+      "Managed RevOps add-on available — our specialists run your pipeline (from $1,500/mo flat)",
       "2,500 AI credits/user/month",
     ],
     guarantees: ["14-day free trial", "14-day money-back guarantee on annual plans (7-day on monthly renewals)"],
-    cta_url: "https://app.hellogrowthcrm.com/signup",
+    cta_url: "https://app.hellogrowthcrm.com/signup?utm_source=website&utm_medium=cta&utm_campaign=start_free&utm_content=pricing-usa-2",
   },
   {
     name: "Enterprise",
@@ -103,7 +114,7 @@ const GLOBAL_PLANS = [
     price_annual: "Talk to us — custom pricing",
     price_monthly: "Annual contract · Custom pricing",
     billing: "Annual contract · Custom per-company pricing",
-    best_for: "Large enterprises outside India with complex needs",
+    best_for: "Large US enterprises",
     ai_credits: "10,000 per user/month + 3-month rollover",
     limits: { leads: "Unlimited", accounts: "Unlimited", pipelines: "Unlimited", tasks: "Unlimited" },
     features: [
@@ -116,17 +127,16 @@ const GLOBAL_PLANS = [
       "White-label customer portal & custom agents",
       "SLA policies, approval flows & multi-currency commerce",
       "Unlimited exports + scheduled reports",
-      `All ${LIVE_INTEGRATION_COUNT} live integrations + custom integration support`,
+      "All 200+ integrations + custom integration support",
       "Managed RevOps included — dedicated RevOps Specialists run your pipeline (Growth Engine + RevOps Partner tiers)",
       "Custom training (up to 4 sessions/year)",
-      "SLA-backed 99.9% uptime",
       "Priority phone support",
       "Custom API rate limits",
       "Data migration & onboarding support",
       "10,000 AI credits/user/month + 3-month rollover",
     ],
     cta_url:
-      "https://app.hellogrowthcrm.com/book/hellogrowthcrm-app-free-demo?token=77396889-c602-4e59-be14-d16f8663e5ba",
+      "https://app.hellogrowthcrm.com/book/hellogrowthcrm-app-free-demo-2?token=68e22243-ee8b-4c63-9371-9e52d45ef48f&utm_source=website&utm_medium=cta&utm_campaign=book_demo&utm_content=pricing-usa",
   },
 ];
 
@@ -136,40 +146,37 @@ const INDIA_PLANS = [
     slug: "free",
     price_annual: "₹0",
     price_monthly: "₹0",
-    billing: "Free forever · No credit card · 1 user · 150 leads · Never expires",
+    billing: "Free forever · No credit card · 1 user · 150 leads",
     best_for: "Default starter — not a trial",
     ai_credits: "50 total",
-    limits: { leads: 150, accounts: 20, pipelines: 1, tasks: 100 },
+    limits: { users: 1, leads: 150, pipelines: 1, tasks: 100 },
     features: [
       "Lead & Contact Management (150 leads/contacts cap)",
-      "Accounts (20 cap) + 1 deal pipeline",
+      "Accounts + 1 pipeline",
       "Pipeline Management (Kanban)",
       "Task Board (100 tasks, Kanban only)",
       "Basic activity logging",
-      "2 Basic Email Templates",
-      "3 Custom Fields",
+      "Basic Email Templates",
+      "Custom Fields",
       "WhatsApp click-to-chat only (no API-backed inbox)",
-      "AI Writing Assistant (capped, 5 uses/month)",
-      "AI Chatbot — 1 conversation/month",
+      "AI Writing Assistant (small monthly allowance)",
       "Mobile dashboard (read-only)",
       "30-day analytics",
-      "1 Growth Audit included",
       "Community support",
       "\"Powered by HelloGrowthCRM\" branding shown",
     ],
-    cta_url: "https://app.hellogrowthcrm.com/signup",
+    cta_url: "https://app.hellogrowthcrm.com/signup?utm_source=website&utm_medium=cta&utm_campaign=start_free&utm_content=pricing-india-1",
   },
   // The India Starter plan (₹99/user/mo) was removed from the website —
   // Growth (₹899) is now the entry paid self-serve plan for India.
   {
     name: "Growth",
     slug: "growth",
-    // Canonical INR rule (billing ground truth, hellocrm gstPlanSync.ts,
-    // founder decision 2026-09-03): ₹899 + 18% GST on BOTH billing modes
-    // (billed ₹1,060.82/mo). ₹1,099 matched no Razorpay plan — never reintroduce.
-    price_annual: "₹899/user/month + 18% GST (annual — 10 months paid, 2 months free = ₹8,990/user/year + GST)",
-    price_monthly: "₹899/user/month + 18% GST (same rate; annual adds 2 months free)",
-    billing: "Per-user pricing · Annual or monthly billing · 14-day free trial · Hero tier",
+    // ₹899 is the rate on BOTH billing modes; annual buys two free months, not
+    // a lower rate. Always quoted + 18% GST, never GST-inclusive.
+    price_annual: "₹8,990/user/year + GST (10 months paid, 2 free — ₹749/user/mo equivalent)",
+    price_monthly: "₹899/user/mo + GST, billed monthly",
+    billing: "No seat minimums — add users anytime · Hero tier · 14-day free trial",
     best_for: "Growing Indian sales teams",
     ai_credits: "2,500 per user/month · Overage ₹0.60/K",
     limits: { leads: "Unlimited", accounts: "Unlimited", pipelines: "Unlimited", tasks: "Unlimited" },
@@ -187,7 +194,7 @@ const INDIA_PLANS = [
       "Products, proposals, invoices, expenses & revenue tracking",
       "Customer portal, referrals, references & landing pages",
       "Tickets + knowledge base",
-      `API access & all ${LIVE_INTEGRATION_COUNT} live integrations across ${INTEGRATION_CATEGORY_COUNT} categories`,
+      "API access & all 200+ integrations across 115 categories",
       "Custom fields, modules, pipeline stages & workflows",
       "Territory & team management with map view",
       "AI-assisted sales forecasting",
@@ -196,7 +203,7 @@ const INDIA_PLANS = [
       "2,500 AI credits/user/month",
     ],
     guarantees: ["14-day free trial", "14-day money-back window on annual plans (7-day on monthly renewals; pro-rated on India annual plans)"],
-    cta_url: "https://app.hellogrowthcrm.com/signup",
+    cta_url: "https://app.hellogrowthcrm.com/signup?utm_source=website&utm_medium=cta&utm_campaign=start_free&utm_content=pricing-india-2",
   },
   {
     name: "Enterprise",
@@ -218,15 +225,16 @@ const INDIA_PLANS = [
       "SLA policies, approval flows & multi-currency commerce",
       "Unlimited exports + scheduled reports",
       "Test cases for SaaS / QA teams",
-      `All ${LIVE_INTEGRATION_COUNT} live integrations + custom integration support`,
+      "All 200+ integrations + custom integration support",
       "Custom training (up to 4 sessions/year)",
-      "SLA-backed 99.9% uptime",
       "Priority phone support",
       "Custom API rate limits",
       "Data migration & onboarding support",
       "10,000 AI credits/user/month + 3-month rollover",
     ],
-    cta_url: "https://calendly.com/hellogrowthcrm-sales/demo",
+    // The website books Enterprise demos on its own scheduler, not Calendly.
+    cta_url:
+      "https://app.hellogrowthcrm.com/book/hellogrowthcrm-app-free-demo-2?token=68e22243-ee8b-4c63-9371-9e52d45ef48f&utm_source=website&utm_medium=cta&utm_campaign=book_demo&utm_content=pricing-india",
   },
 ];
 
@@ -248,7 +256,7 @@ const ADDONS = {
       { credits: "100", price: "₹69", per_credit: "₹0.69", note: "Impulse buy for free users trying AI" },
       { credits: "500", price: "₹299", per_credit: "₹0.60", note: "Repeat top-up habit — consider upgrading to Growth" },
       { credits: "1,000", price: "₹549", per_credit: "₹0.55", note: "Growth gives 2,500/user for just ₹350 more per month" },
-      { credits: "2,500", price: "₹1,499", per_credit: "₹0.60", note: "Growth (₹899) gives the same credits + the full AI CRM. Upgrade saves ₹600" },
+      { credits: "2,500", price: "₹1,499", per_credit: "₹0.60", note: "Growth (₹899 + GST) gives the same credits with no seat minimums and the full AI CRM. Upgrade saves ₹600" },
       { credits: "5,000", price: "₹2,499", per_credit: "₹0.50", note: "At ₹2,499 top-up vs ₹899/user Growth — upgrading wins every time" },
     ],
   },
@@ -259,13 +267,17 @@ const PRICING_FAQ = [
   { q: "Is there a free trial on paid plans?", a: "Growth has a 14-day free trial with full feature access in every market. No credit card required." },
   { q: "Is there a money-back guarantee?", a: "Yes — a 14-day money-back window on annual plans (7-day on monthly renewals), pro-rated on India annual plans. See the refund policy at /legal/refunds." },
   { q: "Can I switch plans anytime?", a: "Yes. You can upgrade or downgrade at any time." },
+  { q: "Which currency will I be billed in?", a: "Local-currency checkout is live for Australia and India. The UK and UAE are billed in USD at the standard $12/user/mo (USD 100/user/year annually) — their pricing pages show the USD price for that reason. Canada, Singapore and New Zealand pages quote local-currency prices." },
   { q: "Are there setup fees?", a: "No setup fees and no hidden costs on any plan." },
-  { q: "What are the plan tiers?", a: "Free Forever, Growth, and Enterprise — the same ladder in every market. Growth is the hero plan at $10/user/mo annually ($12 monthly in the US); Enterprise is custom-priced. Managed RevOps is a separate flat-fee service, available as an add-on on Growth and included with Enterprise." },
+  { q: "What are the plan tiers?", a: "Free Forever, Growth, and Enterprise — the same ladder in every market. Growth is the hero plan: $12/user/mo billed monthly, or USD 100/user/year billed annually, and ₹899/user/mo + 18% GST in India. Enterprise is custom-priced. Managed RevOps is a separate flat-fee service, available as an add-on on Growth and included with Enterprise." },
   { q: "Do you offer nonprofit discounts?", a: "Yes — 50% off Growth for nonprofits with documentation." },
-  { q: "What payment methods are accepted?", a: "Varies by market — US: credit card, ACH, PayPal, Stripe. India: UPI, Razorpay, Net Banking, credit/debit card. UK: card, Stripe, GoCardless, bank transfer. India prices are exclusive of GST — 18% GST is added on top (₹899 bills as ₹1,060.82). Call pricing_get_country_plans for a specific market." },
-  { q: "Is there a minimum number of users?", a: "No minimum. The Free plan supports 1 user (150 leads). Growth and Enterprise scale from 1 user upward. The Managed RevOps tiers (Growth Engine, RevOps Partner) are flat monthly retainers with no per-seat charge." },
+  // "All India prices include GST" was the opposite of the truth: every INR
+  // price is quoted GST-EXCLUSIVE and 18% is added at billing. Quoting a
+  // GST-inclusive price understates the invoice by ~18%.
+  { q: "What payment methods are accepted?", a: "Varies by market — US: credit card, ACH, PayPal, Stripe. India: UPI, Razorpay, Net Banking, credit/debit card. UK: credit/debit card, Stripe, bank transfer. India prices are quoted excluding GST; 18% GST is added at billing (₹899 + GST = ₹1,060.82/mo per seat). Call pricing_get_country_plans for a specific market." },
+  { q: "Is there a minimum number of users?", a: "No seat minimums — add users anytime. The Free plan supports 1 user (150 leads). Growth and Enterprise scale from 1 user upward. The Managed RevOps tiers (Growth Engine, RevOps Partner) are flat monthly retainers with no per-seat charge." },
   { q: "Does the Managed RevOps service require a long-term contract?", a: "No long-term contract required, but a 3-month initial engagement is recommended." },
-  { q: "How does annual billing work?", a: "Annual plans are 10 months paid, 2 months free — effectively a 17% discount. Billed upfront annually." },
+  { q: "How does annual billing work?", a: "In India, annual is 10 months paid and 2 months free: ₹8,990/user/year + GST instead of ₹10,788, billed upfront. Outside India the annual price is USD 100 per user per year, billed annually, against a $12/user/mo monthly rate — an annual figure, not a lower monthly one." },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -274,20 +286,6 @@ const PRICING_FAQ = [
 
 // ── pricing_get_plans ──────────────────────────────────────────────────────────
 
-/**
- * Pricing is country-aware, not India-only. Returned with pricing_get_plans so an
- * assistant does not read "global_usd" as "US only" or the INR ladder as the only one.
- */
-export const MARKET_SCOPE = {
-  summary:
-    "HelloGrowthCRM is sold worldwide with country-aware pricing. India is billed in INR; every other market is billed in USD or its local currency.",
-  india: "India: Growth is INR 899 per user per month plus 18% GST, billed in INR (UPI, Razorpay, net banking, card).",
-  outside_india:
-    "Outside India: Growth is USD 12 per user per month on monthly billing, with a lower per-month rate on yearly billing. Local-currency prices exist for the UK (GBP), Canada (CAD), Australia (AUD), UAE (AED), Singapore (SGD) and New Zealand (NZD).",
-  yearly_discount: "Yearly billing is discounted in every market (India: two months free).",
-  more: "Call pricing_get_country_plans for each market's currency, payment methods and compliance posture, countries_list for the 8 localized hubs, and country_get for one market's profile.",
-} as const;
-
 export const pricingGetPlans = defineTool({
   schema: z.object({
     region: z.enum(["global", "india", "both"]).default("both").describe("'global' for USD plans, 'india' for INR plans, 'both' for all."),
@@ -295,7 +293,7 @@ export const pricingGetPlans = defineTool({
   }),
   definition: {
     name: "pricing_get_plans",
-    description: "Get HelloGrowthCRM CRM plans. Pricing is country-aware, not India-only: India is INR, other markets USD or local currency (see market_scope in the result). The ladder is Free Forever → Growth → Enterprise in every market. Use region='global' for USD or region='india' for INR. Managed RevOps retainers are a separate service — call pricing_get_managed_revops for those.",
+    description: "Get HelloGrowthCRM CRM plans. The ladder is Free Forever → Growth → Enterprise in every market. Use region='global' for USD or region='india' for INR. Managed RevOps retainers are a separate service — call pricing_get_managed_revops for those.",
     inputSchema: {
       type: "object",
       properties: {
@@ -322,7 +320,6 @@ export const pricingGetPlans = defineTool({
       result.india_inr = { currency: "INR", plan_count: plans.length, plans };
     }
 
-    result.market_scope = MARKET_SCOPE;
     return ok(result);
   },
 });
@@ -456,7 +453,7 @@ export const pricingGetCountryPlans = defineTool({
   definition: {
     name: "pricing_get_country_plans",
     description:
-      "Get HelloGrowthCRM country-localized pricing for the 8 market hubs (India, United States, United Kingdom, Canada, Australia, UAE, Singapore, New Zealand) — pricing is country-aware, not India-only: currency, the Growth plan's annual and monthly per-user price, the full plan-ladder summary line, accepted payment methods, compliance posture, and the country pricing page URL.",
+      "Get HelloGrowthCRM country-localized pricing for the 8 market hubs: currency, the Growth plan's annual and monthly per-user price, the full plan-ladder summary line, accepted payment methods, compliance posture, and the country pricing page URL.",
     inputSchema: {
       type: "object",
       properties: {

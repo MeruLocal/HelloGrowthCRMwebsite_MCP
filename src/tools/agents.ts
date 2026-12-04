@@ -26,7 +26,7 @@ import { defineTool, ok, fail } from "./tool-types.js";
 // answers truncated to their opening sentences), never invented.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SYNCED_AT = "2026-07-08";
+const SYNCED_AT = "2026-12-04";
 const SITE = "https://hellogrowthcrm.com";
 
 type AutonomyLevel = "autonomous" | "supervised" | "assistive";
@@ -409,9 +409,10 @@ const SAFETY_RAILS = [
   "Email/Slack alert when an agent hits an unexpected edge case",
 ];
 
-// ── Competitor comparisons — Source: Vs*Page.tsx hero copy — SYNCED_AT 2026-07-08
-//    (pages render localized pricing; the US default "$10/user/month" /
-//    "₹899/user/month in India" is mirrored here) ──────────────────────────────
+// ── Competitor comparisons — Source: Vs*Page.tsx hero copy — SYNCED_AT 2026-12-04
+//    (pages render localized pricing; the US default "$12/user/month", or
+//    USD 100/user/year billed annually, and "₹899/user/month + GST in India"
+//    are mirrored here) ───────────────────────────────────────────────────────
 
 const COMPARISONS = [
   {
@@ -444,7 +445,7 @@ const COMPARISONS = [
     route: "/agentic-ai/vs-copilot",
     headline: "HelloGrowthCRM vs Microsoft Copilot for Sales — Agentic AI Without the License Stack",
     positioning:
-      "Microsoft Copilot for Sales requires M365 + Dynamics 365 + the $50/user Copilot add-on. That's $150+ per user before you write a single line of config. HelloGrowthCRM delivers full agentic AI — voice agents, MCP, WhatsApp, journey orchestration — in a standalone CRM from $10/user/month (₹899/user/month in India).",
+      "Microsoft Copilot for Sales requires M365 + Dynamics 365 + the $50/user Copilot add-on. That's $150+ per user before you write a single line of config. HelloGrowthCRM delivers full agentic AI — voice agents, MCP, WhatsApp, journey orchestration — in a standalone CRM from $12/user/month, or USD 100/user/year billed annually (₹899/user/month + 18% GST in India).",
   },
 ];
 

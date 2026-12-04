@@ -46,7 +46,10 @@ describe("seo tools", () => {
 
   it("seo_get_sitemaps lists the sitemap index and children", async () => {
     const { json } = await run(seoGetSitemaps);
-    expect(String(json.index)).toContain("sitemap-index.xml");
+    // /sitemap.xml became the canonical index on 2026-10-21; the old
+    // /sitemap-index.xml now 301s to it, so advertising it sent clients to a
+    // redirect.
+    expect(String(json.index)).toBe("https://hellogrowthcrm.com/sitemap.xml");
     expect((json.child_count as number)).toBeGreaterThan(0);
   });
 
@@ -89,7 +92,8 @@ describe("company tools", () => {
   it("company_get_profile returns legal entities and brand", async () => {
     const { json } = await run(companyGetProfile);
     expect(json.legal_name).toBe("Soor LLC");
-    expect(json.india_legal_entity).toBe("Meru Technosoft Pvt. Ltd.");
+    // Spelled as the website's canonical entity fact block spells it.
+    expect(json.india_legal_entity).toBe("Meru Technosoft Pvt Ltd");
     expect((json.brand as Record<string, unknown>)).toBeTruthy();
   });
 
