@@ -19,11 +19,30 @@
  *   MANAGED_REVOPS ..... lib/managed-revops-content.ts (MANAGED_REVOPS_CONTENT)
  *   PRODUCTS ........... lib/product-feature-pages.ts (PRODUCT_FEATURE_PAGES)
  *   HREFLANG ........... lib/hreflang.ts (getHreflangTags)
- *   SITEMAPS ........... app/sitemap-index.xml + app/*-sitemap.xml routes
+ *   SITEMAPS ........... app/robots.ts SITEMAPS + app/*-sitemap.xml routes
  *   SCHEMA ............. lib/seo/schema.ts (orgSchema, softwareAppSchema, …)
+ *   ENTITY_FACTS ....... lib/seo/site.ts (SITE.entityFacts, canonicalEntitySentence)
+ *   PRICING ............ lib/pricing-constants.ts (THE per-seat list prices)
+ *   FREE_PLAN .......... lib/free-plan.ts (FREE_PLAN + its labels)
+ *   INTEGRATIONS ....... lib/integrations-catalog-data.ts (publicCount, categories)
+ *   HREFLANG ........... recorded, not re-implemented — see hreflang-clusters.ts
+ *
+ * SYNCED FROM
+ *   MeruLocal/hellocrmwebsite @ 6eb729a73 (master, 2026-12-04).
+ *   The previous sync was 2026-08-06; four months of website change landed in
+ *   this one, including a new USD annual price, UK/UAE moving to USD billing,
+ *   India's GST-inclusive presentation, the real integration count, the entity
+ *   fact block, and a country mesh that grew from 8 markets to 27 hubs.
  */
 
-export const SYNCED_AT = "2026-08-06";
+import {
+  BLOG_CLUSTER,
+  HUB_CLUSTER,
+  PAGE_FAMILY_CLUSTERS,
+  type ClusterMember,
+} from "./hreflang-clusters.js";
+
+export const SYNCED_AT = "2026-12-04";
 export const WEBSITE_SOURCE_OF_TRUTH = "https://hellogrowthcrm.com";
 
 /* ── Company / Organization (lib/seo/site.ts + lib/brand.ts) ─────────────────── */
@@ -32,11 +51,24 @@ export const COMPANY = {
   name: "HelloGrowthCRM",
   /** Operating legal entity (Delaware, USA; SOC 2 certified under this name). */
   legalName: "Soor LLC",
-  /** India operating entity. */
-  indiaLegalEntity: "Meru Technosoft Pvt. Ltd.",
+  /** India operating entity. Spelled as SITE.entityFacts spells it. */
+  indiaLegalEntity: "Meru Technosoft Pvt Ltd",
   url: WEBSITE_SOURCE_OF_TRUTH,
   twitter: "@hellogrowthcrm",
-  foundingDate: "2022-01-01",
+  /**
+   * Incorporation date of the OPERATING entity, Meru Technosoft Pvt Ltd
+   * (CIN U62090GJ2025PTC157977, incorporated 16 Jan 2025).
+   *
+   * Was "2022-01-01" here until this sync — a founding year with no registry
+   * document behind it, served to answer engines as fact for months. The
+   * website's own claims ledger now pins it and forbids restoring an earlier
+   * year without an incorporation record. Product v1.0.0 shipped 2026-01-01.
+   *
+   * NOTE: the website no longer emits foundingDate on the Soor LLC
+   * #organization node at all (lib/seo/schema.ts dropped it); its site-wide
+   * graph puts it on the India subOrganization, where it belongs.
+   */
+  foundingDate: "2025-01-16",
   defaultDescription:
     "AI-powered CRM for small business sales teams with lead scoring, built-in dialer, WhatsApp/SMS, email automation, forecasting, and optional Managed RevOps.",
   /**
@@ -47,6 +79,58 @@ export const COMPANY = {
   entityDescription:
     "HelloGrowthCRM is an AI-powered CRM for small and mid-sized sales teams that combines lead management, a built-in dialer, WhatsApp/SMS, email automation, quotes and invoicing, and AI insights with optional Managed RevOps specialists who run follow-up, pipeline hygiene, and weekly reporting.",
   alternateNames: ["HelloGrowthCRM", "Soor LLC"],
+  /** Brand-level alternateName (BRAND_ALIASES). The solid form is the canonical
+   *  `name`, so only true alternates belong here — the website had both entries
+   *  set to the solid form, emitting a duplicate alternateName on four nodes. */
+  brandAliases: ["Hello Growth CRM"],
+  /**
+   * THE canonical entity sentence (SITE.canonicalEntitySentence). Quote it;
+   * never restate it in your own words.
+   *
+   * It exists because four descriptions on the website disagreed about the two
+   * facts an answer engine most wants: where the company is, and who it is for.
+   * /llm-info said US-primary, llms-full.txt said India-primary, About said
+   * Ahmedabad-built, and the Organization node said "built by Soor LLC in the
+   * USA". Two real legal entities were split across nodes with their
+   * relationship never stated, so engines hedged or dropped the brand.
+   */
+  canonicalEntitySentence:
+    "HelloGrowthCRM is operated by Meru Technosoft Pvt Ltd (Ahmedabad, India) under its US parent Soor LLC (Delaware, USA), providing AI-powered CRM software for SMB sales teams.",
+  /**
+   * The canonical fact block behind that sentence (SITE.entityFacts). Every
+   * surface that states a company fact reads from here, so the facts cannot
+   * drift apart again. Mirror of the website's values, not a restatement.
+   */
+  entityFacts: {
+    brandName: "HelloGrowthCRM",
+    legalEntityIndia: "Meru Technosoft Pvt Ltd",
+    /** Registry-verifiable CIN of the Indian operating entity. */
+    legalEntityIndiaRegistrationId: "U62090GJ2025PTC157977",
+    /** US parent, and the entity named on the SOC 2 Type II report. */
+    legalEntityUS: "Soor LLC",
+    relationship:
+      "Meru Technosoft Pvt Ltd is the Indian operating entity; Soor LLC (Delaware, USA) is its parent company.",
+    /** Where the product is actually built and operated from. */
+    headquarters: "Ahmedabad, Gujarat, India",
+    registeredOfficeUS: "Lewes, Delaware, USA",
+    audience: "Small and mid-sized business sales teams, typically 5–200 employees",
+    category: "AI-powered CRM (customer relationship management) software",
+    /** Incorporation of Meru Technosoft — NOT of Soor LLC. */
+    founded: "2025-01-16",
+    productLaunched: "2026-01",
+    /** Markets served, primary FIRST. The order is the answer to "where does
+     *  HelloGrowthCRM operate?" and is meaningful — do not sort it. */
+    markets: [
+      "India",
+      "United Arab Emirates",
+      "Singapore",
+      "Australia",
+      "United Kingdom",
+      "United States",
+      "Canada",
+    ],
+    primaryMarket: "India",
+  },
   /** Registered office (Organization.address). */
   address: {
     streetAddress: "16192 Coastal Hwy",
@@ -65,32 +149,62 @@ export const COMPANY = {
    * "/crm/hellogrowthcrm-profile/" slug 404s; the live profile is keyed by the
    * Gartner Digital Markets numeric listing ID (corrected on the site 2026-07-13).
    */
+  /**
+   * Organization.sameAs — the set the website publishes SITE-WIDE, read from
+   * lib/seo/site-wide-graph.ts (the graph emitted on every page), in its order.
+   *
+   * The website carries TWO sameAs lists and neither contains the other:
+   * lib/seo/site-wide-graph.ts (14 entries, emitted on every page) and a
+   * 10-entry list in lib/seo/site.ts used by schema.ts orgSchema(). The
+   * site-wide list omits Instagram and Facebook; the site.ts list omits GitHub,
+   * YouTube, AlternativeTo, Slashdot, TechnologyAdvice and the Microsoft
+   * listing. This mirror holds the UNION — every profile the website publishes
+   * somewhere — in site-wide order, with the two site.ts-only entries last and
+   * marked. Taking either list alone would drop real profiles.
+   *
+   * History worth keeping: sameAs[0] was once the LinkedIn *admin dashboard*
+   * URL (a logged-in-only page published as a public entity profile), the
+   * Software Advice entry pointed at a slug that 404s, and GitHub carried
+   * /hellogrowthcrm, which also 404s. A dead URL here is worse than an absent
+   * one — sameAs is the signal engines use to consolidate an entity, and a 404
+   * breaks exactly the link it was added to make.
+   */
   sameAs: [
     "https://www.linkedin.com/company/hellogrowthcrm/",
     "https://x.com/hellogrowthcrm",
-    // 2026-08-31: was "https://github.com/hellogrowthcrm", which 404s. A dead URL in
-    // sameAs is worse than an absent one — it is the signal search engines and AI
-    // answer engines use to consolidate an entity, and a 404 breaks that link.
-    // brand.github already carried the account that resolves; the two disagreed.
     "https://github.com/hellocrmmerufintech-star",
-    // YouTube was present in brand but missing from sameAs, so the 28 videos the
-    // MCP already mirrors were not attached to the entity.
-    // Channel-ID form, matching StructuredData.tsx on the website exactly. The
-    // @handle resolves too, but sameAs is a consolidation signal: two spellings
-    // of the same channel across surfaces is the thing it is meant to prevent.
-    "https://www.youtube.com/channel/UCpYkLyZFgFn3V958VhlJ-4Q",
-    "https://www.instagram.com/hellogrowthcrm",
-    "https://www.facebook.com/profile.php?id=61588263746188",
+    "https://www.producthunt.com/products/hellogrowthcrm",
     "https://www.g2.com/products/hellogrowthcrm/reviews",
     "https://www.capterra.com/p/10037980/HelloGrowthCRM/",
-    "https://www.producthunt.com/products/hellogrowthcrm",
-    "https://www.softwareadvice.com/product/539392-HelloGrowthCRM/",
     "https://www.getapp.com/customer-management-software/a/hellogrowthcrm/",
+    "https://www.softwareadvice.com/product/539392-HelloGrowthCRM/",
+    "https://alternativeto.net/software/hellogrowthcrm/about/",
+    "https://slashdot.org/software/p/HelloGrowthCRM/alternatives",
+    "https://technologyadvice.com/products/hellogrowthcrm/",
+    // Microsoft's unified marketplace — the same catalogue AppSource and Azure
+    // Marketplace read from, so this one URL covers the whole Microsoft surface.
+    // Published by "Meru Technosoft"; product slug merutechnosoft.hellogrowthcrm.
+    "https://marketplace.microsoft.com/en-us/product/merutechnosoft.hellogrowthcrm",
     "https://play.google.com/store/apps/details?id=com.hellogrowthcrm.app",
+    // Channel-ID form, matching the emitted graph exactly. NOTE: brand.ts
+    // exports the @handle form (youtube.com/@HelloGrowthCRM) while the emitted
+    // graph uses this channel-ID URL — two spellings of one channel on the
+    // website, which is the exact drift sameAs exists to prevent. Mirrored as
+    // emitted; worth fixing on the website.
+    "https://www.youtube.com/channel/UCpYkLyZFgFn3V958VhlJ-4Q",
+    // Published via lib/seo/site.ts orgSchema() only, not the site-wide graph.
+    "https://www.instagram.com/hellogrowthcrm",
+    "https://www.facebook.com/profile.php?id=61588263746188",
   ],
   brand: {
-    purpleHex: "#6344E7",
-    blueHex: "#2B38A5",
+    /**
+     * Rebranded palette (website 2026-08→10): one blue, with BRAND_PURPLE_HEX
+     * kept as an alias of it so older call sites keep compiling. The old
+     * #6344E7 / #2B38A5 pair is gone from the site.
+     */
+    blueHex: "#0066FF",
+    purpleHex: "#0066FF",
+    greenHex: "#218F5F",
     logoLight: "/HelloGrowthCRM_LIGHT_560.webp",
     logoDark: "/HelloGrowthCRM_DARK_560.webp",
     /** 324w srcset variants — the header renders ≤323 CSS px. */
@@ -98,6 +212,8 @@ export const COMPANY = {
     logoDark324: "/HelloGrowthCRM_DARK_324.webp",
     logoWidth: 560,
     logoHeight: 97,
+    /** Square mark (the favicon artwork) for places too small for the wordmark. */
+    iconPath: "/favicon-192x192.png",
     x: "https://x.com/hellogrowthcrm",
     github: "https://github.com/hellocrmmerufintech-star",
     linkedin: "https://www.linkedin.com/company/hellogrowthcrm/",
@@ -111,7 +227,15 @@ export const COMPANY = {
     slashdot: "https://slashdot.org/software/p/HelloGrowthCRM/alternatives",
     technologyAdvice: "https://technologyadvice.com/products/hellogrowthcrm/",
     softwareAdvice: "https://www.softwareadvice.com/product/539392-HelloGrowthCRM/",
+    /** Verified live on the website 2026-09-07. */
+    microsoftMarketplace:
+      "https://marketplace.microsoft.com/en-us/product/merutechnosoft.hellogrowthcrm",
   },
+  /**
+   * Site-wide default and home <title> (SITE_DEFAULT_TITLE). Changed
+   * 2026-10-14 from a WhatsApp-led title to full-suite positioning.
+   */
+  defaultTitle: "HelloGrowthCRM — AI CRM for Small Business Sales Teams",
 } as const;
 
 /* ── Support hours (lib/support-hours.ts — ops-editable source of truth) ─────── */
@@ -200,8 +324,8 @@ export const CONTACTS: RegionalContact[] = [
   {
     region: "US",
     label: "US support",
-    phoneE164: "+16073182126",
-    phoneDisplay: "+1 607 318-2126",
+    phoneE164: "+14433121840",
+    phoneDisplay: "+1 443 312-1840",
     addressLabel: "Lewes, Delaware, USA",
     addressLines: ["16192 Coastal Hwy", "Lewes, DE 19958, USA"],
     hours: SUPPORT_HOURS.US.short,
@@ -211,8 +335,8 @@ export const CONTACTS: RegionalContact[] = [
     // label. Previously absent, so non-US/non-IN callers were told "US support".
     region: "GLOBAL",
     label: "Global support",
-    phoneE164: "+16073182126",
-    phoneDisplay: "+1 607 318-2126",
+    phoneE164: "+14433121840",
+    phoneDisplay: "+1 443 312-1840",
     addressLabel: "Lewes, Delaware, USA",
     addressLines: ["16192 Coastal Hwy", "Lewes, DE 19958, USA"],
     hours: SUPPORT_HOURS.US.short,
@@ -247,57 +371,70 @@ export const COUNTRIES: CountryMarket[] = [
   { code: "in", market: "india", label: "India", routePrefix: "/in", currency: "INR", currencySymbol: "₹", inLanguage: "en-IN", channels: ["WhatsApp", "IndiaMART", "Phone"], cities: ["Mumbai", "Bengaluru", "Delhi", "Pune", "Chennai", "Hyderabad", "Ahmedabad"], compliance: "GST, MSME and ICAI deadlines", taxRef: "GST" },
   { code: "usa", market: "usa", label: "United States", routePrefix: "/usa", currency: "USD", currencySymbol: "$", inLanguage: "en-US", channels: ["Email", "SMS", "LinkedIn"], cities: ["New York", "Los Angeles", "Chicago", "Houston", "Atlanta", "Dallas", "Boston"], compliance: "SOC 2, HIPAA and IRS filings", taxRef: "sales tax" },
   { code: "uk", market: "uk", label: "United Kingdom", routePrefix: "/uk", currency: "GBP", currencySymbol: "£", inLanguage: "en-GB", channels: ["Email", "Phone", "SMS"], cities: ["London", "Manchester", "Birmingham", "Edinburgh", "Leeds", "Bristol"], compliance: "GDPR, HMRC and FCA rules", taxRef: "VAT" },
-  { code: "canada", market: "canada", label: "Canada", routePrefix: "/canada", currency: "CAD", currencySymbol: "C$", inLanguage: "en-CA", channels: ["Email", "Phone", "SMS"], cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa", "Edmonton"], compliance: "PIPEDA, CRA filings and provincial HST/GST", taxRef: "HST/GST" },
+  { code: "canada", market: "canada", label: "Canada", routePrefix: "/canada", currency: "CAD", currencySymbol: "C$", inLanguage: "en-CA", channels: ["Email", "Phone", "SMS"], cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa", "Edmonton"], compliance: "PIPEDA and provincial HST/GST", taxRef: "HST/GST" },
   { code: "au", market: "australia", label: "Australia", routePrefix: "/au", currency: "AUD", currencySymbol: "A$", inLanguage: "en-AU", channels: ["Email", "SMS", "Phone"], cities: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Gold Coast"], compliance: "Privacy Act, ATO BAS and ASIC filings", taxRef: "GST" },
   { code: "uae", market: "uae", label: "United Arab Emirates", routePrefix: "/uae", currency: "AED", currencySymbol: "AED", inLanguage: "en-AE", channels: ["WhatsApp", "Email", "Phone"], cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah", "Ajman"], compliance: "VAT, ESR and free-zone rules", taxRef: "VAT" },
   { code: "singapore", market: "singapore", label: "Singapore", routePrefix: "/singapore", currency: "SGD", currencySymbol: "S$", inLanguage: "en-SG", channels: ["WhatsApp", "Email", "Phone"], cities: ["Singapore CBD", "Jurong", "Tampines", "Woodlands"], compliance: "PDPA, ACRA and IRAS GST", taxRef: "GST" },
   { code: "new-zealand", market: "new-zealand", label: "New Zealand", routePrefix: "/new-zealand", currency: "NZD", currencySymbol: "NZ$", inLanguage: "en-NZ", channels: ["Email", "SMS", "Phone"], cities: ["Auckland", "Wellington", "Christchurch", "Hamilton", "Tauranga"], compliance: "Privacy Act 2020, IRD and FMA rules", taxRef: "GST" },
 ];
 
-/* ── Country pricing summaries (lib/pricing-*-data.ts + market-pricing.ts) ────── */
+/* ── Country pricing summaries (lib/pricing-*-data.ts + pricing-constants.ts) ─── */
 
 /**
- * RESTRUCTURED 2026-08-06 — the field names were wrong, not (mostly) the values.
+ * REPRICED 2026-12-04 — this block was a full price generation behind, and the
+ * stale figures were the kind an LLM quotes verbatim to a buyer.
  *
- * The previous shape carried two prices per market under names that described
- * neither of them:
- *   • `starterPriceShort` held the GROWTH CRM plan price. There is no Starter
- *     tier in any market — the ladder is Free Forever → Growth → Enterprise.
- *     India's ₹99 Starter was retired in 2026-06/07 and the field was left
- *     named after a plan nobody sells.
- *   • `growthPriceShort` held the Managed RevOps GROWTH ENGINE retainer — a
- *     flat monthly service fee, not a per-user CRM price. Two products with
- *     similar names sharing one field name.
+ * What actually changed on the website since the 2026-08-06 sync:
  *
- * Most values were right. Reading the old rows correctly (starter=CRM,
- * growth=retainer), 7 of 8 CRM prices and 7 of 8 retainers matched the site.
- * Only India's retainer was genuinely wrong here — it duplicated the CRM price
- * (₹899) instead of carrying the retainer (₹39,999).
+ *   • USD annual is now a PER-YEAR price. Founder decision D-EXP-62
+ *     (2026-11-12) replaced the old "$10/user/month billed annually" with
+ *     USD 100 per user per year. pricing-constants.ts says never to publish a
+ *     derived monthly equivalent of it ("$8.33/user/mo") and never to restore
+ *     the retired $10 figure. This mirror was still serving $10/user/mo.
  *
- * The USA retainer discrepancy went the other way: the mirror said $1,500 and
- * managed-revops-content.ts said $1,499, but the site's own comparison pages
- * said $1,500 in eight places. $1,500 was correct and the WEBSITE was fixed
- * (hellocrmwebsite 2ebbaa4c, 49 files). Same for RevOps Partner: $4,000, not
- * $3,999. UK CRM is £8 per the site; the mirror's old £9 was stale.
+ *   • UK and UAE moved OFF local currency. Checkout bills both in USD (local
+ *     currency is live for Australia only), so both pages now show the same
+ *     USD price as the rest of the world. The mirror's £8/user/mo and
+ *     AED 37/user/mo described a checkout that no longer exists.
  *
- * So this change is mainly about naming and structure: `growthPriceShort` now
- * means what it says, and the retainers move to MANAGED_REVOPS below.
+ *   • India is ₹899/user/mo on BOTH billing modes, always stated "+ 18% GST".
+ *     The old ₹1,099 "month-to-month rate" matched no Razorpay plan and no GST
+ *     arithmetic; the app's live GST mode is `gst_added`, so every Indian
+ *     tenant is charged ₹899 + 18% = ₹1,060.82/mo. Annual is ₹8,990/user/year
+ *     + GST (10 months paid, 2 free) — never reintroduce ₹1,099.
  *
- * Note on currency symbols: COUNTRIES.currencySymbol for UAE is "AED"
- * (country-industry-categories.ts, used for prose) while the pricing surface
- * uses the Arabic "د.إ" (pricing-uae-data.ts). Both are correct for their own
- * context; they are deliberately not unified.
+ *   • Canada's monthly rate moved C$18 → C$17.
+ *
+ *   • The trial line is now "Paid plans include a 14-day trial".
+ *
+ * FIELD SEMANTICS. `growthPriceShort` is the website's own headline field, and
+ * on the website it does not mean the same thing in every market: it is the
+ * ANNUAL label in the US, the MONTHLY label in the UK/UAE/Canada/NZ/Singapore,
+ * and the annual per-seat rate in Australia. It is mirrored verbatim because
+ * it is what the page shows. For answering "what does it cost", prefer the two
+ * unambiguous fields added here: `growthPriceMonthly` and `growthPriceAnnual`.
+ *
+ * Currency symbols: COUNTRIES.currencySymbol for UAE is "AED" (used in prose)
+ * while the pricing surface now bills in USD. Both are right in their own
+ * context and are deliberately not unified.
  */
 export interface CountryPricingSummary {
   countryName: string;
   countrySlug: string;
+  /** Currency of the COUNTRY context (prose, ROI calculators). */
   currencyCode: string;
   currencySymbol: string;
   homeHref: string;
-  /** Growth plan, annual billing — the headline per-user price. */
+  /** The website's headline price field, verbatim. See FIELD SEMANTICS above. */
   growthPriceShort: string;
-  /** Growth plan billed monthly (higher than the annual rate). */
+  /** What one seat costs billed month-to-month. */
   growthPriceMonthly: string;
+  /** The annual commitment, stated the way the website states it. */
+  growthPriceAnnual: string;
+  /** Currency the checkout actually charges in. */
+  billedIn: string;
+  /** Tax presentation this market requires, or null where the site shows none. */
+  taxNote: string | null;
   /** Full plan-ladder line shown on the pricing page. */
   pricingSummaryLine: string;
   paymentMethods: string;
@@ -308,69 +445,184 @@ export interface CountryPricingSummary {
 export const COUNTRY_PRICING: CountryPricingSummary[] = [
   {
     countryName: "India", countrySlug: "in", currencyCode: "INR", currencySymbol: "₹", homeHref: "/in",
-    growthPriceShort: "₹899/user/mo + GST", growthPriceMonthly: "₹899/user/mo + 18% GST billed monthly",
-    pricingSummaryLine: "Free Forever · Growth ₹899/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    growthPriceShort: "₹899/user/mo + GST",
+    growthPriceMonthly: "₹899/user/mo + GST, billed monthly",
+    growthPriceAnnual: "₹8,990/user/year + GST (₹749/user/mo equivalent) · save ₹1,798/year",
+    billedIn: "INR",
+    taxNote:
+      "Always quoted + 18% GST, never GST-inclusive. As billed by Razorpay that is ₹1,060.82/mo (899 × 1.18).",
+    pricingSummaryLine: "Free Forever · Growth ₹899/user/mo + GST · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "UPI, Razorpay, Net Banking, Credit/Debit card",
-    compliance: "DPDPA compliant, SOC 2 certified",
+    compliance: "DPDPA compliant, India data residency available",
     pricingHref: "/in/pricing",
   },
   {
     countryName: "United States", countrySlug: "usa", currencyCode: "USD", currencySymbol: "$", homeHref: "/usa",
-    growthPriceShort: "$10/user/mo", growthPriceMonthly: "$12/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth $10/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    growthPriceShort: "USD 100/user/year, billed annually",
+    growthPriceMonthly: "$12/user/mo monthly",
+    growthPriceAnnual: "USD 100/user/year, billed annually",
+    billedIn: "USD",
+    taxNote: null,
+    pricingSummaryLine: "Free Forever · Growth USD 100/user/year, billed annually · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, ACH, PayPal, Stripe",
-    compliance: "SOC 2 Type II, CCPA compliant",
+    compliance: "SOC 2 Type II examination completed (Soor LLC); CCPA-ready data controls",
     pricingHref: "/usa/pricing",
   },
   {
-    countryName: "United Kingdom", countrySlug: "uk", currencyCode: "GBP", currencySymbol: "£", homeHref: "/uk",
-    growthPriceShort: "£8/user/mo", growthPriceMonthly: "£10/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth £8/user/mo · Enterprise (custom) · 14-day trial on paid plans",
-    paymentMethods: "Credit/debit card, Stripe, GoCardless, bank transfer",
+    // Billed in USD since 2026-11-12 — there is no GBP price to quote.
+    countryName: "United Kingdom", countrySlug: "uk", currencyCode: "USD", currencySymbol: "$", homeHref: "/uk",
+    growthPriceShort: "$12/user/mo",
+    growthPriceMonthly: "$12/user/mo monthly",
+    growthPriceAnnual: "USD 100/user/year, billed annually",
+    billedIn: "USD",
+    taxNote: null,
+    // The live page renders "billed annually" twice here (its headline is
+    // composed as `${monthly} (${annualLabel} billed annually)` and the annual
+    // label already ends with that phrase). Recorded once, deliberately: a
+    // duplicated clause is a website string bug, not a fact about the price.
+    pricingSummaryLine: "Free Forever · Growth $12/user/mo (USD 100/user/year, billed annually) · Enterprise (custom) · Paid plans include a 14-day trial",
+    paymentMethods: "Credit/debit card, Stripe, bank transfer",
     compliance: "UK GDPR compliant, ICO-registered data processor",
     pricingHref: "/uk/pricing",
   },
   {
+    // The one market where local-currency checkout is live.
     countryName: "Australia", countrySlug: "au", currencyCode: "AUD", currencySymbol: "A$", homeHref: "/au",
-    growthPriceShort: "A$16/user/mo", growthPriceMonthly: "A$20/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth A$16/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    growthPriceShort: "A$16/user/mo",
+    growthPriceMonthly: "A$20/user/mo monthly",
+    growthPriceAnnual: "A$16/user/mo on annual billing",
+    billedIn: "AUD",
+    taxNote: null,
+    pricingSummaryLine: "Free Forever · Growth A$16/user/mo · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, Stripe, PayPal, BPAY",
     compliance: "Australian Privacy Act compliant",
     pricingHref: "/au/pricing",
   },
   {
     countryName: "Canada", countrySlug: "canada", currencyCode: "CAD", currencySymbol: "C$", homeHref: "/canada",
-    growthPriceShort: "C$14/user/mo", growthPriceMonthly: "C$18/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth C$14/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    growthPriceShort: "C$17/user/mo",
+    growthPriceMonthly: "C$17/user/mo monthly",
+    growthPriceAnnual: "C$14/user/mo on annual billing",
+    billedIn: "CAD",
+    taxNote: null,
+    pricingSummaryLine: "Free Forever · Growth C$17/user/mo (C$14 on annual billing) · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, Stripe, PayPal, Interac e-Transfer",
     compliance: "PIPEDA compliant",
     pricingHref: "/canada/pricing",
   },
   {
-    countryName: "UAE", countrySlug: "uae", currencyCode: "AED", currencySymbol: "د.إ", homeHref: "/uae",
-    growthPriceShort: "AED 37/user/mo", growthPriceMonthly: "AED 48/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth AED 37/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    // Billed in USD since 2026-11-12 — there is no AED price to quote.
+    countryName: "UAE", countrySlug: "uae", currencyCode: "USD", currencySymbol: "$", homeHref: "/uae",
+    growthPriceShort: "$12/user/mo",
+    growthPriceMonthly: "$12/user/mo monthly",
+    growthPriceAnnual: "USD 100/user/year, billed annually",
+    billedIn: "USD",
+    taxNote: null,
+    // Same duplicated-clause website bug as the UK line; recorded once.
+    pricingSummaryLine: "Free Forever · Growth $12/user/mo (USD 100/user/year, billed annually) · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, bank transfer, Stripe",
     compliance: "UAE PDPL compliant",
     pricingHref: "/uae/pricing",
   },
   {
     countryName: "Singapore", countrySlug: "singapore", currencyCode: "SGD", currencySymbol: "S$", homeHref: "/singapore",
-    growthPriceShort: "S$14/user/mo", growthPriceMonthly: "S$18/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth S$14/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    growthPriceShort: "S$14/user/mo",
+    growthPriceMonthly: "S$18/user/mo monthly",
+    growthPriceAnnual: "S$14/user/mo on annual billing",
+    billedIn: "SGD",
+    taxNote: null,
+    pricingSummaryLine: "Free Forever · Growth S$14/user/mo · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, PayNow, Stripe, bank transfer",
     compliance: "PDPA (Singapore) compliant",
     pricingHref: "/singapore/pricing",
   },
   {
     countryName: "New Zealand", countrySlug: "new-zealand", currencyCode: "NZD", currencySymbol: "NZ$", homeHref: "/new-zealand",
-    growthPriceShort: "NZ$17/user/mo", growthPriceMonthly: "NZ$22/user/mo monthly",
-    pricingSummaryLine: "Free Forever · Growth NZ$17/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+    growthPriceShort: "NZ$17/user/mo",
+    growthPriceMonthly: "NZ$22/user/mo monthly",
+    growthPriceAnnual: "NZ$17/user/mo on annual billing",
+    billedIn: "NZD",
+    taxNote: null,
+    pricingSummaryLine: "Free Forever · Growth NZ$17/user/mo · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, Stripe, PayPal, POLi, bank transfer",
-    compliance: "New Zealand Privacy Act 2020 compliant",
+    compliance: "Built for New Zealand businesses with Privacy Act 2020 obligations",
     pricingHref: "/new-zealand/pricing",
   },
 ];
+
+/**
+ * THE canonical per-seat list prices (lib/pricing-constants.ts). Quote these
+ * rather than re-deriving: the website fails its own build on a hard-coded
+ * per-seat literal in the pricing surfaces, for the reason this block records.
+ */
+export const PRICING_CONSTANTS = {
+  /** USD list price per seat, billed monthly. */
+  usdMonthly: 12,
+  /** USD per seat PER YEAR on annual billing. Not a per-month figure. */
+  usdAnnualPerYear: 100,
+  usdMonthlyLabel: "$12/user/mo",
+  usdAnnualLabel: "USD 100/user/year, billed annually",
+  /** INR list price per seat — the same rate on both billing modes. */
+  inrMonthly: 899,
+  inrGstRate: 0.18,
+  /** What Razorpay actually charges per month, GST included. */
+  inrBilledMonthlyInclGst: 1060.82,
+  /** INR per seat per year on annual billing (10 × ₹899), before GST. */
+  inrAnnualTotal: 8990,
+  /** Display-only per-month equivalent of the annual price (₹8,990 ÷ 12).
+   *  Only ever render it in an annual-billing context — a customer is billed
+   *  ₹8,990/year, never ₹749/mo. */
+  inrAnnualPerUserPerMonth: 749,
+  inrAnnualSavingPerYear: 1798,
+  /**
+   * White-label partner fee (founder decision 2026-11-04). A FIXED monthly fee
+   * for selling HelloGrowthCRM under the partner's own brand, charged ON TOP OF
+   * client seats, which bill at the standard per-seat prices. It does not scale
+   * with seat count.
+   */
+  whiteLabelFeeUsdMonthly: 1000,
+  whiteLabelFeeInrMonthly: 100000,
+  whiteLabelFeeUsdLabel: "$1,000/month",
+  whiteLabelFeeInrLabel: "₹1,00,000/month + 18% GST",
+} as const;
+
+/**
+ * Free Forever plan limits (lib/free-plan.ts). Founder decision 2026-10-19:
+ * the site states what the product actually enforces.
+ *
+ * Only confirmed figures carry a number. Accounts, email templates, custom
+ * fields and CSV-import rows are listed as included with NO number — the
+ * website removed those counts, so this mirror must not supply them (it was
+ * claiming 20 accounts, 2 email templates and 3 custom fields). The free tier
+ * has one LEAD pipeline and no Deals module, so the label is "pipeline".
+ */
+export const FREE_PLAN = {
+  users: 1,
+  leads: 150,
+  tasks: 100,
+  pipelines: 1,
+  limitsPhrase: "1 user, 150 leads and 100 tasks",
+  modelLine: "Free forever · No credit card · 1 user · 150 leads",
+} as const;
+
+/**
+ * Published integration figure (lib/integrations-catalog-data.ts). DERIVED on
+ * the website, never typed — and the only one that may appear in copy.
+ *
+ * The "630" this mirror used to serve was the raw catalog length including 392
+ * scaffolded entries that are not built. Every surface rendering
+ * `${publicCount}+` was publishing it, and no guard could see the number
+ * because the source text is a template literal. The published figure is now
+ * the LIVE count and nothing else.
+ */
+export const INTEGRATIONS = {
+  /** The only figure for customer-facing copy. */
+  publicCount: 200,
+  categories: 115,
+  /** Internal: catalog size including scaffolded entries. Never publish it. */
+  catalogTotal: 592,
+  scaffoldedCount: 392,
+} as const;
 
 /* ── Managed RevOps retainers (lib/managed-revops-content.ts) ─────────────────── */
 
@@ -390,16 +642,16 @@ export interface ManagedRevOpsTier {
 
 export const MANAGED_REVOPS: Record<string, ManagedRevOpsTier[]> = {
   global: [
-    { slug: "growth-engine", name: "Growth Engine", priceLabel: "$1,499/mo flat", priceValue: "1499", priceCurrency: "USD" },
-    { slug: "revops-partner", name: "RevOps Partner", priceLabel: "$3,999/mo flat", priceValue: "3999", priceCurrency: "USD" },
+    { slug: "growth-engine", name: "Growth Engine", priceLabel: "$1,500/mo flat", priceValue: "1500", priceCurrency: "USD" },
+    { slug: "revops-partner", name: "RevOps Partner", priceLabel: "$4,000/mo flat", priceValue: "4000", priceCurrency: "USD" },
   ],
   in: [
     { slug: "growth-engine", name: "Growth Engine", priceLabel: "₹39,999/mo flat", priceValue: "39999", priceCurrency: "INR" },
     { slug: "revops-partner", name: "RevOps Partner", priceLabel: "₹1,07,999/mo flat", priceValue: "107999", priceCurrency: "INR" },
   ],
   usa: [
-    { slug: "growth-engine", name: "Growth Engine", priceLabel: "$1,499/mo flat", priceValue: "1499", priceCurrency: "USD" },
-    { slug: "revops-partner", name: "RevOps Partner", priceLabel: "$3,999/mo flat", priceValue: "3999", priceCurrency: "USD" },
+    { slug: "growth-engine", name: "Growth Engine", priceLabel: "$1,500/mo flat", priceValue: "1500", priceCurrency: "USD" },
+    { slug: "revops-partner", name: "RevOps Partner", priceLabel: "$4,000/mo flat", priceValue: "4000", priceCurrency: "USD" },
   ],
   uk: [
     { slug: "growth-engine", name: "Growth Engine", priceLabel: "£1,199/mo flat", priceValue: "1199", priceCurrency: "GBP" },
@@ -462,14 +714,27 @@ export const PRODUCTS: ProductPage[] = [
   // `doc-mgmt` exists in the data map but is excluded from PRODUCT_FEATURE_SLUGS on the website.
 ];
 
-/* ── Sitemaps (app/sitemap-index.xml + sub-sitemap routes) ───────────────────── */
+/* ── Sitemaps (app/robots.ts + sub-sitemap routes) ───────────────────────────── */
 
 export const SITEMAPS = {
-  index: `${WEBSITE_SOURCE_OF_TRUTH}/sitemap-index.xml`,
+  /**
+   * /sitemap.xml is the canonical sitemap index (website change 2026-10-21).
+   * The former /sitemap-index.xml now 301s to it, so this mirror must not
+   * advertise that URL — it was pointing clients at a redirect.
+   */
+  index: `${WEBSITE_SOURCE_OF_TRUTH}/sitemap.xml`,
+  /** Every sitemap robots.txt advertises, in its order. */
   children: [
-    { name: "core", url: `${WEBSITE_SOURCE_OF_TRUTH}/sitemap.xml`, note: "App-router generated routes (revalidate 3600s)" },
-    { name: "blog", url: `${WEBSITE_SOURCE_OF_TRUTH}/blog-sitemap.xml` },
+    { name: "core", url: `${WEBSITE_SOURCE_OF_TRUTH}/sitemap.xml`, note: "Canonical index + app-router routes" },
+    { name: "pages", url: `${WEBSITE_SOURCE_OF_TRUTH}/pages-sitemap.xml` },
+    { name: "keyword-pages", url: `${WEBSITE_SOURCE_OF_TRUTH}/keyword-pages-sitemap.xml` },
+    { name: "features", url: `${WEBSITE_SOURCE_OF_TRUTH}/features-sitemap.xml` },
+    { name: "compare", url: `${WEBSITE_SOURCE_OF_TRUTH}/compare-sitemap.xml` },
+    { name: "country", url: `${WEBSITE_SOURCE_OF_TRUTH}/country-sitemap.xml` },
+    { name: "content", url: `${WEBSITE_SOURCE_OF_TRUTH}/content-sitemap.xml` },
+    { name: "integrations", url: `${WEBSITE_SOURCE_OF_TRUTH}/integrations-sitemap.xml` },
     { name: "help", url: `${WEBSITE_SOURCE_OF_TRUTH}/help-sitemap.xml` },
+    { name: "blog", url: `${WEBSITE_SOURCE_OF_TRUTH}/blog-sitemap.xml` },
     { name: "tools", url: `${WEBSITE_SOURCE_OF_TRUTH}/tools-sitemap.xml` },
     { name: "industries", url: `${WEBSITE_SOURCE_OF_TRUTH}/industries-sitemap.xml` },
     { name: "alternatives", url: `${WEBSITE_SOURCE_OF_TRUTH}/alternatives-sitemap.xml` },
@@ -477,6 +742,8 @@ export const SITEMAPS = {
     { name: "image", url: `${WEBSITE_SOURCE_OF_TRUTH}/image-sitemap.xml` },
     { name: "video", url: `${WEBSITE_SOURCE_OF_TRUTH}/video-sitemap.xml` },
   ],
+  /** Advertised until 2026-10-21; kept so callers can recognise the old URL. */
+  retiredIndex: `${WEBSITE_SOURCE_OF_TRUTH}/sitemap-index.xml`,
 } as const;
 
 /* ── Schema types used on the site (lib/seo/schema.ts) ───────────────────────── */
@@ -520,7 +787,10 @@ export function orgSchema(): Record<string, unknown> {
     url: COMPANY.url,
     // Canonical AI-friendly brand description (GEO entity anchor).
     description: COMPANY.entityDescription,
-    foundingDate: COMPANY.foundingDate,
+    // foundingDate is deliberately absent: lib/seo/schema.ts removed it from
+    // this node, and the site-wide graph carries it on the India
+    // subOrganization instead — the Soor LLC node is not the entity that was
+    // incorporated on that date.
     address: { "@type": "PostalAddress", ...COMPANY.address },
     sameAs: COMPANY.sameAs,
   };
@@ -585,40 +855,50 @@ const MARKET_HREFLANG_VARIANTS: ReadonlyArray<{ prefix: string; hreflang: string
 ];
 
 /**
- * Industry DETAIL slugs that exist as real, indexable pages on every country
- * prefix. Only these join the 9-market hreflang mesh; all other
- * /industries/<slug> pages are US/global-only (Semrush audit 2026-06-05).
+ * Suffixes whose mesh excludes specific market prefixes. A page excluded here
+ * belongs to no cluster at all, so it advertises nothing — not the mesh minus
+ * one tag.
+ *
+ * /au/demo and /canada/demo: their bodies are byte-identical to /demo and they
+ * canonicalise to it (website thin-content audit 2026-07-27). An hreflang
+ * alternate that canonicalises elsewhere is a "hreflang to non-canonical"
+ * error, which is why the website drops them rather than listing them.
  */
-const MARKET_INDUSTRY_DETAIL_SLUGS: ReadonlySet<string> = new Set([
-  "printing-agency",
-  "textile-trader",
-  "security-agency",
-  "music-academy",
-  "catering-company",
-  "jewellery-showroom",
-]);
+const SUFFIX_EXCLUDED_PREFIXES: Record<string, ReadonlySet<string>> = {
+  "/demo": new Set(["/au", "/canada"]),
+};
 
 function isMarketScopedSuffix(s: string): boolean {
   if (
     s === "" ||
-    s === "/pricing" ||
+    // "/pricing" left this mesh when the website moved it into the country page
+    // families (26 markets, not 8) — see PAGE_FAMILY_CLUSTERS.
+
     // Added on the website 2026-08-05 (audit): these two ship in all 8 markets
     // AND bare, exactly like /pricing, so the mesh cannot advertise a 404 or a
     // redirect. /demo is deliberately EXCLUDED — /au/demo and /canada/demo 301
     // to /demo.
     s === "/free-trial" ||
+    // /demo joined the mesh on the website 2026-08-18 — six localized market
+    // demo pages plus the global page were emitting nothing. /au and /canada
+    // stay out; see SUFFIX_EXCLUDED_PREFIXES.
+    s === "/demo" ||
     s === "/tools" ||
     s === "/services/managed-revops" ||
     s === "/industries" ||
-    s === "/industries/categories" ||
     s.startsWith("/industries/categories/")
   ) {
     return true;
   }
-  if (s.startsWith("/industries/")) {
-    const slug = s.slice("/industries/".length);
-    return MARKET_INDUSTRY_DETAIL_SLUGS.has(slug);
-  }
+  // Two families the website lists as market-scoped but publishes NOTHING for,
+  // because every market variant redirects and the set collapses to a single
+  // URL (cluster-of-one). Recorded as the site's emitted behaviour, verified by
+  // the hreflang parity fixture:
+  //   • "/industries/categories" bare — bare and market-prefixed alike.
+  //   • "/industries/<slug>" detail pages — including the six that used to mesh
+  //     (printing-agency, textile-trader, security-agency, music-academy,
+  //     catering-company, jewellery-showroom) and the localised slugs.
+  // Only "/industries/categories/<slug>" still meshes.
   return false;
 }
 
@@ -648,6 +928,8 @@ function getMarketClusterTags(path: string): HreflangTag[] | null {
     if (path === variant.prefix) { suffix = ""; break; }
     if (path.startsWith(`${variant.prefix}/`)) {
       const rest = path.slice(variant.prefix.length);
+      // An excluded prefix is not a member, so the page gets no mesh at all.
+      if (SUFFIX_EXCLUDED_PREFIXES[rest]?.has(variant.prefix)) continue;
       if (isMarketScopedSuffix(rest)) { suffix = rest; break; }
     }
   }
@@ -659,32 +941,21 @@ function getMarketClusterTags(path: string): HreflangTag[] | null {
 
   const globalHref = suffix === "" ? BASE_URL : toAbsoluteUrl(suffix);
   const categorySlug = getCategorySlugFromSuffix(suffix);
+  const excludedPrefixes = SUFFIX_EXCLUDED_PREFIXES[suffix];
   const variantTags: HreflangTag[] = MARKET_HREFLANG_VARIANTS
     // Drop country variants whose category combo is a 404 (excluded per-market).
     .filter((v) => !(categorySlug && CATEGORY_EXCLUDED_BY_PREFIX[v.prefix]?.has(categorySlug)))
+    .filter((v) => !excludedPrefixes?.has(v.prefix))
     .map((v) => ({
       hreflang: v.hreflang,
       href: toAbsoluteUrl(`${v.prefix}${suffix}` || "/"),
     }));
 
-  // Hub-level cluster ("" suffix) also lists the 12 India language pages and
-  // the Arabic UAE homepage, so every page in the cluster returns the
-  // identical, fully-reciprocal tag set.
-  const languageTags: HreflangTag[] =
-    suffix === ""
-      ? [
-          ...Object.entries(INDIA_LANGUAGE_SLUG_HREFLANG),
-          ...Object.entries(HUB_LANGUAGE_PAGE_HREFLANG),
-        ].map(([p, hreflang]) => ({
-          hreflang,
-          href: toAbsoluteUrl(p),
-        }))
-      : [];
-
+  // Hub paths ("" suffix) never reach here — HUB_CLUSTER is matched first and
+  // carries the country hubs AND every localized homepage in one set.
   return [
     { hreflang: "en", href: globalHref },
     ...variantTags,
-    ...languageTags,
     { hreflang: "x-default", href: globalHref },
   ];
 }
@@ -727,16 +998,63 @@ const COUNTRY_LANG_SUBPAGES: Record<string, ReadonlyArray<{ hreflang: string; pa
   "/bd": [{ hreflang: "bn-BD", path: "/bd/crm-bangla" }],
 };
 
+/**
+ * A recorded cluster answers for the bare cluster root and for every member
+ * path, returning the identical set each time — that identity IS the hreflang
+ * contract, and the reason these are recorded as whole sets rather than rebuilt
+ * per path.
+ */
+function clusterTags(members: ReadonlyArray<ClusterMember>): HreflangTag[] {
+  return members.map((m) => ({ hreflang: m.hreflang, href: toAbsoluteUrl(m.path) }));
+}
+
+function isClusterMember(members: ReadonlyArray<ClusterMember>, path: string): boolean {
+  return members.some((m) => m.path === path);
+}
+
+/**
+ * Keep the query/hash on the SELF-referencing tag only, as the website does:
+ * a paginated or filtered view self-references the URL actually being served,
+ * while its alternates stay the clean market URLs.
+ */
+function withSelfQuery(
+  tags: HreflangTag[],
+  normalizedPath: string,
+  querySuffix: string,
+): HreflangTag[] {
+  if (!querySuffix) return tags;
+  const selfHref = toAbsoluteUrl(normalizedPath);
+  return tags.map((tag) =>
+    tag.href === selfHref ? { ...tag, href: selfHref + querySuffix } : tag,
+  );
+}
+
 /** Faithful port of website resolveHreflangTags(currentPath). */
 function resolveHreflangTags(currentPath: string): HreflangTag[] {
   const normalizedPath = normalizePath(currentPath);
   const querySuffix = getSearchAndHashSuffix(currentPath);
 
-  // India language sub-pages are part of the homepage-level market cluster:
-  // the mesh lists them and they return the full mesh — fully reciprocal.
-  // (/in itself is handled by getMarketClusterTags below.)
-  if (normalizedPath in INDIA_LANGUAGE_SLUG_HREFLANG) {
-    return getMarketClusterTags("/") ?? [];
+  // ── Recorded clusters first ────────────────────────────────────────────────
+  // The homepage-level mesh: 27 country hubs plus every localized homepage
+  // (/in/crm-tamil, /uae/crm-arabic, /canada/fr, /nl, …). All of them return
+  // this one set, which is what makes the group reciprocal.
+  if (normalizedPath === "/" || isClusterMember(HUB_CLUSTER, normalizedPath)) {
+    return withSelfQuery(clusterTags(HUB_CLUSTER), normalizedPath, querySuffix);
+  }
+
+  // Country page families (/pricing, /about, /contact, /features, /faq) — each
+  // its own mesh, with membership that differs per page type.
+  for (const [segment, members] of Object.entries(PAGE_FAMILY_CLUSTERS)) {
+    if (normalizedPath === `/${segment}` || isClusterMember(members, normalizedPath)) {
+      return withSelfQuery(clusterTags(members), normalizedPath, querySuffix);
+    }
+  }
+
+  // Country-aware blog cluster. Gated on an empty query: the ?category / ?region
+  // / ?q / ?page views are not equivalent across markets, so a filtered view
+  // must not advertise another market's filtered view as its alternate.
+  if (!querySuffix && isClusterMember(BLOG_CLUSTER, normalizedPath)) {
+    return clusterTags(BLOG_CLUSTER);
   }
 
   // 9-market cluster: homepage + /pricing + /services/managed-revops +
@@ -750,14 +1068,6 @@ function resolveHreflangTags(currentPath: string): HreflangTag[] {
       );
     }
     return marketClusterTags;
-  }
-
-  // Arabic UAE homepage under the canonical /uae hub. Listed in the hub-level
-  // cluster via HUB_LANGUAGE_PAGE_HREFLANG, so it returns the full mesh exactly
-  // like the India language homepages — fully reciprocal. Checked after the
-  // market-cluster lookup so /uae itself keeps the full mesh.
-  if (normalizedPath === "/uae/crm-arabic") {
-    return getMarketClusterTags("/") ?? [];
   }
 
   // Other /in/* product pages not in the cluster suffix list.
@@ -789,34 +1099,19 @@ function resolveHreflangTags(currentPath: string): HreflangTag[] {
   if (normalizedPath === "/crm-nigeria") return selfCluster("en-NG");
   if (normalizedPath === "/crm-kenya") return selfCluster("en-KE");
 
-  // French-Canada (Québec / Bill 96) route tree under /canada/fr/*. MUST be
+  // Deeper French-Canada (Québec / Bill 96) pages under /canada/fr/*. MUST be
   // checked BEFORE the /canada COUNTRY_PREFIX_SELF_HREFLANG rule below, which
-  // would otherwise mislabel these French pages as en-CA.
-  //   • /canada/fr forms a reciprocal fr-CA ↔ en-CA pair with /crm-canada.
-  //   • Deeper French pages self-reference fr-CA only — they are standalone
-  //     French surfaces, not translated twins of a specific English URL.
-  if (normalizedPath === "/canada/fr" || normalizedPath.startsWith("/canada/fr/")) {
-    if (normalizedPath === "/canada/fr") {
-      return [
-        { hreflang: "fr-CA", href: self },
-        { hreflang: "en-CA", href: toAbsoluteUrl("/crm-canada") },
-        { hreflang: "x-default", href: toAbsoluteUrl("/crm-canada") },
-      ];
-    }
+  // would otherwise mislabel these French pages as en-CA. /canada/fr itself is
+  // a HUB_CLUSTER member (it joined the hub mesh on the website 2026-08-04);
+  // the pages below it are standalone French surfaces with no English twin, so
+  // they self-reference and are then suppressed as clusters of one.
+  //
+  // /crm-canada lost its special case with that move: it was the en-CA half of
+  // a pair with /canada/fr, and now that fr-CA lives in the hub mesh the page
+  // belongs to no cluster and the website advertises nothing for it.
+  if (normalizedPath.startsWith("/canada/fr/")) {
     return [
       { hreflang: "fr-CA", href: self },
-      { hreflang: "x-default", href: self },
-    ];
-  }
-
-  // Canada-specific pages. Tag set must be IDENTICAL to the one /canada/fr
-  // emits (fr-CA / en-CA / x-default) — an extra generic "en" self-tag made the
-  // two group members advertise different variant sets, which crawlers flag as
-  // "missing reciprocal hreflang (no return tag)". (Crawl audit 2026-07-10.)
-  if (normalizedPath === "/crm-canada") {
-    return [
-      { hreflang: "fr-CA", href: toAbsoluteUrl("/canada/fr") },
-      { hreflang: "en-CA", href: self },
       { hreflang: "x-default", href: self },
     ];
   }

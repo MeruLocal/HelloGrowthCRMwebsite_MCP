@@ -305,7 +305,9 @@ export const crawlPages = defineTool({
     if (!robots) warnings.push("Could not fetch or parse /robots.txt");
 
     const sitemapUrls = robots?.sitemaps ?? [
-      new URL("/sitemap-index.xml", origin).toString(),
+      // /sitemap-index.xml 301s here since the website made /sitemap.xml the
+      // canonical index (2026-10-21).
+      new URL("/sitemap.xml", origin).toString(),
     ];
 
     const entries: { loc: string }[] = [];

@@ -190,7 +190,7 @@ const SitemapInput = z.object({
     .url()
     .optional()
     .describe(
-      "Sitemap index to expand. Falls back to DEFAULT_TARGET_URL + /sitemap-index.xml.",
+      "Sitemap index to expand. Falls back to DEFAULT_TARGET_URL + /sitemap.xml (the canonical index since 2026-10-21; /sitemap-index.xml now redirects to it).",
     ),
   timeoutMs: z
     .number()
@@ -307,7 +307,7 @@ export const validateSitemaps = defineTool({
     const base = process.env.DEFAULT_TARGET_URL ?? "";
     const indexUrl =
       args.sitemapIndexUrl ??
-      (base ? new URL("/sitemap-index.xml", base).toString() : "");
+      (base ? new URL("/sitemap.xml", base).toString() : "");
 
     if (!indexUrl) {
       return fail(

@@ -6,33 +6,232 @@ import { defineTool, fail, ok } from "./tool-types.js";
 // src/lib/india-tool-pages.ts, and src/lib/seo-content-tool-pages.ts
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Comparison pages. Most live under /compare/<slug>; entries with an explicit
-// `path` are standalone top-level comparison pages (e.g. /crm-vs-excel).
-// SYNCED_AT 2026-07-08 (verified against website master)
-const COMPARISONS: Array<{ slug: string; name: string; path?: string }> = [
-  { slug: "hubspot", name: "HubSpot" },
-  { slug: "salesforce", name: "Salesforce" },
-  { slug: "pipedrive", name: "Pipedrive" },
-  { slug: "zoho", name: "Zoho CRM" },
-  { slug: "monday-crm", name: "Monday CRM" },
-  { slug: "freshsales", name: "Freshsales" },
-  { slug: "close-crm", name: "Close CRM" },
-  { slug: "wati", name: "Wati" },
-  { slug: "aisensy", name: "AiSensy" },
-  { slug: "interakt", name: "Interakt" },
-  { slug: "hellocrm-vs-hubspot", name: "HubSpot (alternate)" },
-  { slug: "hellocrm-vs-pipedrive", name: "Pipedrive (alternate)" },
-  { slug: "best-crm-for-small-business", name: "Best CRM for Small Business" },
-  { slug: "leadsquared", name: "LeadSquared" },
-  { slug: "crm-vs-excel", name: "CRM vs Excel", path: "/crm-vs-excel" },
-  { slug: "crm-vs-google-sheets", name: "CRM vs Google Sheets", path: "/crm-vs-google-sheets" },
+// Comparison pages — 319 pages under /compare/<slug> (or standalone top-level).
+// SYNCED_AT 2026-12-04 (extracted from compare sitemap)
+const COMPARISON_SLUGS: string[] = [
+  "acculynx","act-on-vs-hubspot","activecampaign","activecampaign-vs-hubspot","activecampaign-vs-pipedrive",
+  "agile-crm","agile-crm-vs-salesforce","agile-crm-vs-zoho","airtable-vs-hubspot","airtable-vs-salesforce",
+  "aisensy-vs-gallabox","aisensy-vs-interakt","apollo","appcues","apptivo","apptivo-vs-zoho",
+  "aroflo-vs-servicem8","asana","asana-vs-zoho-projects","attio","attio-vs-airtable","attio-vs-folk",
+  "attio-vs-hubspot","base-crm-vs-pipedrive","belay","best-crm-for-small-business",
+  "bigcommerce-vs-salesforce","bigin","bigin-vs-kylas","bigin-vs-zoho-crm","birdeye","bitrix24",
+  "bitrix24-vs-freshsales","bitrix24-vs-hubspot","bitrix24-vs-pipedrive","bitrix24-vs-salesforce",
+  "bitrix24-vs-zoho","blackbaud-vs-salesforce","bland-ai","brevo-vs-hubspot","calendly","capsule",
+  "capsule-crm-vs-close-crm","capsule-crm-vs-hubspot","capsule-vs-onepagecrm","clay-vs-apollo","clickup",
+  "clickup-vs-pipedrive","clientjoy-vs-zoho","close-crm","close-crm-vs-pipedrive","close-crm-vs-salesforce",
+  "close-crm-vs-zoho","close-vs-pipedrive","constant-contact-vs-hubspot","copper-crm",
+  "copper-crm-vs-close-crm","copper-crm-vs-pipedrive","copper-crm-vs-zoho","copper-vs-hubspot",
+  "copper-vs-pipedrive","copper-vs-salesforce","copper-vs-streak","cronberry-vs-corefactors",
+  "customer-io-vs-hubspot","cvent","dialpad","docusign","doubletick-vs-wati","drift","dubsado",
+  "dynamics-365","dynamics-365-vs-dynamics-crm","dynamics-365-vs-zoho","edze-vs-privyr","engagebay",
+  "engagebay-vs-hubspot","erpnext-vs-odoo","exotel-vs-myoperator","expensify","fergus-vs-tradify",
+  "fieldpulse","flowmingo-vs-runo","focus-softnet-vs-erpnext","folk","folk-vs-attio","follow-up-boss",
+  "follow-up-boss-vs-boldtrail","follow-up-boss-vs-kvcore","freshbooks","freshbooks-vs-zoho","freshdesk",
+  "freshdesk-vs-salesforce","freshsales","freshsales-vs-hubspot","freshsales-vs-pipedrive",
+  "freshsales-vs-salesloft","freshsales-vs-zoho","freshsales-vs-zoho-crm","freshteam","front",
+  "gainsight-vs-salesforce","gallabox","gallabox-vs-wati","go-high-level","gohighlevel-vs-clickfunnels",
+  "gohighlevel-vs-hubspot","gong","gong-vs-salesforce","gorgias","happsales-vs-toolyt","honeybook",
+  "honeybook-vs-dubsado","housecall-pro","housecall-pro-vs-servicetitan","hubspot",
+  "hubspot-crm-free-vs-paid","hubspot-crm-vs-insightly","hubspot-sequences-vs-workflows",
+  "hubspot-starter-vs-professional","hubspot-vs-act-crm","hubspot-vs-activecampaign",
+  "hubspot-vs-agile-crm","hubspot-vs-freshsales","hubspot-vs-mailchimp","hubspot-vs-nimble",
+  "hubspot-vs-nutshell","hubspot-vs-salesforce","hubspot-vs-wordpress","hubspot-vs-zendesk","insightly",
+  "insightly-vs-freshsales","insightly-vs-zoho","instantly","intercom","intercom-vs-hubspot","jobber",
+  "jobber-vs-housecall-pro","jobnimbus","jobnimbus-vs-acculynx","jotform","justcall-vs-kixie","keap",
+  "keap-vs-hubspot","keap-vs-pipedrive","kit19-vs-office24by7","klaviyo","klaviyo-vs-hubspot",
+  "klaviyo-vs-salesforce","knowlarity-vs-exotel","kommo","kommo-vs-wati","kylas","kylas-vs-zoho",
+  "leadpages","leadrat","leadrat-vs-realtify","leadsquared","leadsquared-vs-kylas",
+  "leadsquared-vs-salesforce","leadsquared-vs-zoho","less-annoying-crm",
+  "less-annoying-crm-vs-pipedrive","liondesk","magneto-vs-zoho","mailchimp","manychat",
+  "maple-crm-vs-solid-performers","marketo-vs-hubspot","mekari-qontak-vs-barantum","meritto",
+  "microsoft-dynamics-crm-competitors","microsoft-dynamics-vs-salesforce","mindbody",
+  "monday-com-vs-hubspot","monday-crm","monday-vs-clickup","monday-vs-hubspot",
+  "mulesoft-vs-salesforce","myoperator-vs-knowlarity","neodove","neodove-vs-telecrm",
+  "netsuite-crm-vs-hubspot","nextiva","nimble","nimble-vs-nutshell","nimble-vs-pipedrive",
+  "notion-vs-airtable","nutshell","nutshell-vs-close-crm","nutshell-vs-pipedrive","nutshell-vs-zoho",
+  "odoo","odoo-vs-erpnext","odoo-vs-hubspot","odoo-vs-salesforce","odoo-vs-zoho-crm","openphone",
+  "oracle-crm-vs-salesforce","otter","outreach-vs-salesloft","pandadoc","pardot-vs-hubspot",
+  "pega-vs-salesforce","pipedrive","pipedrive-vs-act-crm","pipedrive-vs-agile-crm",
+  "pipedrive-vs-capsule-crm","pipedrive-vs-close-crm","pipedrive-vs-hubspot",
+  "pipedrive-vs-monday-crm","pipedrive-vs-salesforce","pipedrive-vs-salesloft","pipedrive-vs-zoho",
+  "pipeline-crm","podio-vs-pipedrive","podium","privyr-vs-kylas","propspace","quickbooks",
+  "recruiterflow-vs-zoho-recruit","respond-io","respond-io-vs-wati","retell-ai","ringcentral",
+  "ringy-vs-kixie","runo","runo-vs-telecrm","salesflare","salesflare-vs-pipedrive","salesforce",
+  "salesforce-vs-act-crm","salesforce-vs-dynamics-365","salesforce-vs-microsoft","salesforce-vs-monday",
+  "salesforce-vs-nimble","salesforce-vs-oracle-netsuite","salesforce-vs-salesforce-iq",
+  "salesforce-vs-sugar-crm","salesforce-vs-zoho","salesloft-vs-salesforce","salesmate",
+  "salesmate-vs-pipedrive","sap-vs-salesforce","sell-do","sell-do-vs-leadrat","semrush-vs-hubspot",
+  "servetel-vs-exotel","servicem8","servicem8-vs-tradify","servicenow-vs-salesforce","servicetitan",
+  "servicetitan-vs-jobber","simpro","simpro-vs-aroflo","sleekflow","sleekflow-vs-respond-io",
+  "sprout-social","streak","streak-vs-copper","stripe","sugar-crm","sugar-crm-vs-hubspot",
+  "sugarcrm-vs-salesforce","surveymonkey","tall-emu","teamgate-vs-pipedrive","telecrm",
+  "telecrm-vs-kylas","telecrm-vs-runo","teleduce-vs-corefactors","thryv","toolyt-vs-delta-sales-app",
+  "tradify","tradify-vs-simpro","trengo","twilio","vapi","vtiger","vtiger-vs-hubspot",
+  "vtiger-vs-pipedrive","vtiger-vs-salesforce","vtiger-vs-zoho","vyapar","wati-vs-aisensy",
+  "wati-vs-interakt","workiz","workiz-vs-jobber","xero-vs-myob","zendesk-sell",
+  "zendesk-sell-vs-pipedrive","zendesk-vs-salesforce","zendesk-vs-zoho-desk","zoho",
+  "zoho-cliq-vs-slack","zoho-crm-accounts-vs-contacts-features-comparison","zoho-crm-vs-act-crm",
+  "zoho-crm-vs-capsule-crm","zoho-crm-vs-crm-plus","zoho-crm-vs-nimble","zoho-crm-vs-salesforce",
+  "zoho-crm-vs-sugar-crm","zoho-desk-vs-freshdesk","zoho-invoice-vs-freshbooks",
+  "zoho-mail-vs-google-workspace","zoho-one-vs-zoho-crm","zoho-sign-vs-docusign",
+  "zoho-social-vs-hootsuite","zoho-vs-freshsales","zoho-vs-google","zoho-vs-hubspot",
+  "zoho-vs-microsoft","zoho-vs-odoo","zoho-vs-pipedrive","zoho-vs-salesforce","zoho-vs-tally",
+  "zoho-vs-xero","zoko","zoominfo",
 ];
 
-const INDUSTRIES = [
-  "Real Estate", "Legal", "Healthcare", "Manufacturing", "SaaS",
-  "Recruitment", "Finance", "Construction", "Education", "Insurance",
-  "Retail", "E-commerce", "Hospitality", "Logistics", "Automotive",
-  "Professional Services", "Non-Profit", "Technology", "Media", "Consulting",
+const COMPARISON_STANDALONE_PATHS: Record<string, string> = {
+  "crm-vs-excel": "/crm-vs-excel",
+  "crm-vs-google-sheets": "/crm-vs-google-sheets",
+};
+
+function comparisonUrl(slug: string): string {
+  return `https://hellogrowthcrm.com${COMPARISON_STANDALONE_PATHS[slug] ?? `/compare/${slug}`}`;
+}
+
+function slugToName(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => (w === "vs" ? "vs" : w === "crm" ? "CRM" : w === "ai" ? "AI" : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
+
+// Industry vertical pages — 440 pages under /crm-for/<slug>, 19 category indexes.
+// SYNCED_AT 2026-12-04 (extracted from crm-for sitemap)
+const INDUSTRY_CATEGORIES: string[] = [
+  "agriculture-allied","automotive-transport","construction-infrastructure","consulting-professional",
+  "education-training","financial-services-banking","healthcare-wellness","hospitality-food",
+  "hr-recruitment-staffing","legal-compliance","logistics-export-trade","manufacturing",
+  "marketing-creative-agencies","nonprofits-cooperatives","personal-local-services",
+  "real-estate-property","retail-stores","saas-it-technology","travel-tourism-events",
+];
+
+const INDUSTRY_SLUGS: string[] = [
+  "abacus-math-centers","accounting","acting-drama-schools","acupuncture-clinics",
+  "addiction-treatment-centers","adult-education-centers","advertising-agencies","after-school-programs",
+  "agencies","agri-tech-companies","agriculture-allied-businesses","agriculture-input-dealers",
+  "ai-ml-companies","allergy-immunology-clinics","aluminum-fabricators","angel-investor-networks",
+  "animation-vfx-institutes","asset-heavy-businesses","auction-houses-market-yards","audit-firms",
+  "auto-auction-companies","auto-body-repair","auto-dealers","auto-glass-replacement",
+  "auto-service-workshops","auto-spare-parts-dealers","ayurveda-wellness","ayurvedic-clinics",
+  "bakeries","bank-exam-coaching","banking-nbfcs","barber-shops","beauty-salons","branding-agencies",
+  "brewery-distillery","broadband-isp-companies","building-material-suppliers","business-loan-companies",
+  "business-process-outsourcing","business-valuation-firms","ca-coaching-centers","ca-firm","ca-firms",
+  "cable-wire-manufacturers","cafes","car-dealerships","car-rental-companies","cardiology-clinics",
+  "career-counseling","catering-services","cctv-installation","cfa-exam-coaching",
+  "chartered-accountants","chartered-financial-analysts","chemical-distributors","chess-academies",
+  "chiropractic-clinics","chit-fund-companies","civil-contractors","clinical-research-organizations",
+  "cloud-kitchens","cloud-services-providers","co-living-spaces","coaching-institute",
+  "cold-storage-operators","college-admission-consultants","commercial-real-estate-brokers",
+  "commercial-vehicle-dealers","commodity-brokers","company-secretaries","compliance-consulting",
+  "construction","consulting","content-writing-agencies","cooperative-societies",
+  "corporate-gifting-companies","corporate-wellness-companies","cosmetic-surgery-clinics",
+  "courier-delivery-companies","courts-arbitration-legal-institutions","creators-royalties-ip-owners",
+  "credit-counseling","cricket-academies","crm-for-academic-journal-publishers",
+  "crm-for-agricultural-equipment-manufacturers","crm-for-agricultural-exporters",
+  "crm-for-aquaculture-fish-farming","crm-for-auto-accessories-stores",
+  "crm-for-automotive-parts-manufacturers","crm-for-baby-products-stores",
+  "crm-for-beverage-manufacturers","crm-for-blood-banks","crm-for-bookkeeping-services",
+  "crm-for-bookstores","crm-for-ceramics-tile-manufacturers","crm-for-co-working-spaces",
+  "crm-for-coaching-centers","crm-for-commercial-real-estate-developers","crm-for-corporate-training",
+  "crm-for-cosmetics-retailers","crm-for-credit-rating-agencies","crm-for-cross-border-trade",
+  "crm-for-customs-brokers","crm-for-dairy-farms","crm-for-dance-academies",
+  "crm-for-data-center-operators","crm-for-dialysis-centers","crm-for-driving-schools",
+  "crm-for-duty-free-shops","crm-for-electricity-distribution","crm-for-electronics-retailers",
+  "crm-for-engineering-colleges","crm-for-export-companies","crm-for-fantasy-sports-platforms",
+  "crm-for-fashion-retailers","crm-for-food-equipment-manufacturers","crm-for-footwear-retailers",
+  "crm-for-forensic-investigation-firms","crm-for-freight-forwarders",
+  "crm-for-furniture-manufacturers","crm-for-furniture-stores","crm-for-garment-exporters",
+  "crm-for-garment-manufacturers","crm-for-gem-jewelry-exporters","crm-for-grocery-stores",
+  "crm-for-gym-equipment-suppliers","crm-for-handicraft-exporters","crm-for-handicraft-stores",
+  "crm-for-home-decor-stores","crm-for-hospitals","crm-for-hr-consulting-firms",
+  "crm-for-hvac-manufacturers","crm-for-import-export-consultants","crm-for-interior-design-firms",
+  "crm-for-it-staffing-firms","crm-for-ivf-fertility-clinics","crm-for-jewelry-stores",
+  "crm-for-k12-schools","crm-for-language-schools","crm-for-marine-insurance-companies",
+  "crm-for-maritime-law-firms","crm-for-maritime-security-companies","crm-for-mba-institutes",
+  "crm-for-medical-device-manufacturers","crm-for-microfinance-institutions",
+  "crm-for-mineral-exporters","crm-for-modular-kitchen-dealers","crm-for-montessori-schools",
+  "crm-for-music-academies","crm-for-nbfc-lending","crm-for-nursing-homes-senior-care",
+  "crm-for-office-supplies-retailers","crm-for-offshore-oil-services","crm-for-oncology-centers",
+  "crm-for-organic-stores","crm-for-paint-manufacturers","crm-for-patent-ip-firms",
+  "crm-for-pet-supplies-stores","crm-for-pharmaceutical-manufacturers","crm-for-placement-agencies",
+  "crm-for-port-terminal-operators","crm-for-poultry-farms","crm-for-preschools",
+  "crm-for-professional-training-institutes","crm-for-pump-valve-manufacturers",
+  "crm-for-quantum-computing-companies","crm-for-real-estate-brokers",
+  "crm-for-residential-real-estate-developers","crm-for-retail-banks",
+  "crm-for-safety-training-companies","crm-for-satellite-communications","crm-for-ship-brokers",
+  "crm-for-ship-owners-operators","crm-for-ship-repair-companies","crm-for-shipping-agencies",
+  "crm-for-signage-display-manufacturers","crm-for-skill-development-programs",
+  "crm-for-smart-home-installers","crm-for-solar-installation-companies","crm-for-sports-academies",
+  "crm-for-sports-analytics-companies","crm-for-sports-apparel-brands",
+  "crm-for-sports-equipment-retailers","crm-for-study-abroad-consultants",
+  "crm-for-technical-training-centers","crm-for-textile-manufacturers","crm-for-theme-parks",
+  "crm-for-toy-stores","crm-for-trading-houses","crm-for-tuition-centers",
+  "crm-for-university-admissions-consultants","crm-for-upsc-coaching",
+  "crm-for-vastu-feng-shui-consultants","crm-for-vocational-training-centers",
+  "crypto-digital-assets-web3","culinary-baking-schools","cybersecurity-companies",
+  "data-analytics-companies","debt-collection-agencies","dental-clinics","dermatology-clinics",
+  "digital-marketing-agencies","digital-skills-bootcamps","diploma-polytechnic-institutes",
+  "drawing-art-schools","driving-school","driving-schools","ecommerce","edtech-platforms","education",
+  "electric-vehicle-dealers","electrical-contractors","electrical-goods-distributors",
+  "elevator-lift-companies","employee-benefits-advisors","endocrinology-clinics",
+  "energy-power-generation","ent-clinics","epc-engineering-procurement-construction",
+  "erp-implementation-firms","ethnic-wear-saree-stores","event-catering-services",
+  "event-decoration-companies","event-management-companies","event-media","event-ticketing-companies",
+  "facility-management-companies","family-offices","fashion-design-institutes","fertilizer-dealers",
+  "field-service","field-service-amc","film-making-schools","film-production-companies",
+  "financial-planners","financial-services","financial-services-non-bank","fintech-companies",
+  "fire-safety-companies","fitness-equipment-suppliers","fleet-management-companies",
+  "flight-training-academies","flooring-contractors","food-court-operators","food-distributors",
+  "football-academies","forex-dealers","forex-money-changers","franchise-based-businesses",
+  "franchise-consultants","franchise-restaurants","game-development-studios",
+  "gastroenterology-clinics","gems-jewellery","generator-dealers","gift-shops","gold-loan-companies",
+  "government-exam-coaching","graphic-design-agencies","gst-consultants","gyms","gynecology-clinics",
+  "handyman-services","healthcare","hobby-craft-stores","holding-investment-companies",
+  "home-appliances-retailers","home-cleaning-services","home-healthcare","homeopathy-clinics",
+  "homeschooling-services","hospitality","hr-staffing-payroll","hvac-companies","ice-cream-parlors",
+  "ielts-toefl-centers","immigration-consultants","industrial-equipment-suppliers",
+  "industrial-park-developers","infrastructure-project-consultants","insurance","insurance-agencies",
+  "insurance-companies","interior-design","interior-design-institutes","invoice-discounting",
+  "it-sector","jee-coaching-centers","juice-bars","kids-clothing-stores","label-printers",
+  "laboratories","land-developers","landscaping-companies","laundry-services","legal","life-coaching",
+  "loan-dsas","logistics","managed-it-services","management-consultants","manpower-staffing-agencies",
+  "manufacturing","market-research-firms","marketing-agencies","martial-arts-schools",
+  "matrimonial-agencies","matrimonial-services","meal-kit-delivery-services",
+  "medical-equipment-dealers","medical-equipment-suppliers","medical-tourism-facilitators",
+  "meditation-centers","mental-health-counselors","mep-contractors","mobile-app-developers",
+  "mobile-phone-retailers","mortgage-brokers-india","motorcycle-dealers","music-instrument-schools",
+  "music-instruments-stores","music-production-schools","music-production-studios",
+  "mutual-fund-distributors","neet-coaching-centers","nephrology-clinics","neurology-clinics",
+  "nonprofits-trusts","nursing-homes","nutritionists-dietitians","occupational-therapy",
+  "offset-printers","online-fashion-retailers","ophthalmology-clinics","optical-stores",
+  "orthopedic-clinics","packaged-food-brands","packaging-companies","packers-movers",
+  "pain-management-clinics","pathology-lab","payroll-services","pediatric-clinics",
+  "peer-to-peer-lending","personal-local-services","personal-training","pest-control-services",
+  "pet-grooming","pharma-distributor","pharmaceutical-companies","pharmacy-chains",
+  "photography-and-videography-services","photography-studios","physiotherapy-clinics",
+  "plumbing-contractors","portfolio-management-services","pr-agencies","pre-school-chains",
+  "printing-agency","printing-companies","private-label-food-brands","property-investment-advisors",
+  "property-management-companies","psychiatry-clinics","pulmonology-clinics","radiology-centers",
+  "radiology-diagnostic-centers","recruitment","rehabilitation-centers","renovation-remodeling",
+  "restaurants","retail","risk-management-firms","robotics-coding-bootcamps","roofing-contractors",
+  "rubber-plastics-manufacturers","saas","saas-reseller","safety-equipment-suppliers",
+  "sanitary-ware-dealers","scholarship-consulting","security-agencies","security-guard-companies",
+  "seed-companies","seo-agencies","skill-training-institutes","sleep-disorder-clinics",
+  "small-business-crm","snack-food-manufacturers","sneaker-streetwear-stores","social-media-agencies",
+  "software-development-companies","solar-epc-contractors","solar-panel-dealers",
+  "solar-water-heater-dealers","spa-massage-parlors","special-education-schools",
+  "speech-therapy-centers","spoken-english-centers","sports-clubs","sports-goods-retailers",
+  "stationery-stores","steel-fabricators","stock-brokers","strategy-consultants",
+  "student-accommodation-providers","supply-chain-consultants","swimming-academies",
+  "swimming-pool-builders","tattoo-studios","tax-practitioners","telemedicine-platforms",
+  "test-prep-centers","textile-trading-companies","tiles-ceramic-dealers","tour-operators",
+  "tractor-dealers","translation-services","travel-agencies","travel-agent",
+  "truck-commercial-vehicle-dealers","two-wheeler-dealers","tyre-retailers","urology-clinics",
+  "used-car-dealers","vehicle-inspection-services","virtual-assistant-services",
+  "visa-processing-services","warehouse-leasing-companies","watch-luxury-goods-stores",
+  "waterproofing-contractors","wealth-management-firms","web-development-agencies","wedding-planners",
+  "weight-loss-clinics","wellness-centers","wine-spirits-importers",
+  "workplace-safety-consultants","wound-care-clinics","yoga-centers",
 ];
 
 // All 119 free tools — exact titles from ToolsHub.tsx + india-tool-pages.ts + seo-content-tool-pages.ts
@@ -297,7 +496,7 @@ export const contentGetComparison = defineTool({
   }),
   definition: {
     name: "content_get_comparison",
-    description: "Get metadata for a competitor comparison page by slug.",
+    description: "Get metadata for a competitor comparison page by slug. Use fetch_page_content for full content.",
     inputSchema: {
       type: "object",
       properties: {
@@ -308,42 +507,82 @@ export const contentGetComparison = defineTool({
     },
   },
   async handle(args) {
-    const comp = COMPARISONS.find((c) => c.slug === args.slug);
-    if (!comp) return fail(`Comparison "${args.slug}" not found. Use content_list_comparisons to see all slugs.`);
-    return ok({ ...comp, url: `https://hellogrowthcrm.com${comp.path ?? `/compare/${comp.slug}`}` });
+    if (!COMPARISON_SLUGS.includes(args.slug)) return fail(`Comparison "${args.slug}" not found. Use content_list_comparisons to see all slugs.`);
+    return ok({ slug: args.slug, name: slugToName(args.slug), url: comparisonUrl(args.slug) });
   },
 });
 
 export const contentListComparisons = defineTool({
-  schema: z.object({}),
+  schema: z.object({
+    search: z.string().optional().describe("Filter comparisons by keyword in slug."),
+  }),
   definition: {
     name: "content_list_comparisons",
-    description: "List all competitor comparison pages available on hellogrowthcrm.com.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    description: "List all 319 competitor comparison pages on hellogrowthcrm.com. Filterable by keyword.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        search: { type: "string", description: "Keyword filter on slug." },
+      },
+      additionalProperties: false,
+    },
   },
-  async handle(_args) {
+  async handle(args) {
+    let slugs = COMPARISON_SLUGS;
+    if (args.search) {
+      const q = args.search.toLowerCase();
+      slugs = slugs.filter((s) => s.includes(q));
+    }
     return ok({
-      count: COMPARISONS.length,
-      comparisons: COMPARISONS.map((c) => ({ ...c, url: `https://hellogrowthcrm.com${c.path ?? `/compare/${c.slug}`}` })),
+      total: COMPARISON_SLUGS.length,
+      filtered: slugs.length,
+      comparisons: slugs.map((s) => ({ slug: s, name: slugToName(s), url: comparisonUrl(s) })),
     });
   },
 });
 
 export const contentListIndustries = defineTool({
-  schema: z.object({}),
+  schema: z.object({
+    search: z.string().optional().describe("Filter industries by keyword in slug."),
+    category: z.string().optional().describe("Filter by category slug (e.g. healthcare-wellness). Use without value to list categories."),
+  }),
   definition: {
     name: "content_list_industries",
-    description: "List all industry vertical pages available on hellogrowthcrm.com.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    description: "List all 440 industry vertical pages on hellogrowthcrm.com across 19 categories. Filterable by keyword or category.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        search: { type: "string", description: "Keyword filter on slug." },
+        category: { type: "string", description: "Category slug filter. Omit value to list categories." },
+      },
+      additionalProperties: false,
+    },
   },
-  async handle(_args) {
+  async handle(args) {
+    if (args.category === "" || args.category === undefined && !args.search) {
+      return ok({
+        total_pages: INDUSTRY_SLUGS.length,
+        categories: INDUSTRY_CATEGORIES.map((c) => ({
+          slug: c,
+          name: slugToName(c),
+          url: `https://hellogrowthcrm.com/crm-for/categories/${c}`,
+        })),
+      });
+    }
+
+    let slugs = INDUSTRY_SLUGS;
+    if (args.search) {
+      const q = args.search.toLowerCase();
+      slugs = slugs.filter((s) => s.includes(q));
+    }
+    if (args.category) {
+      const cat = args.category.toLowerCase();
+      slugs = slugs.filter((s) => s.includes(cat));
+    }
     return ok({
-      count: INDUSTRIES.length,
-      industries: INDUSTRIES.map((name) => ({
-        name,
-        slug: name.toLowerCase().replace(/\s+/g, "-"),
-        url: `https://hellogrowthcrm.com/crm-for-${name.toLowerCase().replace(/\s+/g, "-")}`,
-      })),
+      total: INDUSTRY_SLUGS.length,
+      filtered: slugs.length,
+      industries: slugs.map((s) => ({ slug: s, name: slugToName(s), url: `https://hellogrowthcrm.com/crm-for/${s}` })),
     });
   },
 });

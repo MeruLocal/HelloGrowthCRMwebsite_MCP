@@ -246,7 +246,7 @@ const ALTERNATIVES_SHORTLIST: Record<string, { competitor: string; route: string
     competitor: "Less Annoying CRM",
     route: null,
     picks: [
-      { name: "HelloGrowthCRM", blurb: "Just as fast to set up as LACRM, but adds AI lead scoring, sequences, dialer, and WhatsApp for growing teams — at $10/user/mo vs LACRM's $15.", isUs: true },
+      { name: "HelloGrowthCRM", blurb: "Just as fast to set up as LACRM, but adds AI lead scoring, sequences, dialer, and WhatsApp for growing teams — at $12/user/mo vs LACRM's $15.", isUs: true },
       { name: "Pipedrive", blurb: "Visual pipeline with automations — scales better than LACRM when your team adds reps and needs forecasting." },
       { name: "HubSpot", blurb: "Free CRM tier — if you want LACRM simplicity with optional marketing tools available as you grow." },
       { name: "Zoho CRM", blurb: "Entry-level pricing with room to grow — Zoho Bigin or Zoho CRM Free suit teams outgrowing LACRM's static contacts." },
@@ -256,7 +256,7 @@ const ALTERNATIVES_SHORTLIST: Record<string, { competitor: string; route: string
     competitor: "Keap",
     route: null,
     picks: [
-      { name: "HelloGrowthCRM", blurb: "AI lead scoring, dialer, WhatsApp, and sales automation at $10/user/mo — built for revenue-focused SMBs that find Keap's $299/mo base price hard to justify.", isUs: true },
+      { name: "HelloGrowthCRM", blurb: "AI lead scoring, dialer, WhatsApp, and sales automation at $12/user/mo — built for revenue-focused SMBs that find Keap's $299/mo base price hard to justify.", isUs: true },
       { name: "ActiveCampaign", blurb: "Automation-first CRM — strong email marketing and segmentation at a lower entry price than Keap." },
       { name: "HubSpot", blurb: "CRM + Marketing Hub — when you want Keap's all-in-one promise with a larger vendor's integrations and free tier." },
       { name: "Pipedrive", blurb: "Sales pipeline CRM — if Keap's marketing automation is underused and you primarily need deal tracking." },
@@ -296,7 +296,7 @@ const ALTERNATIVES_SHORTLIST: Record<string, { competitor: string; route: string
     competitor: "Nutshell",
     route: null,
     picks: [
-      { name: "HelloGrowthCRM", blurb: "AI lead scoring, built-in dialer, and WhatsApp at $10/user/mo — covers Nutshell's clean UI and reporting at less than a quarter the Pro price.", isUs: true },
+      { name: "HelloGrowthCRM", blurb: "AI lead scoring, built-in dialer, and WhatsApp at $12/user/mo — covers Nutshell's clean UI and reporting at less than a quarter the Pro price.", isUs: true },
       { name: "Pipedrive", blurb: "Visual pipeline CRM — comparable simplicity to Nutshell with strong mobile app and lower per-seat cost." },
       { name: "HubSpot", blurb: "CRM + Marketing Hub — when Nutshell's reporting needs to grow into full funnel attribution and email marketing." },
       { name: "Zoho CRM", blurb: "Suite value — if you want Nutshell's SMB focus inside a broader ecosystem with dialer and AI included." },
@@ -326,7 +326,7 @@ const ALTERNATIVES_SHORTLIST: Record<string, { competitor: string; route: string
     competitor: "Microsoft Dynamics 365",
     route: "/dynamics-365-alternative",
     picks: [
-      { name: "HelloGrowthCRM", blurb: "Fast-deploy AI CRM at $10/user/mo — purpose-built for SMB sales teams that need Dynamics-class pipeline management without the Microsoft licensing complexity.", isUs: true },
+      { name: "HelloGrowthCRM", blurb: "Fast-deploy AI CRM at $12/user/mo — purpose-built for SMB sales teams that need Dynamics-class pipeline management without the Microsoft licensing complexity.", isUs: true },
       { name: "Salesforce", blurb: "Enterprise CRM — the primary Dynamics competitor for large-scale implementations requiring deep customization." },
       { name: "HubSpot", blurb: "CRM + Marketing Hub — when Dynamics' power is overkill and you want a faster-deploying alternative with strong marketing tools." },
       { name: "Zoho CRM", blurb: "Suite value — competes with Dynamics on breadth at a fraction of the Microsoft licensing cost." },
@@ -371,7 +371,7 @@ const WA_ALTERNATIVES: WaAlternativeDetail[] = [
       ["Email automation", "Yes — sequences included", "Not available"],
       ["Broadcast messaging", "Yes — via WhatsApp", "Yes — core feature"],
       ["Chatbot / automation", "Workflow automation included", "Chatbot builder available"],
-      ["Pricing", "From $10/user/mo (all-in-one)", "From $49/mo (WhatsApp only)"],
+      ["Pricing", "From $12/user/mo (all-in-one)", "From $49/mo (WhatsApp only)"],
     ],
     faqQuestions: [
       "Why should I use HelloGrowthCRM instead of WATI?",
@@ -402,7 +402,7 @@ const WA_ALTERNATIVES: WaAlternativeDetail[] = [
       ["Email automation", "Included", "Not available"],
       ["WhatsApp broadcasts", "Yes", "Yes — core feature"],
       ["Chatbot automation", "Workflow automation", "Chatbot builder available"],
-      ["Pricing", "From $10/user/mo", "From ₹999/mo (broadcasts only)"],
+      ["Pricing", "From $12/user/mo", "From ₹999/mo (broadcasts only)"],
     ],
     faqQuestions: [
       "How is HelloGrowthCRM better than AiSensy?",
@@ -433,7 +433,7 @@ const WA_ALTERNATIVES: WaAlternativeDetail[] = [
       ["Email sequences", "Included", "Not available"],
       ["WhatsApp catalog / commerce", "Limited", "Yes — D2C-focused"],
       ["Shared team inbox", "Yes", "Yes"],
-      ["Pricing", "From $10/user/mo", "From $15/mo (WhatsApp only)"],
+      ["Pricing", "From $12/user/mo", "From $15/mo (WhatsApp only)"],
     ],
     faqQuestions: [
       "Why switch from Interakt to HelloGrowthCRM?",
@@ -464,7 +464,7 @@ const WA_ALTERNATIVES: WaAlternativeDetail[] = [
       ["Email automation", "Included", "Not available"],
       ["WhatsApp broadcasts", "Yes", "Yes — core feature"],
       ["Bot builder", "Workflow automation", "No-code bot builder"],
-      ["Pricing", "From $10/user/mo", "From $40/mo (WhatsApp only)"],
+      ["Pricing", "From $12/user/mo", "From $40/mo (WhatsApp only)"],
     ],
     faqQuestions: [
       "Why is HelloGrowthCRM a better alternative to Gallabox?",
@@ -495,7 +495,7 @@ const WA_ALTERNATIVES: WaAlternativeDetail[] = [
       ["Email sequences", "Included", "Not available"],
       ["Team inbox", "Yes", "Yes"],
       ["WhatsApp broadcasts", "Yes", "Yes — core feature"],
-      ["Pricing", "From $10/user/mo", "From ₹2,500/mo"],
+      ["Pricing", "From $12/user/mo", "From ₹2,500/mo"],
     ],
     faqQuestions: [
       "Why switch from DoubleTick to HelloGrowthCRM?",
@@ -755,8 +755,8 @@ const SWITCH_GUIDES: SwitchGuide[] = [
       ["WhatsApp messaging", "Native — no third-party setup", "Requires third-party integration"],
       ["AI lead scoring", "Included in all plans", "Dynamics 365 Copilot — additional cost"],
       ["Free plan", "Yes — 150 leads, no credit card", "No free plan"],
-      ["India pricing (INR)", "₹899/user/month — GST-inclusive", "USD only — no INR pricing"],
-      ["Managed RevOps", "Growth Engine included — from $1,499/month", "Requires certified Microsoft partner"],
+      ["India pricing (INR)", "₹899/user/month + 18% GST", "USD only — no INR pricing"],
+      ["Managed RevOps", "Growth Engine included — from $1,500/month", "Requires certified Microsoft partner"],
     ],
     migrationSteps: [
       "Export your Dynamics 365 data: Settings → Data Management → Export Data (or use Advanced Find → Export to Excel). Export Accounts, Contacts, Leads, and Opportunities.",

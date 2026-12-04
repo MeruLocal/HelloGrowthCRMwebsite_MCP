@@ -77,8 +77,9 @@ describe("static data integrity", () => {
 describe("COUNTRY_PRICING", () => {
   it("quotes the Growth CRM plan per user, not the Managed RevOps retainer", () => {
     const usa = COUNTRY_PRICING.find((p) => p.countrySlug === "usa")!;
-    expect(usa.growthPriceShort).toBe("$10/user/mo");
-    // $12 per HG-004 (2026-08-12) — canonical in hellocrmwebsite pricing-constants.ts.
+    // D-EXP-62 (2026-11-12): USD annual is a PER-YEAR price, not a per-month one.
+    expect(usa.growthPriceShort).toBe("USD 100/user/year, billed annually");
+    expect(usa.growthPriceAnnual).toBe("USD 100/user/year, billed annually");
     expect(usa.growthPriceMonthly).toBe("$12/user/mo monthly");
     // Regression guard: the retainer figures must never reappear here.
     for (const row of COUNTRY_PRICING) {
@@ -86,6 +87,45 @@ describe("COUNTRY_PRICING", () => {
         /[\d,]{4,}/,
       );
     }
+  });
+
+  it("never republishes a retired price", () => {
+    const everyPriceString = COUNTRY_PRICING.flatMap((row) => [
+      row.growthPriceShort,
+      row.growthPriceMonthly,
+      row.growthPriceAnnual,
+      row.pricingSummaryLine,
+    ]).join(" ");
+    // "$10/user" was retired with the move to an annual per-year price, and
+    // "₹1,099" matched no Razorpay plan and no GST arithmetic. Both were served
+    // by this mirror for months; pricing-constants.ts forbids either returning.
+    expect(everyPriceString).not.toMatch(/\$10\/user/);
+    expect(everyPriceString).not.toContain("₹1,099");
+    // Never publish a derived monthly equivalent of the USD annual price.
+    expect(everyPriceString).not.toContain("$8.33");
+  });
+
+  it("bills the UK and UAE in USD, with no local-currency price", () => {
+    // Checkout bills both in USD since 2026-11-12; local currency is live for
+    // Australia only. A £ or AED per-seat figure here describes a checkout that
+    // does not exist.
+    for (const slug of ["uk", "uae"]) {
+      const row = COUNTRY_PRICING.find((p) => p.countrySlug === slug)!;
+      expect(row.billedIn).toBe("USD");
+      expect(row.growthPriceShort).toBe("$12/user/mo");
+      expect(row.growthPriceShort).not.toMatch(/[£]|AED/);
+    }
+    expect(COUNTRY_PRICING.find((p) => p.countrySlug === "au")!.billedIn).toBe("AUD");
+  });
+
+  it("always presents the India price with GST added, never inclusive", () => {
+    const india = COUNTRY_PRICING.find((p) => p.countrySlug === "in")!;
+    expect(india.growthPriceShort).toContain("+ GST");
+    expect(india.taxNote).toContain("18% GST");
+    // ₹899 is the rate on BOTH billing modes — annual buys 2 free months, not
+    // a lower monthly rate.
+    expect(india.growthPriceMonthly).toContain("899");
+    expect(india.growthPriceAnnual).toContain("8,990");
   });
 
   it("carries no Starter tier — the ladder is Free → Growth → Enterprise", () => {
@@ -108,8 +148,8 @@ describe("COUNTRY_PRICING", () => {
 describe("MANAGED_REVOPS", () => {
   it("holds the flat retainers at their current prices", () => {
     expect(MANAGED_REVOPS.usa).toEqual([
-      { slug: "growth-engine", name: "Growth Engine", priceLabel: "$1,499/mo flat", priceValue: "1499", priceCurrency: "USD" },
-      { slug: "revops-partner", name: "RevOps Partner", priceLabel: "$3,999/mo flat", priceValue: "3999", priceCurrency: "USD" },
+      { slug: "growth-engine", name: "Growth Engine", priceLabel: "$1,500/mo flat", priceValue: "1500", priceCurrency: "USD" },
+      { slug: "revops-partner", name: "RevOps Partner", priceLabel: "$4,000/mo flat", priceValue: "4000", priceCurrency: "USD" },
     ]);
   });
 
@@ -210,6 +250,8 @@ describe("getHreflangTags", () => {
   });
 
   it("meshes /free-trial and /tools across all markets (site change 2026-08-05)", () => {
+    // These two stayed in the 8-market mesh when /pricing moved out of it into
+    // the 26-market country page families.
     expect(langsOf("/free-trial")).toContain("en-GB");
     expect(langsOf("/au/free-trial")).toContain("en-AU");
     expect(langsOf("/tools")).toContain("en-IN");
@@ -225,14 +267,53 @@ describe("getHreflangTags", () => {
     expect(langs).not.toContain("en-GB");
   });
 
-  it("pairs /crm-canada with /canada/fr bidirectionally", () => {
-    const canada = getHreflangLanguageMap("/crm-canada");
-    expect(canada["en-CA"]).toBe("https://hellogrowthcrm.com/crm-canada");
-    expect(canada["fr-CA"]).toBe("https://hellogrowthcrm.com/canada/fr");
-
+  it("carries fr-CA in the hub mesh, not in a pair with /crm-canada", () => {
+    // /canada/fr joined the hub-level cluster on the website 2026-08-04: it
+    // previously paired with /crm-canada, but next.config.js now 301s
+    // /crm-canada → /canada, and an hreflang target that redirects is dropped
+    // by Google, which orphaned fr-CA entirely. Every hub now advertises it.
     const fr = getHreflangLanguageMap("/canada/fr");
     expect(fr["fr-CA"]).toBe("https://hellogrowthcrm.com/canada/fr");
-    expect(fr["en-CA"]).toBe("https://hellogrowthcrm.com/crm-canada");
+    expect(fr["en-CA"]).toBe("https://hellogrowthcrm.com/canada");
+    expect(fr["en-IN"]).toBe("https://hellogrowthcrm.com/in");
+
+    const home = getHreflangLanguageMap("/");
+    expect(home["fr-CA"]).toBe("https://hellogrowthcrm.com/canada/fr");
+    expect(home["nl-NL"]).toBe("https://hellogrowthcrm.com/nl");
+
+    // /crm-canada belongs to no cluster now, so the website advertises nothing.
+    expect(getHreflangTags("/crm-canada")).toEqual([]);
+  });
+
+  it("meshes the full country-hub set, not just the 8 pricing markets", () => {
+    const home = getHreflangLanguageMap("/");
+    // 19 hubs beyond the 8 pricing markets were missing from this mirror
+    // entirely until the 2026-12-04 sync.
+    for (const [tag, path] of [
+      ["en-NG", "/ng"], ["en-ZA", "/za"], ["en-IE", "/ie"], ["en-DE", "/de"],
+      ["en-SA", "/sa"], ["en-EG", "/eg"], ["en-MY", "/my"], ["en-TH", "/th"],
+    ] as const) {
+      expect(home[tag], tag).toBe(`https://hellogrowthcrm.com${path}`);
+    }
+  });
+
+  it("meshes the country-aware blog cluster, and only its clean hubs", () => {
+    // Website change 2026-10-22. The query-param views are not equivalent
+    // across markets, so a filtered view must not advertise another market's.
+    const blog = getHreflangLanguageMap("/blog");
+    expect(blog["en-IN"]).toBe("https://hellogrowthcrm.com/in/blog");
+    expect(blog["x-default"]).toBe("https://hellogrowthcrm.com/blog");
+    expect(getHreflangLanguageMap("/in/blog")).toEqual(blog);
+    // A hub outside the 8 blog markets publishes no blog cluster.
+    expect(getHreflangTags("/bd/blog")).toEqual([]);
+  });
+
+  it("meshes /demo except the two markets that canonicalise to it", () => {
+    // /demo joined 2026-08-18; /au/demo and /canada/demo are byte-identical to
+    // /demo and canonicalise to it, so they are excluded outright.
+    expect(getHreflangLanguageMap("/demo")["en-IN"]).toBe("https://hellogrowthcrm.com/in/demo");
+    expect(getHreflangTags("/au/demo")).toEqual([]);
+    expect(getHreflangTags("/canada/demo")).toEqual([]);
   });
 
   it("suppresses deeper French pages that have no English twin", () => {
@@ -280,7 +361,7 @@ describe("getHreflangTags", () => {
     });
 
     it("leaves genuine multi-URL clusters untouched", () => {
-      for (const path of ["/", "/pricing", "/usa", "/in/crm-hindi", "/ng", "/crm-canada"]) {
+      for (const path of ["/", "/pricing", "/usa", "/in/crm-hindi", "/ng", "/canada/fr"]) {
         expect(getHreflangTags(path).length, path).toBeGreaterThan(1);
       }
     });
