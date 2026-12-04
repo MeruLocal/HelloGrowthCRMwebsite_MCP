@@ -161,6 +161,10 @@ export const TOOL_TITLES: Readonly<Record<string, string>> = {
   solutions_list_whatsapp_use_cases: "List WhatsApp Use Cases",
   solutions_get_managed_revops: "Get Managed RevOps Solution",
 
+  // ── Site-wide page index ──────────────────────────────────────────────────
+  site_get_page_index: "Get Site Page Index",
+  site_list_pages: "List Site Pages by Section",
+
   // ── Buyer intent ───────────────────────────────────────────────────────────
   buyer_find_answer_pages: "Find Buyer Answer Pages",
 };

@@ -59,16 +59,16 @@ describe("pricing truth — no response carries a price that matches nothing bil
   it("India Growth states ₹899 and GST, monthly and annual", async () => {
     const json = JSON.parse(await text(pricingGetPlans, { region: "india", plan: "growth" }));
     const growth = json.india_inr.plans[0];
-    expect(growth.price_monthly).toBe("₹899/user/month + 18% GST (same rate; annual adds 2 months free)");
+    expect(growth.price_monthly).toBe("₹899/user/mo + GST, billed monthly");
     expect(growth.price_annual).toBe(
-      "₹899/user/month + 18% GST (annual — 10 months paid, 2 months free = ₹8,990/user/year + GST)",
+      "₹8,990/user/year + GST (10 months paid, 2 free — ₹749/user/mo equivalent)",
     );
   });
 
-  it("USD Growth matches website pricing-constants.ts ($10 annual, $12 monthly)", async () => {
+  it("USD Growth matches website pricing-constants.ts (USD 100/year annual, $12 monthly)", async () => {
     const json = JSON.parse(await text(pricingGetPlans, { region: "global", plan: "growth" }));
     const growth = json.global_usd.plans[0];
-    expect(growth.price_annual).toBe("$10/user/month (billed annually)");
+    expect(growth.price_annual).toBe("USD 100/user/year, billed annually");
     expect(growth.price_monthly).toBe("$12/user/month");
   });
 
@@ -79,13 +79,14 @@ describe("pricing truth — no response carries a price that matches nothing bil
         (r) => [r.countrySlug, [r.growthPriceShort, r.growthPriceMonthly]],
       ),
     );
-    expect(bySlug.in).toEqual(["₹899/user/mo + GST", "₹899/user/mo + 18% GST billed monthly"]);
-    // USD per website src/lib/pricing-constants.ts; every other market is a pre-edit snapshot.
-    expect(bySlug.usa).toEqual(["$10/user/mo", "$12/user/mo monthly"]);
-    expect(bySlug.uk).toEqual(["£8/user/mo", "£10/user/mo monthly"]);
+    expect(bySlug.in).toEqual(["₹899/user/mo + GST", "₹899/user/mo + GST, billed monthly"]);
+    // USD per website src/lib/pricing-constants.ts D-EXP-62: annual is a per-year figure now.
+    expect(bySlug.usa).toEqual(["USD 100/user/year, billed annually", "$12/user/mo monthly"]);
+    // Country hub prices synced 2026-12-04; some markets now quote in USD.
+    expect(bySlug.uk).toEqual(["$12/user/mo", "$12/user/mo monthly"]);
     expect(bySlug.au).toEqual(["A$16/user/mo", "A$20/user/mo monthly"]);
-    expect(bySlug.canada).toEqual(["C$14/user/mo", "C$18/user/mo monthly"]);
-    expect(bySlug.uae).toEqual(["AED 37/user/mo", "AED 48/user/mo monthly"]);
+    expect(bySlug.canada).toEqual(["C$17/user/mo", "C$17/user/mo monthly"]);
+    expect(bySlug.uae).toEqual(["$12/user/mo", "$12/user/mo monthly"]);
     expect(bySlug.singapore).toEqual(["S$14/user/mo", "S$18/user/mo monthly"]);
     expect(bySlug["new-zealand"]).toEqual(["NZ$17/user/mo", "NZ$22/user/mo monthly"]);
   });
