@@ -1,0 +1,2493 @@
+{
+  "in": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "in",
+      "market": "india",
+      "label": "India",
+      "route_prefix": "/in",
+      "url": "https://hellogrowthcrm.com/in",
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "locale": "en-IN",
+      "channels": [
+        "WhatsApp",
+        "IndiaMART",
+        "Phone"
+      ],
+      "cities": [
+        "Mumbai",
+        "Bengaluru",
+        "Delhi",
+        "Pune",
+        "Chennai",
+        "Hyderabad",
+        "Ahmedabad"
+      ],
+      "compliance": "GST, MSME and ICAI deadlines",
+      "tax_ref": "GST"
+    },
+    "pricing_summary": {
+      "countryName": "India",
+      "countrySlug": "in",
+      "currencyCode": "INR",
+      "currencySymbol": "₹",
+      "homeHref": "/in",
+      "growthPriceShort": "₹899/user/mo + GST",
+      "growthPriceMonthly": "₹899/user/mo + 18% GST billed monthly",
+      "growthPriceAnnual": "₹8,990/user/year + 18% GST (10 months paid, 2 months free)",
+      "billedIn": "INR",
+      "taxNote": "18% GST added at billing (₹899 + 18% GST = ₹1,060.82/mo per seat)",
+      "pricingSummaryLine": "Free Forever · Growth ₹899/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+      "paymentMethods": "UPI, Razorpay, Net Banking, Credit/Debit card",
+      "compliance": "DPDPA-aligned data handling",
+      "pricingHref": "/in/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "IN",
+      "label": "India support",
+      "phoneE164": "+917069083968",
+      "phoneDisplay": "+91 70690 83968",
+      "addressLabel": "Ahmedabad, India",
+      "addressLines": [
+        "902, 903, Shivalik Complex, Panchvati Cir, opp. Bank of Baroda nr",
+        "Panchavati Society, Ambawadi, Ahmedabad, Gujarat 380006, India"
+      ],
+      "hours": "Mon–Sat, 10 AM–7 PM IST"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/in",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "usa": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "usa",
+      "market": "usa",
+      "label": "United States",
+      "route_prefix": "/usa",
+      "url": "https://hellogrowthcrm.com/usa",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "locale": "en-US",
+      "channels": [
+        "Email",
+        "SMS",
+        "LinkedIn"
+      ],
+      "cities": [
+        "New York",
+        "Los Angeles",
+        "Chicago",
+        "Houston",
+        "Atlanta",
+        "Dallas",
+        "Boston"
+      ],
+      "compliance": "SOC 2, HIPAA and IRS filings",
+      "tax_ref": "sales tax"
+    },
+    "pricing_summary": {
+      "countryName": "United States",
+      "countrySlug": "usa",
+      "currencyCode": "USD",
+      "currencySymbol": "$",
+      "homeHref": "/usa",
+      "growthPriceShort": "$10/user/mo",
+      "growthPriceMonthly": "$10/user/mo monthly ($100/user/yr annual)",
+      "growthPriceAnnual": "$100/user/year (billed annually; 2 months free)",
+      "billedIn": "USD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth $10/user/mo · Enterprise (custom) · 14-day trial on paid plans",
+      "paymentMethods": "Credit card, ACH, PayPal, Stripe",
+      "compliance": "CCPA-aware data handling",
+      "pricingHref": "/usa/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/usa",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "uk": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "uk",
+      "market": "uk",
+      "label": "United Kingdom",
+      "route_prefix": "/uk",
+      "url": "https://hellogrowthcrm.com/uk",
+      "currency": "GBP",
+      "currency_symbol": "£",
+      "locale": "en-GB",
+      "channels": [
+        "Email",
+        "Phone",
+        "SMS"
+      ],
+      "cities": [
+        "London",
+        "Manchester",
+        "Birmingham",
+        "Edinburgh",
+        "Leeds",
+        "Bristol"
+      ],
+      "compliance": null,
+      "compliance_status": "withheld_unverified",
+      "tax_ref": "VAT"
+    },
+    "pricing_summary": {
+      "countryName": "United Kingdom",
+      "countrySlug": "uk",
+      "currencyCode": null,
+      "currencySymbol": null,
+      "homeHref": "/uk",
+      "growthPriceShort": null,
+      "growthPriceMonthly": null,
+      "growthPriceAnnual": "USD 100/user/year, billed annually",
+      "billedIn": "USD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth (price pending verification) · Enterprise (custom) · 14-day trial on paid plans",
+      "paymentMethods": "Paid via Stripe",
+      "compliance": null,
+      "pricingHref": "/uk/pricing",
+      "price_status": "pending_verification",
+      "billing_currency": "USD",
+      "price_note": "Pricing for this market is being confirmed. The global USD ladder in pricing_get_plans is not confirmation of availability, checkout terms or tax treatment for this market.",
+      "compliance_status": "withheld_unverified"
+    },
+    "market_facts": {
+      "market": "uk",
+      "as_of": "2026-11-02",
+      "fact_set_version": 1,
+      "market_facts_contract": 1,
+      "release_evidence_version": "2026-11-02.1",
+      "source": {
+        "file": "test-data/market-facts/2026-11-02/uk.json",
+        "sha256": "5a0334501ea7db8d426470dbcc7d1698d0575659a7467bf12ead91bc15b95e3f"
+      },
+      "price": {
+        "price_status": "pending_verification",
+        "billing_currency": "USD",
+        "monthly": null,
+        "annual": null,
+        "note": "Pricing for this market is being confirmed. The global USD ladder in pricing_get_plans is not confirmation of availability, checkout terms or tax treatment for this market."
+      },
+      "facts": [
+        {
+          "fact_id": "uk.pay.hgc-subscription",
+          "claim_id": "uk.pay.hgc-subscription",
+          "claim_id_status": "provisional",
+          "claim_id_aliases": [],
+          "scope_ref": "market:uk",
+          "kind": "payment",
+          "statement": "HelloGrowthCRM subscriptions are paid via Stripe, the global subscription processor. Whether buyers in this market can purchase, and with which methods, is not confirmed here",
+          "applies_to": null,
+          "market": "uk",
+          "status": "capability",
+          "is_capability": true,
+          "evidence": {
+            "type": "decision",
+            "ref": "D-EXP-41 flow 1 only",
+            "public_url": null
+          },
+          "source": "Interim value from approved plan PLAN-HELLOG-0007 (D-EXP-41)",
+          "verified_on": "2026-11-04",
+          "truth_version": "interim-pre-product-truth",
+          "fact_version": 1,
+          "supersedes": null,
+          "release_evidence_version": "2026-11-02.1",
+          "commit_id": "5190a02",
+          "publish_gates": []
+        },
+        {
+          "fact_id": "uk.pay.gocardless",
+          "claim_id": "uk.pay.gocardless",
+          "claim_id_status": "provisional",
+          "claim_id_aliases": [],
+          "scope_ref": "market:uk",
+          "kind": "payment",
+          "statement": "Planned, not available: GoCardless direct-debit collection. It is not a way to pay HelloGrowthCRM and is not live",
+          "applies_to": null,
+          "market": "uk",
+          "status": "roadmap",
+          "is_capability": false,
+          "evidence": {
+            "type": "plan",
+            "ref": "PLAN-HGC-0723",
+            "public_url": null
+          },
+          "source": "Interim value from approved plan PLAN-HELLOG-0007 (roadmap item, PLAN-HGC-0723)",
+          "verified_on": "2026-11-04",
+          "truth_version": "interim-pre-product-truth",
+          "fact_version": 1,
+          "supersedes": null,
+          "release_evidence_version": "2026-11-02.1",
+          "commit_id": "5190a02",
+          "publish_gates": []
+        },
+        {
+          "fact_id": "uk.market.hub",
+          "claim_id": "uk.market.hub",
+          "claim_id_status": "provisional",
+          "claim_id_aliases": [],
+          "scope_ref": "market:uk",
+          "kind": "market",
+          "statement": "The UK hub is /uk, language en-GB. Hreflang values are those computed by the MCP's port of the website function (self en-GB)",
+          "applies_to": null,
+          "market": "uk",
+          "status": "capability",
+          "is_capability": true,
+          "evidence": {
+            "type": "code",
+            "ref": "COUNTRIES uk row and getHreflangTags in src/data/website-mirror.ts, observed 2026-11-02",
+            "public_url": "https://hellogrowthcrm.com/uk"
+          },
+          "source": "MCP website mirror, observed 2026-11-02",
+          "verified_on": "2026-11-04",
+          "truth_version": "interim-pre-product-truth",
+          "fact_version": 1,
+          "supersedes": null,
+          "release_evidence_version": "2026-11-02.1",
+          "commit_id": "5190a02",
+          "publish_gates": []
+        },
+        {
+          "fact_id": "uk.positioning.suite",
+          "claim_id": "uk.positioning.suite",
+          "claim_id_status": "provisional",
+          "claim_id_aliases": [],
+          "scope_ref": "market:uk",
+          "kind": "positioning",
+          "statement": "HelloGrowthCRM is a full-stack business suite (pipeline, communication, commerce, operations, customers, marketing, intelligence); WhatsApp is one channel next to email, SMS, voice and live chat.",
+          "applies_to": null,
+          "market": "uk",
+          "status": "capability",
+          "is_capability": true,
+          "evidence": {
+            "type": "product-definition",
+            "ref": "hellocrm CLAUDE.md section 1.1 (founder, 2026-08-13) and FEATURE_INVENTORY.md",
+            "public_url": null
+          },
+          "source": "hellocrm product definition (founder, 2026-08-13)",
+          "verified_on": "2026-11-04",
+          "truth_version": "interim-pre-product-truth",
+          "fact_version": 1,
+          "supersedes": null,
+          "release_evidence_version": "2026-11-02.1",
+          "commit_id": "5190a02",
+          "publish_gates": []
+        }
+      ],
+      "withheld": [
+        {
+          "topic": "purchase-availability",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "vat-rate",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "making-tax-digital",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "pecr-consent",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "uk-gdpr",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "companies-house",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "uk-accounting-integrations",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "price-pending",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        },
+        {
+          "topic": "soc2-report-period",
+          "message": "HelloGrowthCRM has not published a verified statement on this topic."
+        }
+      ]
+    },
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/uk",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "au": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "au",
+      "market": "australia",
+      "label": "Australia",
+      "route_prefix": "/au",
+      "url": "https://hellogrowthcrm.com/au",
+      "currency": "AUD",
+      "currency_symbol": "A$",
+      "locale": "en-AU",
+      "channels": [
+        "Email",
+        "SMS",
+        "Phone"
+      ],
+      "cities": [
+        "Sydney",
+        "Melbourne",
+        "Brisbane",
+        "Perth",
+        "Adelaide",
+        "Gold Coast"
+      ],
+      "compliance": "Privacy Act, ATO BAS and ASIC filings",
+      "tax_ref": "GST"
+    },
+    "pricing_summary": {
+      "countryName": "Australia",
+      "countrySlug": "au",
+      "currencyCode": "AUD",
+      "currencySymbol": "A$",
+      "homeHref": "/au",
+      "growthPriceShort": "A$16/user/mo",
+      "growthPriceMonthly": "A$20/user/mo monthly",
+      "growthPriceAnnual": "A$16/user/mo on annual billing",
+      "billedIn": "AUD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth A$16/user/mo · Enterprise (custom) · Paid plans include a 14-day trial",
+      "paymentMethods": "Credit card, Stripe, PayPal, BPAY",
+      "compliance": "Australian Privacy Act compliant",
+      "pricingHref": "/au/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/au",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "canada": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "canada",
+      "market": "canada",
+      "label": "Canada",
+      "route_prefix": "/canada",
+      "url": "https://hellogrowthcrm.com/canada",
+      "currency": "CAD",
+      "currency_symbol": "C$",
+      "locale": "en-CA",
+      "channels": [
+        "Email",
+        "Phone",
+        "SMS"
+      ],
+      "cities": [
+        "Toronto",
+        "Vancouver",
+        "Montreal",
+        "Calgary",
+        "Ottawa",
+        "Edmonton"
+      ],
+      "compliance": "PIPEDA, CRA filings and provincial HST/GST",
+      "tax_ref": "HST/GST"
+    },
+    "pricing_summary": {
+      "countryName": "Canada",
+      "countrySlug": "canada",
+      "currencyCode": "CAD",
+      "currencySymbol": "C$",
+      "homeHref": "/canada",
+      "growthPriceShort": "C$17/user/mo",
+      "growthPriceMonthly": "C$17/user/mo monthly",
+      "growthPriceAnnual": "C$14/user/mo on annual billing",
+      "billedIn": "CAD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth C$17/user/mo (C$14 on annual billing) · Enterprise (custom) · Paid plans include a 14-day trial",
+      "paymentMethods": "Credit card, Stripe, PayPal, Interac e-Transfer",
+      "compliance": "PIPEDA compliant",
+      "pricingHref": "/canada/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/canada",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "uae": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "uae",
+      "market": "uae",
+      "label": "United Arab Emirates",
+      "route_prefix": "/uae",
+      "url": "https://hellogrowthcrm.com/uae",
+      "currency": "AED",
+      "currency_symbol": "AED",
+      "locale": "en-AE",
+      "channels": [
+        "WhatsApp",
+        "Email",
+        "Phone"
+      ],
+      "cities": [
+        "Dubai",
+        "Abu Dhabi",
+        "Sharjah",
+        "Ras Al Khaimah",
+        "Ajman"
+      ],
+      "compliance": "VAT, ESR and free-zone rules",
+      "tax_ref": "VAT"
+    },
+    "pricing_summary": {
+      "countryName": "UAE",
+      "countrySlug": "uae",
+      "currencyCode": "USD",
+      "currencySymbol": "$",
+      "homeHref": "/uae",
+      "growthPriceShort": "$12/user/mo",
+      "growthPriceMonthly": "$12/user/mo monthly",
+      "growthPriceAnnual": "USD 100/user/year, billed annually",
+      "billedIn": "USD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth $12/user/mo (USD 100/user/year, billed annually) · Enterprise (custom) · Paid plans include a 14-day trial",
+      "paymentMethods": "Credit card, bank transfer, Stripe",
+      "compliance": "UAE PDPL compliant",
+      "pricingHref": "/uae/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/uae",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "singapore": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "singapore",
+      "market": "singapore",
+      "label": "Singapore",
+      "route_prefix": "/singapore",
+      "url": "https://hellogrowthcrm.com/singapore",
+      "currency": "SGD",
+      "currency_symbol": "S$",
+      "locale": "en-SG",
+      "channels": [
+        "WhatsApp",
+        "Email",
+        "Phone"
+      ],
+      "cities": [
+        "Singapore CBD",
+        "Jurong",
+        "Tampines",
+        "Woodlands"
+      ],
+      "compliance": "PDPA, ACRA and IRAS GST",
+      "tax_ref": "GST"
+    },
+    "pricing_summary": {
+      "countryName": "Singapore",
+      "countrySlug": "singapore",
+      "currencyCode": "SGD",
+      "currencySymbol": "S$",
+      "homeHref": "/singapore",
+      "growthPriceShort": "S$14/user/mo",
+      "growthPriceMonthly": "S$18/user/mo monthly",
+      "growthPriceAnnual": "S$14/user/mo on annual billing",
+      "billedIn": "SGD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth S$14/user/mo · Enterprise (custom) · Paid plans include a 14-day trial",
+      "paymentMethods": "Credit card, PayNow, Stripe, bank transfer",
+      "compliance": "PDPA (Singapore) compliant",
+      "pricingHref": "/singapore/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/singapore",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  },
+  "new-zealand": {
+    "synced_at": "2026-12-04",
+    "country": {
+      "code": "new-zealand",
+      "market": "new-zealand",
+      "label": "New Zealand",
+      "route_prefix": "/new-zealand",
+      "url": "https://hellogrowthcrm.com/new-zealand",
+      "currency": "NZD",
+      "currency_symbol": "NZ$",
+      "locale": "en-NZ",
+      "channels": [
+        "Email",
+        "SMS",
+        "Phone"
+      ],
+      "cities": [
+        "Auckland",
+        "Wellington",
+        "Christchurch",
+        "Hamilton",
+        "Tauranga"
+      ],
+      "compliance": "Privacy Act 2020, IRD and FMA rules",
+      "tax_ref": "GST"
+    },
+    "pricing_summary": {
+      "countryName": "New Zealand",
+      "countrySlug": "new-zealand",
+      "currencyCode": "NZD",
+      "currencySymbol": "NZ$",
+      "homeHref": "/new-zealand",
+      "growthPriceShort": "NZ$17/user/mo",
+      "growthPriceMonthly": "NZ$22/user/mo monthly",
+      "growthPriceAnnual": "NZ$17/user/mo on annual billing",
+      "billedIn": "NZD",
+      "taxNote": null,
+      "pricingSummaryLine": "Free Forever · Growth NZ$17/user/mo · Enterprise (custom) · Paid plans include a 14-day trial",
+      "paymentMethods": "Credit card, Stripe, PayPal, POLi, bank transfer",
+      "compliance": "Built for New Zealand businesses with Privacy Act 2020 obligations",
+      "pricingHref": "/new-zealand/pricing"
+    },
+    "market_facts": null,
+    "market_facts_reason": "no_market_facts_for_this_market",
+    "contact": {
+      "region": "US",
+      "label": "US support",
+      "phoneE164": "+14433121840",
+      "phoneDisplay": "+1 443 312-1840",
+      "addressLabel": "Lewes, Delaware, USA",
+      "addressLines": [
+        "16192 Coastal Hwy",
+        "Lewes, DE 19958, USA"
+      ],
+      "hours": "Mon–Fri, 9 AM–6 PM ET (6 AM–3 PM PT)"
+    },
+    "seo": {
+      "canonical": "https://hellogrowthcrm.com/new-zealand",
+      "hreflang": [
+        {
+          "hreflang": "ar-AE",
+          "href": "https://hellogrowthcrm.com/uae/crm-arabic"
+        },
+        {
+          "hreflang": "ar-EG",
+          "href": "https://hellogrowthcrm.com/eg/crm-arabic"
+        },
+        {
+          "hreflang": "ar-SA",
+          "href": "https://hellogrowthcrm.com/sa/crm-arabic"
+        },
+        {
+          "hreflang": "as",
+          "href": "https://hellogrowthcrm.com/in/crm-assamese"
+        },
+        {
+          "hreflang": "bn",
+          "href": "https://hellogrowthcrm.com/in/crm-bengali"
+        },
+        {
+          "hreflang": "bn-BD",
+          "href": "https://hellogrowthcrm.com/bd/crm-bangla"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "en-AE",
+          "href": "https://hellogrowthcrm.com/uae"
+        },
+        {
+          "hreflang": "en-AU",
+          "href": "https://hellogrowthcrm.com/au"
+        },
+        {
+          "hreflang": "en-BD",
+          "href": "https://hellogrowthcrm.com/bd"
+        },
+        {
+          "hreflang": "en-BR",
+          "href": "https://hellogrowthcrm.com/br"
+        },
+        {
+          "hreflang": "en-CA",
+          "href": "https://hellogrowthcrm.com/canada"
+        },
+        {
+          "hreflang": "en-DE",
+          "href": "https://hellogrowthcrm.com/de"
+        },
+        {
+          "hreflang": "en-EG",
+          "href": "https://hellogrowthcrm.com/eg"
+        },
+        {
+          "hreflang": "en-GB",
+          "href": "https://hellogrowthcrm.com/uk"
+        },
+        {
+          "hreflang": "en-GH",
+          "href": "https://hellogrowthcrm.com/gh"
+        },
+        {
+          "hreflang": "en-ID",
+          "href": "https://hellogrowthcrm.com/id"
+        },
+        {
+          "hreflang": "en-IE",
+          "href": "https://hellogrowthcrm.com/ie"
+        },
+        {
+          "hreflang": "en-IN",
+          "href": "https://hellogrowthcrm.com/in"
+        },
+        {
+          "hreflang": "en-KE",
+          "href": "https://hellogrowthcrm.com/ke"
+        },
+        {
+          "hreflang": "en-MX",
+          "href": "https://hellogrowthcrm.com/mx"
+        },
+        {
+          "hreflang": "en-MY",
+          "href": "https://hellogrowthcrm.com/my"
+        },
+        {
+          "hreflang": "en-NG",
+          "href": "https://hellogrowthcrm.com/ng"
+        },
+        {
+          "hreflang": "en-NZ",
+          "href": "https://hellogrowthcrm.com/new-zealand"
+        },
+        {
+          "hreflang": "en-PH",
+          "href": "https://hellogrowthcrm.com/ph"
+        },
+        {
+          "hreflang": "en-PK",
+          "href": "https://hellogrowthcrm.com/pk"
+        },
+        {
+          "hreflang": "en-SA",
+          "href": "https://hellogrowthcrm.com/sa"
+        },
+        {
+          "hreflang": "en-SG",
+          "href": "https://hellogrowthcrm.com/singapore"
+        },
+        {
+          "hreflang": "en-TH",
+          "href": "https://hellogrowthcrm.com/th"
+        },
+        {
+          "hreflang": "en-TZ",
+          "href": "https://hellogrowthcrm.com/tz"
+        },
+        {
+          "hreflang": "en-UG",
+          "href": "https://hellogrowthcrm.com/ug"
+        },
+        {
+          "hreflang": "en-US",
+          "href": "https://hellogrowthcrm.com/usa"
+        },
+        {
+          "hreflang": "en-VN",
+          "href": "https://hellogrowthcrm.com/vn"
+        },
+        {
+          "hreflang": "en-ZA",
+          "href": "https://hellogrowthcrm.com/za"
+        },
+        {
+          "hreflang": "es-MX",
+          "href": "https://hellogrowthcrm.com/mx/crm-espanol"
+        },
+        {
+          "hreflang": "fr-CA",
+          "href": "https://hellogrowthcrm.com/canada/fr"
+        },
+        {
+          "hreflang": "gu",
+          "href": "https://hellogrowthcrm.com/in/crm-gujarati"
+        },
+        {
+          "hreflang": "ha-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-hausa"
+        },
+        {
+          "hreflang": "hi",
+          "href": "https://hellogrowthcrm.com/in/crm-hindi"
+        },
+        {
+          "hreflang": "id-ID",
+          "href": "https://hellogrowthcrm.com/id/crm-bahasa"
+        },
+        {
+          "hreflang": "ig-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-igbo"
+        },
+        {
+          "hreflang": "kn",
+          "href": "https://hellogrowthcrm.com/in/crm-kannada"
+        },
+        {
+          "hreflang": "ml",
+          "href": "https://hellogrowthcrm.com/in/crm-malayalam"
+        },
+        {
+          "hreflang": "mr",
+          "href": "https://hellogrowthcrm.com/in/crm-marathi"
+        },
+        {
+          "hreflang": "nl-NL",
+          "href": "https://hellogrowthcrm.com/nl"
+        },
+        {
+          "hreflang": "or",
+          "href": "https://hellogrowthcrm.com/in/crm-odia"
+        },
+        {
+          "hreflang": "pa",
+          "href": "https://hellogrowthcrm.com/in/crm-punjabi"
+        },
+        {
+          "hreflang": "pt-BR",
+          "href": "https://hellogrowthcrm.com/br/crm-portugues"
+        },
+        {
+          "hreflang": "sw-KE",
+          "href": "https://hellogrowthcrm.com/ke/crm-swahili"
+        },
+        {
+          "hreflang": "sw-TZ",
+          "href": "https://hellogrowthcrm.com/tz/crm-swahili"
+        },
+        {
+          "hreflang": "ta",
+          "href": "https://hellogrowthcrm.com/in/crm-tamil"
+        },
+        {
+          "hreflang": "te",
+          "href": "https://hellogrowthcrm.com/in/crm-telugu"
+        },
+        {
+          "hreflang": "tl",
+          "href": "https://hellogrowthcrm.com/ph/crm-filipino"
+        },
+        {
+          "hreflang": "ur",
+          "href": "https://hellogrowthcrm.com/in/crm-urdu"
+        },
+        {
+          "hreflang": "ur-PK",
+          "href": "https://hellogrowthcrm.com/pk/crm-urdu"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://hellogrowthcrm.com"
+        },
+        {
+          "hreflang": "yo-NG",
+          "href": "https://hellogrowthcrm.com/ng/crm-yoruba"
+        }
+      ]
+    }
+  }
+}

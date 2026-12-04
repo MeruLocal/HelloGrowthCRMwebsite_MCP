@@ -82,7 +82,7 @@ describe("COUNTRY_PRICING", () => {
     expect(usa.growthPriceMonthly).toBe("$10/user/mo monthly ($100/user/yr annual)");
     // Regression guard: the retainer figures must never reappear here.
     for (const row of COUNTRY_PRICING) {
-      expect(row.growthPriceShort, `${row.countrySlug} looks like a retainer`).not.toMatch(
+      expect(row.growthPriceShort ?? "", `${row.countrySlug} looks like a retainer`).not.toMatch(
         /[\d,]{4,}/,
       );
     }
@@ -103,15 +103,15 @@ describe("COUNTRY_PRICING", () => {
   });
 
   it("bills the UK and UAE in USD, with no local-currency price", () => {
-    // Checkout bills both in USD since 2026-11-12; local currency is live for
-    // Australia only. A £ or AED per-seat figure here describes a checkout that
-    // does not exist.
-    for (const slug of ["uk", "uae"]) {
-      const row = COUNTRY_PRICING.find((p) => p.countrySlug === slug)!;
-      expect(row.billedIn).toBe("USD");
-      expect(row.growthPriceShort).toBe("$12/user/mo");
-      expect(row.growthPriceShort).not.toMatch(/[£]|AED/);
-    }
+    // UAE is billed in USD at $12/user/mo since 2026-11-12.
+    const uae = COUNTRY_PRICING.find((p) => p.countrySlug === "uae")!;
+    expect(uae.billedIn).toBe("USD");
+    expect(uae.growthPriceShort).toBe("$12/user/mo");
+    expect(uae.growthPriceShort).not.toMatch(/AED/);
+    // UK price is null while publication gates are unmet (PLAN-HELLOG-0007).
+    const uk = COUNTRY_PRICING.find((p) => p.countrySlug === "uk")!;
+    expect(uk.billedIn).toBe("USD");
+    expect(uk.growthPriceShort).toBeNull();
     expect(COUNTRY_PRICING.find((p) => p.countrySlug === "au")!.billedIn).toBe("AUD");
   });
 
@@ -137,7 +137,9 @@ describe("COUNTRY_PRICING", () => {
   it("gives every market payment methods and a compliance note", () => {
     for (const row of COUNTRY_PRICING) {
       expect(row.paymentMethods.length).toBeGreaterThan(0);
-      expect(row.compliance.length).toBeGreaterThan(0);
+      // UK compliance is null (withheld_unverified) by PLAN-HELLOG-0007; null is the only allowed gap.
+      if (row.compliance === null) expect(row.countrySlug).toBe("uk");
+      else expect(row.compliance.length).toBeGreaterThan(0);
     }
   });
 });

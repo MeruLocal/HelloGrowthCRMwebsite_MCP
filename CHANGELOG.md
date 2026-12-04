@@ -30,9 +30,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Growth/Enterprise cards: "AI-assisted forecasting" → probability-weighted forecast; churn
   prediction / attribution and scheduled reports removed from Enterprise extras.
 
-## [2.2.0] — 2026-10-28
+## [2.2.0] — 2026-11-04
 
-Visibility phase 1 of PLAN-HELLOG-0003: help an AI assistant route a question, never read "no entry" as "not supported", and stop serving claims the product audit disproved.
+Visibility phase 1 of PLAN-HELLOG-0003 and PLAN-HELLOG-0007 (PR-A): help an AI assistant route a question, never read "no entry" as "not supported", stop serving claims the product audit disproved, and add shared per-market "market facts" machinery with United Kingdom facts.
 
 ### Added
 - `initialize` now returns `instructions`: what this server is (read-only product knowledge, NOT a CRM API), which tool answers which of six kinds of question, and how to read `status` values and `matched:false`.
@@ -42,9 +42,34 @@ Visibility phase 1 of PLAN-HELLOG-0003: help an AI assistant route a question, n
 - `/health` reports `overrides: {total, expired}`; an expired override makes `/health` degraded (monitoring signal only; it never changes what tools serve).
 - `src/data/claim-overrides.ts`: entries the product audit proved are not available (for example Cashfree, PayU, Paytm, PhonePe, PayPal and Instamojo payment links, TallyPrime sync, and integration cards whose connect function is not deployed) are returned with `status: "not_available"`, a reason, the known-truth id, evidence and an as-of date. Overrides win over synced website content and expire for re-review.
 - CI `truth-guard` test and a deny list of claims the product does not support.
+- `country_get` returns `market_facts` (versioned, source-pinned facts, a
+  `price` block and a `withheld[]` list of topics with no verified statement),
+  or `null` with `market_facts_reason` for markets that have none. It now
+  declares an `outputSchema`.
+- `countries_list` rows carry `market_facts_available`.
+- `pricing_get_country_plans` and `country_get.pricing_summary` carry
+  `price_status` and `billing_currency` for markets with gated facts.
+- Every price, fact and the SOC 2 attestation is published only while its
+  gates are `met` and unexpired (`src/lib/market-publication.ts`); expiry is
+  evaluated on each request. `MARKET_FACTS_KILL_SWITCH` withdraws gates
+  without a rebuild (takes effect on process restart).
+- HTTP POST responses are sent with `Cache-Control: no-store`.
+- Build/CI: `npm run build:market-facts`, `check:market-facts` (in `verify`),
+  `check:contract`.
 
 ### Changed
 - Entries the audit proved are not available keep their place in `integrations_list` and `integrations_get` but their `status` is now `not_available` (with a reason and as-of date) instead of `live`; the public live count no longer includes them. No entry or tool is removed.
+- **UK price withdrawn.** `growthPriceShort`, `growthPriceMonthly`,
+  `currencyCode` and `currencySymbol` for `uk` are `null` with
+  `price_status: "pending_verification"` until the website-deploy and
+  stripe-flow1 gates are met. The previous GBP figures were not supported.
+- UK `paymentMethods` is `Paid via Stripe`; the `pricing_get_faq` payment
+  answer says `UK: paid via Stripe`. GoCardless and bank transfer are no longer
+  listed (GoCardless appears only as a roadmap fact, "Planned, not available").
+- UK `compliance` is `null` with `compliance_status: "withheld_unverified"` in
+  `country_get` and `pricing_get_country_plans`. The previous strings were
+  unverified. Consumers that read `compliance` as a string must tolerate null.
+- UK `pricingSummaryLine` reads `Growth (price pending verification)`.
 
 ### Fixed
 - Removed served claims the audit disproved: "unlimited pipelines", "unlimited exports + scheduled reports", SOC 2 stated as a certification or fact, and TallyPrime sync (see the deny list).

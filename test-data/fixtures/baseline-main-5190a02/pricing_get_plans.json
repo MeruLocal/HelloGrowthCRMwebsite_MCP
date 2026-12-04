@@ -1,0 +1,252 @@
+{
+  "market_scope": {
+    "summary": "HelloGrowthCRM is sold worldwide with country-aware pricing. India is billed in INR; every other market is billed in USD or its local currency.",
+    "india": "India: Growth is INR 899 per user per month plus 18% GST (INR 1,060.82 billed), billed in INR (UPI, Razorpay, net banking, card).",
+    "outside_india": "Outside India: Growth is USD 10 per user per month on monthly billing, or USD 100 per user per year on annual billing. Local-currency prices exist for the UK (GBP), Canada (CAD), Australia (AUD), UAE (AED), Singapore (SGD) and New Zealand (NZD).",
+    "yearly_discount": "Yearly billing is discounted in every market (India: two months free).",
+    "more": "Call pricing_get_country_plans for each market's currency, payment methods and compliance posture, countries_list for the 8 localized hubs, and country_get for one market's profile."
+  },
+  "global_usd": {
+    "currency": "USD",
+    "plan_count": 3,
+    "plans": [
+      {
+        "name": "Free Forever",
+        "slug": "free",
+        "price_annual": "$0",
+        "price_monthly": "$0",
+        "billing": "Free forever · No credit card · 1 user · 500 leads · Never expires",
+        "best_for": "Our default starter — not a trial",
+        "ai_credits": "100 per user/month",
+        "limits": {
+          "users": 1,
+          "leads": 500,
+          "accounts": 20,
+          "pipelines": 1,
+          "tasks": 100,
+          "task_boards": 1,
+          "booking_pages": 1,
+          "landing_pages": 1,
+          "analytics_window_days": 30,
+          "email_templates": 2,
+          "custom_fields": 3
+        },
+        "features": [
+          "Lead & Contact Management (500 leads cap)",
+          "Accounts (20 cap) + 1 deal pipeline",
+          "Pipeline Management (Kanban)",
+          "Task Boards (1 board, 100 tasks)",
+          "Scheduler (1 booking page)",
+          "Landing pages (1 page)",
+          "Analytics dashboard (last 30 days)",
+          "Basic activity logging",
+          "2 Basic Email Templates",
+          "3 Custom Fields",
+          "WhatsApp click-to-chat only (the WhatsApp hub and team inbox are Growth)",
+          "AI assistance — 100 AI credits/user/month",
+          "Community support",
+          "\"Powered by HelloGrowthCRM\" branding shown"
+        ],
+        "cta_url": "https://app.hellogrowthcrm.com/signup"
+      },
+      {
+        "name": "Growth",
+        "slug": "growth",
+        "price_annual": "$100/user/year (billed annually; 2 months free)",
+        "price_monthly": "$10/user/month",
+        "billing": "Per-user pricing · Annual or monthly billing · 14-day free trial",
+        "best_for": "Growing sales teams outside India (US, UK, Canada, Australia, UAE, Singapore, New Zealand)",
+        "ai_credits": "1,000 per user/month",
+        "limits": {
+          "leads": "Unlimited",
+          "accounts": "Unlimited",
+          "pipelines": "Unlimited",
+          "tasks": "Unlimited"
+        },
+        "popular": true,
+        "features": [
+          "Everything in Free, PLUS:",
+          "Unlimited leads, contacts & deals",
+          "AI lead scoring & enrichment",
+          "Built-in dialer with call tracking & recording",
+          "Bulk WhatsApp broadcasts & SMS campaigns",
+          "Real-time dashboards, team analytics & custom reports",
+          "Prospecting + exhibition capture",
+          "Campaigns, web chat assistant & visitor tracking",
+          "Market Radar, Growth Audit, AI Insights & AI Agents (Beta)",
+          "Gamification, goals, leaderboard & pipeline forecast",
+          "Products, proposals, invoices, expenses & revenue tracking",
+          "Customer portal, referrals, references & landing pages",
+          "Tickets + knowledge base",
+          "185 live integrations across 116 categories",
+          "Custom fields, modules, pipeline stages & workflows",
+          "Territory & team management with map view",
+          "Probability-weighted pipeline forecast (stage probabilities)",
+          "Role-based access control",
+          "Priority support + dedicated onboarding",
+          "Managed RevOps add-on available — our specialists run your pipeline (from $1,499/mo flat)",
+          "1,000 AI credits/user/month"
+        ],
+        "guarantees": [
+          "14-day free trial",
+          "14-day money-back guarantee on annual plans (7-day on monthly renewals)"
+        ],
+        "cta_url": "https://app.hellogrowthcrm.com/signup?utm_source=website&utm_medium=cta&utm_campaign=start_free&utm_content=pricing-usa-2"
+      },
+      {
+        "name": "Enterprise",
+        "slug": "enterprise",
+        "price_annual": "Talk to us — custom pricing",
+        "price_monthly": "Annual contract · Custom pricing",
+        "billing": "Annual contract · Custom per-company pricing",
+        "best_for": "Large enterprises outside India with complex needs",
+        "ai_credits": "Set per contract",
+        "limits": {
+          "leads": "Unlimited",
+          "accounts": "Unlimited",
+          "pipelines": "Unlimited",
+          "tasks": "Unlimited"
+        },
+        "features": [
+          "Everything in Growth, PLUS:",
+          "Dedicated named Account Manager",
+          "Custom workflow automation (multi-step, approval flows)",
+          "Multi-location / branch management",
+          "Audit trails, compliance reporting & full activity audit",
+          "White-label customer portal & custom agents",
+          "SLA policies, approval flows & multi-currency commerce",
+          "Unlimited exports",
+          "All 185 live integrations + custom integration support",
+          "Managed RevOps included — dedicated RevOps Specialists run your pipeline (Growth Engine + RevOps Partner tiers)",
+          "Custom training (up to 4 sessions/year)",
+          "Priority phone support",
+          "Custom API rate limits",
+          "Data migration & onboarding support",
+          "AI credit allowance set per contract"
+        ],
+        "cta_url": "https://app.hellogrowthcrm.com/book/hellogrowthcrm-app-free-demo-2?token=68e22243-ee8b-4c63-9371-9e52d45ef48f&utm_source=website&utm_medium=cta&utm_campaign=book_demo&utm_content=pricing-usa"
+      }
+    ]
+  },
+  "india_inr": {
+    "currency": "INR",
+    "plan_count": 3,
+    "plans": [
+      {
+        "name": "Free Forever",
+        "slug": "free",
+        "price_annual": "₹0",
+        "price_monthly": "₹0",
+        "billing": "Free forever · No credit card · 1 user · 500 leads · Never expires",
+        "best_for": "Default starter — not a trial",
+        "ai_credits": "100 per user/month",
+        "limits": {
+          "users": 1,
+          "leads": 500,
+          "accounts": 20,
+          "pipelines": 1,
+          "tasks": 100,
+          "task_boards": 1,
+          "booking_pages": 1,
+          "landing_pages": 1,
+          "analytics_window_days": 30,
+          "email_templates": 2,
+          "custom_fields": 3
+        },
+        "features": [
+          "Lead & Contact Management (500 leads cap)",
+          "Accounts (20 cap) + 1 deal pipeline",
+          "Pipeline Management (Kanban)",
+          "Task Boards (1 board, 100 tasks)",
+          "Scheduler (1 booking page)",
+          "Landing pages (1 page)",
+          "Analytics dashboard (last 30 days)",
+          "Basic activity logging",
+          "2 Basic Email Templates",
+          "3 Custom Fields",
+          "WhatsApp click-to-chat only (the WhatsApp hub and team inbox are Growth)",
+          "AI assistance — 100 AI credits/user/month",
+          "Community support",
+          "\"Powered by HelloGrowthCRM\" branding shown"
+        ],
+        "cta_url": "https://app.hellogrowthcrm.com/signup"
+      },
+      {
+        "name": "Growth",
+        "slug": "growth",
+        "price_annual": "₹899/user/month + 18% GST (₹1,060.82 billed) — annual: 10 months paid, 2 months free (₹8,990/user/year + 18% GST)",
+        "price_monthly": "₹899/user/month + 18% GST (₹1,060.82 billed) — same rate; annual adds 2 months free",
+        "tax_note": "₹899 per user per month + 18% GST, so ₹1,060.82 is billed per user per month in India, with or without a GSTIN. A GSTIN does not change the price; it puts your GST number on the invoice so you can claim input tax credit. USD prices carry no GST.",
+        "billing": "Per-user pricing · Annual or monthly billing · 14-day free trial · Hero tier",
+        "best_for": "Growing Indian sales teams",
+        "ai_credits": "1,000 per user/month",
+        "limits": {
+          "leads": "Unlimited",
+          "accounts": "Unlimited",
+          "pipelines": "Unlimited",
+          "tasks": "Unlimited"
+        },
+        "popular": true,
+        "features": [
+          "Everything in Free, PLUS:",
+          "AI lead scoring & enrichment",
+          "Built-in dialer with call tracking & recording",
+          "Bulk WhatsApp broadcasts & SMS campaigns",
+          "Real-time dashboards, team analytics & custom reports",
+          "Prospecting + exhibition capture",
+          "Campaigns, web chat assistant & visitor tracking",
+          "Market Radar, Growth Audit, AI Insights & AI Agents (Beta)",
+          "Gamification, goals, leaderboard & pipeline forecast",
+          "Products, proposals, invoices, expenses & revenue tracking",
+          "Customer portal, referrals, references & landing pages",
+          "Tickets + knowledge base",
+          "185 live integrations across 116 categories",
+          "Custom fields, modules, pipeline stages & workflows",
+          "Territory & team management with map view",
+          "Probability-weighted pipeline forecast (stage probabilities)",
+          "Role-based access control",
+          "Priority support + dedicated onboarding",
+          "1,000 AI credits/user/month"
+        ],
+        "guarantees": [
+          "14-day free trial",
+          "14-day money-back window on annual plans (7-day on monthly renewals; pro-rated on India annual plans)"
+        ],
+        "cta_url": "https://app.hellogrowthcrm.com/signup?utm_source=website&utm_medium=cta&utm_campaign=start_free&utm_content=pricing-india-2"
+      },
+      {
+        "name": "Enterprise",
+        "slug": "enterprise",
+        "price_annual": "Custom pricing — talk to sales",
+        "price_monthly": "Annual contract · Custom per-company pricing",
+        "billing": "Annual contract · Custom pricing · Dedicated Account Manager",
+        "best_for": "Large Indian businesses with complex needs",
+        "ai_credits": "Set per contract",
+        "limits": {
+          "leads": "Unlimited",
+          "accounts": "Unlimited",
+          "pipelines": "Unlimited",
+          "tasks": "Unlimited"
+        },
+        "features": [
+          "Everything in Growth, PLUS:",
+          "Dedicated named Account Manager",
+          "Custom workflow automation (multi-step, approval flows)",
+          "Multi-branch / location management",
+          "Audit trails, compliance reporting & full activity audit",
+          "White-label customer portal & custom agents",
+          "SLA policies, approval flows & multi-currency commerce",
+          "Unlimited exports",
+          "Test cases for SaaS / QA teams",
+          "All 200+ integrations + custom integration support",
+          "Custom training (up to 4 sessions/year)",
+          "Priority phone support",
+          "Custom API rate limits",
+          "Data migration & onboarding support",
+          "AI credit allowance set per contract"
+        ],
+        "cta_url": "https://app.hellogrowthcrm.com/book/hellogrowthcrm-app-free-demo-2?token=68e22243-ee8b-4c63-9371-9e52d45ef48f&utm_source=website&utm_medium=cta&utm_campaign=book_demo&utm_content=pricing-india"
+      }
+    ]
+  }
+}

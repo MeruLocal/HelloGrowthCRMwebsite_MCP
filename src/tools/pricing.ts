@@ -2,6 +2,7 @@ import { z } from "zod";
 import { defineTool, ok } from "./tool-types.js";
 import { COUNTRY_PRICING, MANAGED_REVOPS, SYNCED_AT } from "../data/website-mirror.js";
 import { FREE_PLAN, GROWTH_PLAN, INDIA_GROWTH_PRICE, INDIA_TAX_NOTE } from "../data/plan-truth.js";
+import { applyMarketPricing } from "../lib/market-publication.js";
 import { LIVE_INTEGRATION_COUNT, INTEGRATION_CATEGORY_COUNT } from "./integrations.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -248,7 +249,7 @@ const PRICING_FAQ = [
   { q: "Are there setup fees?", a: "No setup fees and no hidden costs on any plan." },
   { q: "What are the plan tiers?", a: "Free Forever, Growth, and Enterprise — the same ladder in every market. Growth is the hero plan at $10/user/month on monthly billing or $100/user/year on annual billing in USD; Enterprise is custom-priced. Managed RevOps is a separate flat-fee service, available as an add-on on Growth and included with Enterprise." },
   { q: "Do you offer nonprofit discounts?", a: "Yes — 50% off Growth for nonprofits with documentation." },
-  { q: "What payment methods are accepted?", a: "Varies by market — US: credit card, ACH, PayPal, Stripe. India: UPI, Razorpay, Net Banking, credit/debit card. UK: card, Stripe, GoCardless, bank transfer. India prices exclude GST — 18% GST is added on top (₹899 bills as ₹1,060.82), with or without a GSTIN. Call pricing_get_country_plans for a specific market." },
+  { q: "What payment methods are accepted?", a: "Varies by market — US: credit card, ACH, PayPal, Stripe. India: UPI, Razorpay, Net Banking, credit/debit card. UK: paid via Stripe. India prices exclude GST — 18% GST is added on top (₹899 bills as ₹1,060.82), with or without a GSTIN. Call pricing_get_country_plans for a specific market." },
   { q: "Is there a minimum number of users?", a: `No minimum. The Free plan supports ${FREE_PLAN.users} user (${FREE_PLAN.leads} leads). Growth and Enterprise scale from 1 user upward. The Managed RevOps tiers (Growth Engine, RevOps Partner) are flat monthly retainers with no per-seat charge.` },
   { q: "Does the Managed RevOps service require a long-term contract?", a: "No long-term contract required, but a 3-month initial engagement is recommended." },
   { q: "How does annual billing work?", a: "In India, annual is 10 months paid and 2 months free: ₹8,990/user/year + GST instead of ₹10,788, billed upfront. Outside India the annual price is USD 100 per user per year, billed annually, against a $12/user/mo monthly rate — an annual figure, not a lower monthly one." },
@@ -464,10 +465,11 @@ export const pricingGetCountryPlans = defineTool({
         error: `Country "${args.country}" not found. Available: ${COUNTRY_PRICING.map((p) => p.countrySlug).join(", ")}.`,
       });
     }
+    const now = Date.now();
     return ok({
       synced_at: SYNCED_AT,
       count: rows.length,
-      country_pricing: rows.map((p) => ({
+      country_pricing: rows.map((row) => applyMarketPricing(row, now)).map((p) => ({
         ...p,
         home_url: `https://hellogrowthcrm.com${p.homeHref}`,
         pricing_url: `https://hellogrowthcrm.com${p.pricingHref}`,
