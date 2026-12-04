@@ -4,6 +4,18 @@ An MCP (Model Context Protocol) server that helps you **discover, identify, and 
 
 It is **polite by design**: it respects `robots.txt`, rate-limits its own fetches, advertises an honest User-Agent, and never tries to bypass any control.
 
+## Ask about HelloGrowthCRM (hosted, no install)
+
+Public, read-only MCP server with HelloGrowthCRM product knowledge — pricing, features, integrations, comparisons, industry pages — plus bot-governance tools. Entry point for buyer questions: `buyer_find_answer_pages`. Prompts: `compare_with_competitor`, `price_for_my_team`, `crm_for_my_industry`, `is_it_secure`.
+
+```bash
+claude mcp add --transport http hellogrowthcrm https://mcp.hellogrowthcrm.com/sse
+```
+
+Configs for Cursor, VS Code and Claude Desktop: [`examples/clients/`](examples/clients/). Discovery: `/.well-known/mcp.json`, `/.well-known/mcp/server-card.json`, `/llms.txt`. Canonical site: https://hellogrowthcrm.com/agentic-ai/mcp
+
+---
+
 ## Features
 
 - **Eight MCP tools** covering the full bot-governance lifecycle (scan, analyze, verify, list, generate, suggest, export) — plus 80 more, see [the full catalog](#full-mcp-tool-catalog-88-tools).
@@ -155,6 +167,22 @@ for what changed between versions.
 > **Endpoint change:** the Streamable HTTP endpoint moved from `/mcp` to `/sse`,
 > and the legacy SSE transport (`GET /sse` + `POST /message`) has been removed.
 > Point clients at `https://mcp.hellogrowthcrm.com/sse`.
+
+> 🪤 **`/sse` speaks Streamable HTTP, not the legacy SSE transport.** The path
+> is a historical name, not a protocol declaration, and every external audit of
+> this server so far has tripped on it — a tool that sees `/sse` assumes
+> `GET /sse` for an event stream plus `POST /message` for requests, gets a 400,
+> and reports the server as broken. It is not. Drive it the way you would drive
+> any Streamable HTTP endpoint:
+>
+> - `POST /sse` with `Accept: application/json, text/event-stream` and a
+>   JSON-RPC body. `initialize` returns an `mcp-session-id` header; send that
+>   header on every later request.
+> - `GET /sse` opens the server→client notification stream for an existing
+>   session. **It is not the transport on its own** and returns 400 without a
+>   session id.
+> - `POST /message` does not exist on this host and never has. Neither does
+>   `/mcp` — see `GET /health`, whose `endpoint` field is authoritative.
 
 > ⚠️ **The hosted deployment can lag `main`, and the tool count will not tell
 > you.** On 2026-08-05 local `main` and production both advertised the same
