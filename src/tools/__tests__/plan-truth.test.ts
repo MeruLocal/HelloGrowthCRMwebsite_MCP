@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { PRODUCT_TRUTH_PIN } from "../../data/product-truth.js";
 import { FREE_PLAN, GROWTH_PLAN } from "../../data/plan-truth.js";
 import { pricingGetPlans, pricingGetFaq, pricingComparePlans, pricingGetAddons, pricingGetCountryPlans } from "../pricing.js";
 import { faqsGetSite } from "../faqs.js";
@@ -27,6 +28,10 @@ async function text(tool: Tool, args: unknown): Promise<string> {
   expect(res.isError).toBeFalsy();
   return res.content.map((c) => c.text).join("\n");
 }
+
+const PIN_NOW = Date.parse(PRODUCT_TRUTH_PIN.generated_at) + 3600_000;
+
+afterEach(() => { vi.useRealTimers(); });
 
 const STALE_FREE = [
   /\b200 (leads|contacts)/i,
@@ -93,12 +98,16 @@ describe("plan truth — one Free plan, one AI allowance, one ladder", () => {
   });
 
   it("Trello guide no longer promises unlimited boards on Free", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(PIN_NOW);
     const out = await text(switchGetGuide, { slug: "trello" });
-    expect(out).toMatch(/1 task board/);
+    expect(out).toMatch(/1 board on Free/);
     expect(out).not.toMatch(/free plan has unlimited boards/i);
   });
 
   it("features are keyed Free / Growth / Enterprise — no retired tier names", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(PIN_NOW);
     const json = JSON.parse(await text(featuresList, {}));
     for (const f of json.features) {
       expect(Object.keys(f.availability).sort()).toEqual(["enterprise", "free", "growth"]);

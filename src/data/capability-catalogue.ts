@@ -302,7 +302,7 @@ export const CAPABILITY_CATALOGUE: CatalogueEntry[] = [
     title: "Document Attachments & Templates",
     category: "Productivity, Documents & Scheduling",
     summary: "Attach files to leads, tasks, quotes and invoices, and generate documents from templates with merge fields.",
-    bullets: ["Lead attachments (default 25 MB per file) shareable by WhatsApp or email; read-only Google Drive links", "Document templates with {{lead / tenant / user}} placeholders: quote, contract, follow-up, introduction, letter", "DocuSign, Adobe Sign and Aadhaar eSign connectors"],
+    bullets: ["Lead attachments (default 25 MB per file) shareable by WhatsApp or email; read-only Google Drive links", "Document templates with lead / tenant / user placeholders: quote, contract, follow-up, introduction, letter", "DocuSign, Adobe Sign and Aadhaar eSign connectors"],
     availability_note: "File attachments are available on Free; templates from the Starter-and-above seed. E-sign needs the customer's provider account.",
     limitations: ["Attachments on deals and accounts were not found as a dedicated component"],
     aliases: ["Document attachment", "File upload"],

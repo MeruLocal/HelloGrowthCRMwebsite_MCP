@@ -3,6 +3,8 @@ import { defineTool, ok } from "./tool-types.js";
 import { COUNTRY_PRICING, MANAGED_REVOPS, SYNCED_AT } from "../data/website-mirror.js";
 import { FREE_PLAN, GROWTH_PLAN, INDIA_GROWTH_PRICE, INDIA_TAX_NOTE } from "../data/plan-truth.js";
 import { applyMarketPricing } from "../lib/market-publication.js";
+import { productTruth, requestInstant } from "../lib/product-truth.js";
+import { renderTruth, type TruthAt } from "../lib/truth-template.js";
 import { LIVE_INTEGRATION_COUNT, INTEGRATION_CATEGORY_COUNT } from "./integrations.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -45,7 +47,7 @@ function freePlan(zero: string, bestFor: string) {
     slug: "free",
     price_annual: zero,
     price_monthly: zero,
-    billing: `Free forever · No credit card · ${f.users} user · ${f.leads} leads · Never expires`,
+    billing: "Free forever · No credit card · 1 user · {{plans.free.limits.leads}} leads · Never expires",
     best_for: bestFor,
     ai_credits: `${f.aiCreditsPerUserPerMonth} per user/month`,
     limits: {
@@ -62,16 +64,16 @@ function freePlan(zero: string, bestFor: string) {
       custom_fields: f.customFields,
     },
     features: [
-      `Lead & Contact Management (${f.leads} leads cap)`,
-      `Accounts (${f.accounts} cap) + ${f.pipelines} deal pipeline`,
+      "Lead & Contact Management ({{plans.free.limits.leads}} leads cap)",
+      "Accounts ({{plans.free.limits.accounts}} cap) + 1 deal pipeline",
       "Pipeline Management (Kanban)",
-      `Task Boards (${f.taskBoards} board, ${f.tasks} tasks)`,
+      "Task Boards (1 board, {{plans.free.limits.tasks}} tasks)",
       `Scheduler (${f.bookingPages} booking page)`,
       `Landing pages (${f.landingPages} page)`,
       `Analytics dashboard (last ${f.analyticsWindowDays} days)`,
       "Basic activity logging",
-      `${f.emailTemplates} Basic Email Templates`,
-      `${f.customFields} Custom Fields`,
+      "{{plans.free.limits.email_templates}} Basic Email Templates",
+      "{{plans.free.limits.custom_fields}} Custom Fields",
       "WhatsApp click-to-chat only (the WhatsApp hub and team inbox are Growth)",
       `AI assistance — ${f.aiCreditsPerUserPerMonth} AI credits/user/month`,
       "Community support",
@@ -151,6 +153,52 @@ const GLOBAL_PLANS = [
       "https://app.hellogrowthcrm.com/book/hellogrowthcrm-app-free-demo-2?token=68e22243-ee8b-4c63-9371-9e52d45ef48f&utm_source=website&utm_medium=cta&utm_campaign=book_demo&utm_content=pricing-usa",
   },
 ];
+
+// ── Product Truth provenance (PLAN-HELLOG-0011 section 2c1) ─────────────────────
+// Plan limits are template tokens resolved per request from the pinned
+// Product Truth export. Provenance is attached ONLY to the keys the export backs; every other
+// key of `limits` (users, pipelines, Growth leads/tasks/accounts, seats) is hand-written and
+// carries none. These are published plan defaults, not entitlements: a tenant override or
+// grandfather window can differ.
+const BACKED_LIMIT_KEYS: Record<string, string[]> = {
+  free: ["leads", "tasks", "accounts", "email_templates", "landing_pages", "custom_fields", "csv_rows"],
+  growth: ["custom_fields", "csv_rows"],
+};
+
+type ProvenanceReader = TruthAt & {
+  limit: (planId: string, key: string) => ReturnType<TruthAt["fact"]>;
+  pinInfo: () => { truth_version: string; source_sha256: string; valid_until: string; stale: boolean };
+};
+
+/** Render a plan's tokens and, for plans the export backs, add limits_detail + limits_source (additive keys). */
+function renderPlan<P extends { slug: string }>(plan: P, at: ProvenanceReader): Record<string, unknown> {
+  const rendered = renderTruth(plan, at) as unknown as Record<string, unknown>;
+  const keys = BACKED_LIMIT_KEYS[plan.slug];
+  if (!keys) return rendered;
+  const detail: Record<string, unknown> = {};
+  const withheld: { id: string; reason: string }[] = [];
+  for (const key of keys) {
+    const r = at.limit(plan.slug, key);
+    if (r.status === "served") detail[key] = { status: "served", value: r.value, unit: r.unit, verified_on: r.verified_on };
+    else if (r.status === "withheld") {
+      detail[key] = { status: "withheld", reason: r.reason };
+      withheld.push({ id: `plans.${plan.slug}.limits.${key}`, reason: r.reason });
+    } else detail[key] = { status: "unknown" };
+  }
+  const info = at.pinInfo();
+  return {
+    ...rendered,
+    limits_detail: detail,
+    limits_source: {
+      scope: "limits_detail",
+      truth_version: info.truth_version,
+      valid_until: info.valid_until,
+      snapshot: { kind: "pinned", ref: `test-data/product-truth/${info.truth_version}/truth.mcp.json`, sha256: info.source_sha256 },
+      ...(info.stale ? { stale: true } : {}),
+    },
+    ...(withheld.length ? { withheld } : {}),
+  };
+}
 
 const INDIA_PLANS = [
   freePlan("₹0", "Default starter — not a trial"),
@@ -250,7 +298,7 @@ const PRICING_FAQ = [
   { q: "What are the plan tiers?", a: "Free Forever, Growth, and Enterprise — the same ladder in every market. Growth is the hero plan at $10/user/month on monthly billing or $100/user/year on annual billing in USD; Enterprise is custom-priced. Managed RevOps is a separate flat-fee service, available as an add-on on Growth and included with Enterprise." },
   { q: "Do you offer nonprofit discounts?", a: "Yes — 50% off Growth for nonprofits with documentation." },
   { q: "What payment methods are accepted?", a: "Varies by market — US: credit card, ACH, PayPal, Stripe. India: UPI, Razorpay, Net Banking, credit/debit card. UK: paid via Stripe. India prices exclude GST — 18% GST is added on top (₹899 bills as ₹1,060.82), with or without a GSTIN. Call pricing_get_country_plans for a specific market." },
-  { q: "Is there a minimum number of users?", a: `No minimum. The Free plan supports ${FREE_PLAN.users} user (${FREE_PLAN.leads} leads). Growth and Enterprise scale from 1 user upward. The Managed RevOps tiers (Growth Engine, RevOps Partner) are flat monthly retainers with no per-seat charge.` },
+  { q: "Is there a minimum number of users?", a: "No minimum. The Free plan supports 1 user ({{plans.free.limits.leads}} leads). Growth and Enterprise scale from 1 user upward. The Managed RevOps tiers (Growth Engine, RevOps Partner) are flat monthly retainers with no per-seat charge." },
   { q: "Does the Managed RevOps service require a long-term contract?", a: "No long-term contract required, but a 3-month initial engagement is recommended." },
   { q: "How does annual billing work?", a: "In India, annual is 10 months paid and 2 months free: ₹8,990/user/year + GST instead of ₹10,788, billed upfront. Outside India the annual price is USD 100 per user per year, billed annually, against a $12/user/mo monthly rate — an annual figure, not a lower monthly one." },
 ];
@@ -295,18 +343,19 @@ export const pricingGetPlans = defineTool({
   async handle(args) {
     let result: Record<string, unknown> = {};
     result.market_scope = MARKET_SCOPE;
+    const at = productTruth.at(requestInstant());
 
     if (args.region === "global" || args.region === "both") {
-      const plans = args.plan
+      const plans = (args.plan
         ? GLOBAL_PLANS.filter((p) => p.slug === args.plan)
-        : GLOBAL_PLANS;
+        : GLOBAL_PLANS).map((p) => renderPlan(p, at));
       result.global_usd = { currency: "USD", plan_count: plans.length, plans };
     }
 
     if (args.region === "india" || args.region === "both") {
-      const plans = args.plan
+      const plans = (args.plan
         ? INDIA_PLANS.filter((p) => p.slug === args.plan)
-        : INDIA_PLANS;
+        : INDIA_PLANS).map((p) => renderPlan(p, at));
       result.india_inr = { currency: "INR", plan_count: plans.length, plans };
     }
 
@@ -376,7 +425,7 @@ export const pricingGetFaq = defineTool({
     },
   },
   async handle(args) {
-    let faqs = PRICING_FAQ;
+    let faqs = renderTruth(PRICING_FAQ, productTruth.at(requestInstant()));
     if (args.search) {
       const q = args.search.toLowerCase();
       faqs = faqs.filter((f) => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q));
@@ -416,14 +465,15 @@ export const pricingComparePlans = defineTool({
     if (!a) return ok({ error: `Plan "${args.plan_a}" not found. Available: ${available}` });
     if (!b) return ok({ error: `Plan "${args.plan_b}" not found. Available: ${available}` });
 
+    const at = productTruth.at(requestInstant());
     return ok({
       region: args.region,
       comparison: {
         plan_a: { name: a.name, price_annual: a.price_annual, price_monthly: a.price_monthly, ai_credits: a.ai_credits, best_for: a.best_for },
         plan_b: { name: b.name, price_annual: b.price_annual, price_monthly: b.price_monthly, ai_credits: b.ai_credits, best_for: b.best_for },
       },
-      plan_a_features: a.features,
-      plan_b_features: b.features,
+      plan_a_features: renderTruth(a.features, at),
+      plan_b_features: renderTruth(b.features, at),
     });
   },
 });

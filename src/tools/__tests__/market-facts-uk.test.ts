@@ -5,6 +5,7 @@ import Ajv from "ajv";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ALL_UK_MET, withGates } from "../../lib/__tests__/market-facts-helpers.js";
 import type { Gate } from "../../lib/market-publication.js";
+import { PRODUCT_TRUTH_PIN } from "../../data/product-truth.js";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const FIX = join(repo, "test-data/fixtures");
@@ -248,11 +249,15 @@ describe("compatibility against the captured main fixtures (AC-A1, AC-A10)", () 
     expect(strip(now)).toEqual(strip(base));
   });
 
-  it("pricing_get_faq says UK: paid via Stripe; pricing_get_plans matches baseline", async () => {
+  it("pricing_get_faq differs only in the UK clause; pricing_get_plans is unchanged except additive provenance", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(Date.parse(PRODUCT_TRUTH_PIN.generated_at) + 3600_000);
     const baseFaq = readJson(join(BASE, "pricing_get_faq.json"));
     const faq = body(await tools.pricing_get_faq!.handle({}));
     expect(faq).toEqual(baseFaq);
     expect(JSON.stringify(faq)).toContain("UK: paid via Stripe.");
-    expect(body(await tools.pricing_get_plans!.handle({ region: "both" }))).toEqual(readJson(join(BASE, "pricing_get_plans.json")));
+    // PLAN-HELLOG-0011 PR-B (AC-B7): the only allowed difference is the additive provenance keys.
+    const stripProvenance = (o: any) => JSON.parse(JSON.stringify(o, (k, v) => (k === "limits_detail" || k === "limits_source" || k === "withheld" ? undefined : v)));
+    expect(stripProvenance(body(await tools.pricing_get_plans!.handle({ region: "both" })))).toEqual(readJson(join(BASE, "pricing_get_plans.json")));
   });
 });

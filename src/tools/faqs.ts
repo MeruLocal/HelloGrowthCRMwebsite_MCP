@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { productTruth, requestInstant } from "../lib/product-truth.js";
+import { renderTruth } from "../lib/truth-template.js";
 import { defineTool, ok } from "./tool-types.js";
-import { FREE_PLAN, FREE_PLAN_SUMMARY } from "../data/plan-truth.js";
+import { FREE_PLAN } from "../data/plan-truth.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Static data — READ-MIRROR of website FAQ sources.
@@ -81,8 +83,7 @@ const SITE_FAQ_ITEMS: SiteFaqItem[] = [
   },
   {
     q: "Is HelloGrowthCRM really free?",
-    // Free caps from src/data/plan-truth.ts (Free-plan rebalance, live on PROD).
-    a: `Yes. HelloGrowthCRM offers a genuinely free plan: ${FREE_PLAN_SUMMARY}, plus pipeline Kanban and basic email templates. No credit card required, no time limit. Paid plans start at ₹899/user/mo with a 14-day free trial and a 14-day money-back window on annual plans (7-day on monthly renewals).`,
+    a: "Yes. HelloGrowthCRM offers a genuinely free plan with up to {{plans.free.limits.leads}} leads, {{plans.free.limits.accounts}} accounts, {{plans.free.limits.tasks}} tasks, pipeline Kanban and basic email templates. No credit card required, no time limit. Paid plans start at ₹899/user/mo with a 14-day free trial and a 14-day money-back window on annual plans (7-day on monthly renewals).",
     links: [{ text: "Start with the free plan", href: "/free-crm-for-small-business" }],
   },
   {
@@ -97,7 +98,7 @@ const SITE_FAQ_ITEMS: SiteFaqItem[] = [
   },
   {
     q: "What is the best free CRM for small business in 2026?",
-    a: `HelloGrowthCRM's Free Plan covers solo lead management: up to ${FREE_PLAN.leads} leads, pipeline Kanban, ${FREE_PLAN.taskBoards} task board, ${FREE_PLAN.bookingPages} booking page, ${FREE_PLAN.landingPages} landing page, email templates and ${FREE_PLAN.analyticsWindowDays}-day analytics - with no credit card or time limit. For teams that need AI scoring, a dialer, a team inbox or automation, the Growth plan lists at ₹899/user/mo.`,
+    a: `HelloGrowthCRM's Free Plan covers solo lead management: up to {{plans.free.limits.leads}} leads, pipeline Kanban, task boards, booking page, landing page, email templates and ${FREE_PLAN.analyticsWindowDays}-day analytics - with no credit card or time limit. For teams that need AI scoring, a dialer, a team inbox or automation, the Growth plan lists at ₹899/user/mo.`,
     links: [{ text: "Explore the free CRM plan", href: "/free-crm-for-small-business" }],
   },
   {
@@ -154,7 +155,10 @@ export const faqsGetSite = defineTool({
     },
   },
   async handle(args) {
-    let items = SITE_FAQ_ITEMS;
+    // One captured instant for the whole response; plan limits are read from the pinned Product Truth.
+    const at = productTruth.at(requestInstant());
+    const all = renderTruth(SITE_FAQ_ITEMS, at);
+    let items = all;
     if (args.search) {
       const q = args.search.toLowerCase();
       items = items.filter(
@@ -167,7 +171,7 @@ export const faqsGetSite = defineTool({
         {
           group: "site_faq",
           source: "src/lib/site-faqs.ts (homepage FAQ block + /faq page)",
-          total: SITE_FAQ_ITEMS.length,
+          total: all.length,
           filtered_count: items.length,
           items,
         },

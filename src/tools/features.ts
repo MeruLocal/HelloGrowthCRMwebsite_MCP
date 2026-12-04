@@ -1,5 +1,7 @@
 import { zeroResult } from "./guidance.js";
 import { z } from "zod";
+import { productTruth, requestInstant } from "../lib/product-truth.js";
+import { renderTruth } from "../lib/truth-template.js";
 import { defineTool, fail, ok } from "./tool-types.js";
 import { CAPABILITY_CATALOGUE, CATALOGUE_SOURCE, CATALOGUE_VERIFIED_AT } from "../data/capability-catalogue.js";
 import { FREE_PLAN } from "../data/plan-truth.js";
@@ -91,7 +93,7 @@ const RAW_FEATURES: Omit<Feature, "slug">[] = [
       "Includes status tracking, assignment, and activity history tied to each record",
       "Useful for teams handling a high volume of new contacts and wanting consistent intake",
     ],
-    free: `${FREE_PLAN.leads} leads`,
+    free: "{{plans.free.limits.leads}} leads",
     growth: "Unlimited",
     enterprise: "Unlimited",
     learnMoreHref: "/product/ai-lead-scoring",
@@ -105,7 +107,7 @@ const RAW_FEATURES: Omit<Feature, "slug">[] = [
       "Useful for field sales, enterprise deals, and any motion involving multiple stakeholders at a company",
       "Keeps the full relationship timeline in one place without splitting context across tools",
     ],
-    free: `${FREE_PLAN.accounts} accounts`,
+    free: "{{plans.free.limits.accounts}} accounts",
     growth: "Unlimited",
     enterprise: "Unlimited",
     learnMoreHref: "/product/crm-dialer",
@@ -383,7 +385,7 @@ const RAW_FEATURES: Omit<Feature, "slug">[] = [
       "Paid tiers add broader views, hygiene support, and more operational depth",
       "Works especially well for sales ops, onboarding, and recurring follow-up workflows",
     ],
-    free: `${FREE_PLAN.taskBoards} board, ${FREE_PLAN.tasks} tasks`,
+    free: "1 board, {{plans.free.limits.tasks}} tasks",
     growth: "Unlimited boards + views",
     enterprise: "Unlimited boards + views",
     learnMoreHref: "/product/sales-task-boards",
@@ -998,6 +1000,7 @@ export const featuresList = defineTool({
   },
   async handle(args) {
     try {
+      const at = productTruth.at(requestInstant());
       let results = FEATURES;
 
       if (args.category !== "all") {
@@ -1050,7 +1053,7 @@ export const featuresList = defineTool({
           availability:
             f.availability_note !== undefined
               ? undefined
-              : { free: f.free, growth: f.growth, enterprise: f.enterprise },
+              : { free: renderTruth(f.free, at), growth: f.growth, enterprise: f.enterprise },
           availability_note: f.availability_note,
           limitations: f.limitations,
           learnMoreHref: f.learnMoreHref
@@ -1098,6 +1101,7 @@ export const featuresGet = defineTool({
         );
       }
 
+      const at = productTruth.at(requestInstant());
       return ok({
         slug: feature.slug,
         title: feature.title,
@@ -1108,7 +1112,7 @@ export const featuresGet = defineTool({
           feature.availability_note !== undefined
             ? undefined
             : {
-                free: feature.free,
+                free: renderTruth(feature.free, at),
                 growth: feature.growth,
                 enterprise: feature.enterprise,
               },
