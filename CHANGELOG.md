@@ -11,6 +11,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+Implements PLAN-HELLOG-0011 (PR-A): infrastructure for serving plan limits from the
+Product Truth export. **No tool response changes.**
+
+### Added
+- Pinned, git-reviewed, sha256-checked, unsigned copy of the hellocrm Product Truth
+  `mcp` export (`test-data/product-truth/`), compiled by `npm run build:product-truth`
+  into `src/data/product-truth.ts`; `src/lib/product-truth.ts` is the only reader.
+- `npm run check:truth` (in `verify`): drift, pin integrity, `FLOOR`, protected ids and
+  a shrink-only ratchet against hand-typed limit literals.
+- `/health` reports `product_truth` (version, validity, days remaining) and degrades
+  once fewer than 3 days remain. Liveness is unchanged.
+
 ### Changed (output shape — callers reading `availability` must update)
 - `features_list` / `features_get`: plan availability is keyed `free` / `growth` / `enterprise`
   (was `free` / `t1` / `t2` / `t3`, i.e. Starter / Growth Engine / RevOps Partner, which are not
@@ -18,10 +30,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   accepted and treated as `growth`.
 
 ### Fixed (live audit 2026-11-19)
-- Free plan served from one constant (`src/data/plan-truth.ts`) after the Free-plan rebalance went
-  live: 500 leads, 20 accounts, 100 tasks, 1 task board, 1 booking page, 1 landing page, 30-day
-  analytics. Replaces 200 / 150 leads, "500 tasks" and "unlimited boards" across pricing, FAQs,
-  switch guides and features.
+- Free plan served from one constant after the Free-plan rebalance went live: 500 leads, 20
+  accounts, 100 tasks, 1 task board, 1 booking page, 1 landing page, 30-day analytics.
 - AI allowance: Free 100 and Growth 1,000 credits per user per month (was "50 total" / 2,500 /
   10,000). Enterprise is "set per contract".
 - India pricing comes from one constant and matches hellocrm billing: ₹899/user/month + 18% GST

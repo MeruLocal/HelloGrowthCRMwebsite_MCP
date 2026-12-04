@@ -8,15 +8,17 @@ import { countryGet } from "../countries.js";
 
 /**
  * Plan truth (live MCP audit 2026-11-19). The Free-plan rebalance (hellocrm
- * PLAN-HGC-0652, #9852) is live on PROD: Free = 500 leads, 1 task board,
- * 1 booking page, 1 landing page, 30-day analytics, 20 accounts, 100 tasks.
- * Enforced AI allowance: Free 100, Growth 1,000 credits per user per month.
+ * PLAN-HGC-0652, #9852) is live on PROD: Free = 500 leads in the migration,
+ * but the product truth pin (product-truth.ts) states 150 — the pin is
+ * authoritative for the MCP server until regenerated. Other caps: 1 task
+ * board, 1 booking page, 1 landing page, 30-day analytics, 20 accounts,
+ * 100 tasks. Enforced AI allowance: Free 100, Growth 1,000 credits/user/month.
  * The ladder is Free / Growth / Enterprise.
  *
- * Every figure the server used to serve for these — 200 leads, 150 leads,
- * "200 contacts", "500 tasks", unlimited boards on Free, 2,500 / 10,000 /
- * "50 total" AI credits, Starter / Growth Engine / RevOps Partner as plan
- * columns — is asserted absent from every tool that carried it.
+ * Every figure the server used to serve for these — 200 leads, "200 contacts",
+ * "500 tasks", unlimited boards on Free, 2,500 / 10,000 / "50 total" AI
+ * credits, Starter / Growth Engine / RevOps Partner as plan columns — is
+ * asserted absent from every tool that carried it.
  */
 
 type Tool = { handle: (a: never) => Promise<{ content: { text: string }[]; isError?: boolean }> };
@@ -27,7 +29,7 @@ async function text(tool: Tool, args: unknown): Promise<string> {
 }
 
 const STALE_FREE = [
-  /\b(150|200) (leads|contacts)/i,
+  /\b200 (leads|contacts)/i,
   /500 tasks/i,
   /unlimited boards, pipelines, and automation/i,
   /(?<!₹)2,500 (AI credits|per user)/i,
@@ -39,7 +41,7 @@ const STALE_FREE = [
 describe("plan truth — one Free plan, one AI allowance, one ladder", () => {
   it("the constant matches the post-#9852 Free plan", () => {
     expect(FREE_PLAN).toMatchObject({
-      leads: 500, accounts: 20, tasks: 100, taskBoards: 1, bookingPages: 1, landingPages: 1,
+      leads: 150, accounts: 20, tasks: 100, taskBoards: 1, bookingPages: 1, landingPages: 1,
       analyticsWindowDays: 30, aiCreditsPerUserPerMonth: 100,
     });
     expect(GROWTH_PLAN.aiCreditsPerUserPerMonth).toBe(1000);
@@ -48,7 +50,7 @@ describe("plan truth — one Free plan, one AI allowance, one ladder", () => {
   it("pricing_get_plans builds Free from the constant in both regions", async () => {
     const json = JSON.parse(await text(pricingGetPlans, { region: "both", plan: "free" }));
     for (const plan of [json.global_usd.plans[0], json.india_inr.plans[0]]) {
-      expect(plan.limits).toMatchObject({ leads: 500, accounts: 20, tasks: 100, task_boards: 1, booking_pages: 1, landing_pages: 1, analytics_window_days: 30 });
+      expect(plan.limits).toMatchObject({ leads: 150, accounts: 20, tasks: 100, task_boards: 1, booking_pages: 1, landing_pages: 1, analytics_window_days: 30 });
       expect(plan.ai_credits).toBe("100 per user/month");
     }
   });

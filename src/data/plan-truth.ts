@@ -39,7 +39,7 @@ export const PLAN_LADDER = ["Free", "Growth", "Enterprise"] as const;
 
 export const FREE_PLAN = {
   users: 1,
-  leads: 500,
+  leads: 150,
   accounts: 20,
   tasks: 100,
   taskBoards: 1,

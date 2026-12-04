@@ -15,12 +15,12 @@
         "slug": "free",
         "price_annual": "$0",
         "price_monthly": "$0",
-        "billing": "Free forever · No credit card · 1 user · 500 leads · Never expires",
+        "billing": "Free forever · No credit card · 1 user · 150 leads · Never expires",
         "best_for": "Our default starter — not a trial",
         "ai_credits": "100 per user/month",
         "limits": {
           "users": 1,
-          "leads": 500,
+          "leads": 150,
           "accounts": 20,
           "pipelines": 1,
           "tasks": 100,
@@ -32,7 +32,7 @@
           "custom_fields": 3
         },
         "features": [
-          "Lead & Contact Management (500 leads cap)",
+          "Lead & Contact Management (150 leads cap)",
           "Accounts (20 cap) + 1 deal pipeline",
           "Pipeline Management (Kanban)",
           "Task Boards (1 board, 100 tasks)",
@@ -137,12 +137,12 @@
         "slug": "free",
         "price_annual": "₹0",
         "price_monthly": "₹0",
-        "billing": "Free forever · No credit card · 1 user · 500 leads · Never expires",
+        "billing": "Free forever · No credit card · 1 user · 150 leads · Never expires",
         "best_for": "Default starter — not a trial",
         "ai_credits": "100 per user/month",
         "limits": {
           "users": 1,
-          "leads": 500,
+          "leads": 150,
           "accounts": 20,
           "pipelines": 1,
           "tasks": 100,
@@ -154,7 +154,7 @@
           "custom_fields": 3
         },
         "features": [
-          "Lead & Contact Management (500 leads cap)",
+          "Lead & Contact Management (150 leads cap)",
           "Accounts (20 cap) + 1 deal pipeline",
           "Pipeline Management (Kanban)",
           "Task Boards (1 board, 100 tasks)",

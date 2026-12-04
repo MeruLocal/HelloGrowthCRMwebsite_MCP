@@ -95,4 +95,7 @@ export const DENY_CLAIMS: readonly DenyClaim[] = [
  * (for example "Zoho offers SOC 2"). Keyed by exact text so an allow-list entry
  * cannot silently cover a new claim. Empty today: the Tally rows were corrected.
  */
-export const COMPETITOR_ALLOW: readonly { file: string; text: string; why: string }[] = [];
+export const COMPETITOR_ALLOW: readonly { file: string; text: string; why: string }[] = [
+  { file: "data/market-facts.ts", text: "examination of Soor LLC", why: "verified attestation record (fact_id uk.security.soc2)" },
+  { file: "data/market-facts.ts", text: "attested scope only", why: "evidence ref inside the fact record (fact_id uk.security.soc2)" },
+];
