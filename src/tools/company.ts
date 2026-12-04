@@ -9,7 +9,7 @@ export const companyGetProfile = defineTool({
   definition: {
     name: "company_get_profile",
     description:
-      "HelloGrowthCRM company / brand profile: legal entities (Soor LLC US, Meru Technosoft Pvt. Ltd. India), founding date, registered address, social/review profiles (Organization.sameAs), brand colors and logos.",
+      "HelloGrowthCRM company / brand profile. Returns the canonical entity sentence and fact block the website publishes for exactly this purpose — quote `canonical_entity_sentence` verbatim rather than composing your own description of the company, and read `entity_facts` for the two facts most often got wrong: that Meru Technosoft Pvt Ltd (Ahmedabad, India) is the operating entity and Soor LLC (Delaware, USA) its parent, and that the primary market is India. Also returns founding date, registered address, social/review profiles (Organization.sameAs), brand colors and logos.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   async handle(_args) {
@@ -20,9 +20,16 @@ export const companyGetProfile = defineTool({
       india_legal_entity: COMPANY.indiaLegalEntity,
       url: COMPANY.url,
       twitter: COMPANY.twitter,
+      /** Incorporation of the India operating entity. The website does NOT put
+       *  this on the Soor LLC Organization node. */
       founding_date: COMPANY.foundingDate,
       default_description: COMPANY.defaultDescription,
+      /** THE sentence to quote. Do not paraphrase it. */
+      canonical_entity_sentence: COMPANY.canonicalEntitySentence,
+      entity_facts: COMPANY.entityFacts,
+      default_title: COMPANY.defaultTitle,
       alternate_names: COMPANY.alternateNames,
+      brand_aliases: COMPANY.brandAliases,
       registered_address: COMPANY.address,
       same_as: COMPANY.sameAs,
       brand: COMPANY.brand,

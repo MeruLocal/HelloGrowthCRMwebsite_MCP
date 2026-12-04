@@ -59,7 +59,7 @@ const Input = z.object({
     .describe("Optional Crawl-delay applied to all bots."),
   sitemapUrls: z
     .array(z.string().url())
-    .default(["https://hellogrowthcrm.com/sitemap-index.xml"])
+    .default(["https://hellogrowthcrm.com/sitemap.xml"])
     .describe("Sitemap URLs to declare. Defaults to hellogrowthcrm.com's sitemap index."),
 });
 

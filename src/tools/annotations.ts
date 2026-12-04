@@ -4,8 +4,8 @@
  * Why this file exists: annotations are how an MCP client decides what needs
  * human approval. Without them the spec DEFAULTS are the dangerous direction —
  * readOnlyHint: false, destructiveHint: true, openWorldHint: true — so a
- * cautious client had to treat all 88 tools as potentially destructive, and a
- * careless one treated all 88 as safe. Neither could tell `pricing_get_plans`
+ * cautious client had to treat every tool as potentially destructive, and a
+ * careless one treated every tool as safe. Neither could tell `pricing_get_plans`
  * (read-only, static) from `blog_create` (writes to production Supabase).
  *
  * Every registered tool MUST have an entry here, with all four hints set
@@ -109,6 +109,9 @@ const READ_ONLY_CLOSED: readonly string[] = [
   "partners_get_application_schema",
   "solutions_list_whatsapp_use_cases",
   "solutions_get_managed_revops",
+  // Site-wide page index
+  "site_get_page_index",
+  "site_list_pages",
 ];
 
 /** Read-only, open-world: live crawls, HTTP probes, reverse-DNS. */

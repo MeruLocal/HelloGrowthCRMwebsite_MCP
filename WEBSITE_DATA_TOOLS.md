@@ -20,7 +20,7 @@ bump `SYNCED_AT` — never hand-edit values to differ from the website.
 | `seo_get_site_config` | Canonical host, default description, brand/alternate names | `lib/seo/site.ts` |
 | `seo_get_hreflang` | Exact hreflang tag set for any path (faithful port) | `lib/hreflang.ts` |
 | `seo_get_canonical` | Canonical absolute URL for any path | `lib/hreflang.ts` rules |
-| `seo_get_sitemaps` | Sitemap index + 9 child sitemaps | `app/sitemap-index.xml` + sub-sitemaps |
+| `seo_get_sitemaps` | Sitemap index + 16 child sitemaps | `app/robots.ts` + sub-sitemaps (`/sitemap.xml` is the canonical index; `/sitemap-index.xml` 301s to it) |
 | `seo_get_schema` | JSON-LD types in use + live Organization schema | `lib/seo/schema.ts` |
 | `products_list` / `product_get` | `/product/[slug]` feature pages | `lib/product-feature-pages.ts` |
 | `pricing_get_country_plans` | Country-localized pricing summaries (8 markets) | `lib/pricing-*-data.ts` |
@@ -71,3 +71,28 @@ carry `SYNCED_AT 2026-06-11` provenance comments.
 
 No new environment variables are required — all of the above are static mirrors.
 `node test-tools.mjs` now runs 62 assertions covering both alignment passes.
+
+## Website full-coverage expansion (2026-12-04)
+
+Third alignment pass: every section of `hellogrowthcrm.com` (~16,463 pages) is
+now discoverable. The site-wide page index tools surface all page types;
+existing mirror tools were expanded with current sitemap data.
+
+| Tool | Purpose | Data source |
+|------|---------|-------------|
+| `site_get_page_index` | Full site taxonomy — 15 sections with page counts, URL patterns, sitemap URLs, and which detail tool covers each | compare/crm-for/feature-guide/templates sitemaps |
+| `site_list_pages` | List pages by section slug (topics, use-cases, legal, downloads, etc.) | pages sitemap |
+| `content_list_comparisons` (expanded) | 319 comparison pages (was 16) with keyword search | compare sitemap |
+| `content_list_industries` (expanded) | 440 industry pages + 19 categories (was 20 flat names) | crm-for sitemap |
+| `glossary_list_terms` / `glossary_get_term` (expanded) | 165 glossary terms (was 44) | glossary sitemap |
+| `guides_list` / `guides_get` (expanded) | 102 guides — 32 feature + 70 editorial (was 32) | feature-guide sitemap |
+| `templates_list` / `templates_get` (expanded) | 86 templates — 42 curated + 21 category + 23 standalone (was 42) | templates sitemap |
+| `agents_list` / `agents_get` (synced) | 12 agents with updated sync date | agentic-ai pages sitemap |
+
+New page types covered via `site_list_pages`: topics (215), use-cases (117),
+legal (13), downloads (12), case-studies (8), GrowthOS (5), why pages (5),
+pillar pages (3), services (2), resources (4), authors (3), experience (1),
+migrate (1), and standalone pages (13).
+
+All new data is static mirror content. `fetch_page_content` remains the
+fallback for getting actual rendered content of any page.
