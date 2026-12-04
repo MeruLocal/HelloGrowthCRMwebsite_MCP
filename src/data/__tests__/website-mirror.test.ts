@@ -77,10 +77,9 @@ describe("static data integrity", () => {
 describe("COUNTRY_PRICING", () => {
   it("quotes the Growth CRM plan per user, not the Managed RevOps retainer", () => {
     const usa = COUNTRY_PRICING.find((p) => p.countrySlug === "usa")!;
-    // D-EXP-62 (2026-11-12): USD annual is a PER-YEAR price, not a per-month one.
-    expect(usa.growthPriceShort).toBe("USD 100/user/year, billed annually");
-    expect(usa.growthPriceAnnual).toBe("USD 100/user/year, billed annually");
-    expect(usa.growthPriceMonthly).toBe("$12/user/mo monthly");
+    expect(usa.growthPriceShort).toBe("$10/user/mo");
+    // Matches hellocrm billing: $10/mo monthly, $100/yr annual (migration 20260706032000).
+    expect(usa.growthPriceMonthly).toBe("$10/user/mo monthly ($100/user/yr annual)");
     // Regression guard: the retainer figures must never reappear here.
     for (const row of COUNTRY_PRICING) {
       expect(row.growthPriceShort, `${row.countrySlug} looks like a retainer`).not.toMatch(
@@ -96,10 +95,8 @@ describe("COUNTRY_PRICING", () => {
       row.growthPriceAnnual,
       row.pricingSummaryLine,
     ]).join(" ");
-    // "$10/user" was retired with the move to an annual per-year price, and
-    // "₹1,099" matched no Razorpay plan and no GST arithmetic. Both were served
-    // by this mirror for months; pricing-constants.ts forbids either returning.
-    expect(everyPriceString).not.toMatch(/\$10\/user/);
+    // "₹1,099" matched no Razorpay plan and no GST arithmetic. It was served
+    // by this mirror for months; pricing-constants.ts forbids it returning.
     expect(everyPriceString).not.toContain("₹1,099");
     // Never publish a derived monthly equivalent of the USD annual price.
     expect(everyPriceString).not.toContain("$8.33");

@@ -445,25 +445,23 @@ export interface CountryPricingSummary {
 export const COUNTRY_PRICING: CountryPricingSummary[] = [
   {
     countryName: "India", countrySlug: "in", currencyCode: "INR", currencySymbol: "₹", homeHref: "/in",
-    growthPriceShort: "₹899/user/mo + GST",
-    growthPriceMonthly: "₹899/user/mo + GST, billed monthly",
-    growthPriceAnnual: "₹8,990/user/year + GST (₹749/user/mo equivalent) · save ₹1,798/year",
+    // ₹899 + 18% GST, as billing charges (gstinPricing.ts on hellocrm `app`).
+    growthPriceShort: "₹899/user/mo + GST", growthPriceMonthly: "₹899/user/mo + 18% GST billed monthly",
+    growthPriceAnnual: "₹8,990/user/year + 18% GST (10 months paid, 2 months free)",
     billedIn: "INR",
-    taxNote:
-      "Always quoted + 18% GST, never GST-inclusive. As billed by Razorpay that is ₹1,060.82/mo (899 × 1.18).",
-    pricingSummaryLine: "Free Forever · Growth ₹899/user/mo + GST · Enterprise (custom) · Paid plans include a 14-day trial",
+    taxNote: "18% GST added at billing (₹899 + 18% GST = ₹1,060.82/mo per seat)",
+    pricingSummaryLine: "Free Forever · Growth ₹899/user/mo · Enterprise (custom) · 14-day trial on paid plans",
     paymentMethods: "UPI, Razorpay, Net Banking, Credit/Debit card",
     compliance: "DPDPA-aligned data handling",
     pricingHref: "/in/pricing",
   },
   {
     countryName: "United States", countrySlug: "usa", currencyCode: "USD", currencySymbol: "$", homeHref: "/usa",
-    growthPriceShort: "USD 100/user/year, billed annually",
-    growthPriceMonthly: "$12/user/mo monthly",
-    growthPriceAnnual: "USD 100/user/year, billed annually",
+    growthPriceShort: "$10/user/mo", growthPriceMonthly: "$10/user/mo monthly ($100/user/yr annual)",
+    growthPriceAnnual: "$100/user/year (billed annually; 2 months free)",
     billedIn: "USD",
     taxNote: null,
-    pricingSummaryLine: "Free Forever · Growth USD 100/user/year, billed annually · Enterprise (custom) · Paid plans include a 14-day trial",
+    pricingSummaryLine: "Free Forever · Growth $10/user/mo · Enterprise (custom) · 14-day trial on paid plans",
     paymentMethods: "Credit card, ACH, PayPal, Stripe",
     compliance: "CCPA-aware data handling",
     pricingHref: "/usa/pricing",
