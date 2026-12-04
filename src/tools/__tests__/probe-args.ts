@@ -54,6 +54,7 @@ export const PROBE_ARGS: Readonly<Record<string, Record<string, unknown>[]>> = {
   buyer_find_answer_pages: [{ question: "does it integrate with tally" }],
   seo_get_hreflang: [{ path: "/pricing" }],
   seo_get_canonical: [{ path: "/pricing" }],
+  site_list_pages: [{ section: "legal" }, { section: "topics" }],
   pricing_compare_plans: [{ plan_a: "free", plan_b: "growth" }, { plan_a: "growth", plan_b: "enterprise", region: "global" }],
 };
 

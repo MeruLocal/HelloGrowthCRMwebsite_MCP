@@ -373,7 +373,18 @@ for (const surface of SURFACES) {
   const before = fs.readFileSync(file, "utf8");
   let text = before;
 
-  for (const block of await surface.blocks()) {
+  let blocks;
+  try {
+    blocks = await surface.blocks();
+  } catch (e) {
+    if (e?.code === "ENOENT") {
+      console.log(`  skip   ${surface.key.padEnd(13)} source file missing: ${e.path}`);
+      results.push({ key: surface.key, changed: false, detail: "skipped (source missing)" });
+      continue;
+    }
+    throw e;
+  }
+  for (const block of blocks) {
     text = spliceGenerated(text, block.marker, block.body, `${surface.key}/${block.marker}`);
   }
   text = stampDate(text, surface.stampVar, today);
@@ -390,7 +401,15 @@ for (const surface of SURFACES) {
   const changed = before !== text;
   if (changed) anyDrift = true;
   results.push({ key: surface.key, changed, detail: surface.report() });
-  if (!CHECK && changed) fs.writeFileSync(file, text, "utf8");
+  if (!CHECK && changed) {
+    if (outDirArg) {
+      const outFile = path.join(path.resolve(outDirArg), path.basename(surface.target));
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      fs.writeFileSync(outFile, text, "utf8");
+    } else {
+      fs.writeFileSync(file, text, "utf8");
+    }
+  }
 }
 
 const stampChanged = freshnessBefore !== freshness;
@@ -414,15 +433,16 @@ if (CHECK) {
   process.exit(1);
 }
 
-if (!rowsChanged && !stampChanged) {
+if (!anyDrift && !stampChanged) {
   console.log("\n✅ already in sync — nothing written.");
   process.exit(0);
 }
 
-const MIRROR_OUT = outDirArg ? path.join(path.resolve(outDirArg), "integrations.ts") : MIRROR;
-const FRESHNESS_OUT = outDirArg ? path.join(path.resolve(outDirArg), "content-freshness.ts") : FRESHNESS;
-if (outDirArg) fs.mkdirSync(path.resolve(outDirArg), { recursive: true });
-fs.writeFileSync(MIRROR_OUT, mirror, "utf8");
-fs.writeFileSync(FRESHNESS_OUT, freshness, "utf8");
+if (outDirArg) {
+  fs.mkdirSync(path.resolve(outDirArg), { recursive: true });
+  fs.writeFileSync(path.join(path.resolve(outDirArg), "content-freshness.ts"), freshness, "utf8");
+} else {
+  fs.writeFileSync(FRESHNESS, freshness, "utf8");
+}
 console.log(`\n✅ rewrote the mirror and stamped it ${today}.`);
 console.log("   Next: npx tsc --noEmit && npm test — the mirror is code, not data.");
