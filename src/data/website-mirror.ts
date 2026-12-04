@@ -453,7 +453,7 @@ export const COUNTRY_PRICING: CountryPricingSummary[] = [
       "Always quoted + 18% GST, never GST-inclusive. As billed by Razorpay that is ₹1,060.82/mo (899 × 1.18).",
     pricingSummaryLine: "Free Forever · Growth ₹899/user/mo + GST · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "UPI, Razorpay, Net Banking, Credit/Debit card",
-    compliance: "DPDPA consent features for India workspaces; certification status is not stated here, ask the company",
+    compliance: "DPDPA-aligned data handling",
     pricingHref: "/in/pricing",
   },
   {
@@ -465,7 +465,7 @@ export const COUNTRY_PRICING: CountryPricingSummary[] = [
     taxNote: null,
     pricingSummaryLine: "Free Forever · Growth USD 100/user/year, billed annually · Enterprise (custom) · Paid plans include a 14-day trial",
     paymentMethods: "Credit card, ACH, PayPal, Stripe",
-    compliance: "Certification status is not stated here; ask the company for security documentation",
+    compliance: "CCPA-aware data handling",
     pricingHref: "/usa/pricing",
   },
   {
