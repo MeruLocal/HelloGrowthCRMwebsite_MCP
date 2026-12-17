@@ -2275,7 +2275,7 @@
   },
   {
     "name": "integrations_list",
-    "description": "List the HelloGrowthCRM integrations catalog mirrored from hellogrowthcrm.com/integrations. 185 integrations work today across 116 categories; 57 more are listed as live on the website but show Coming soon in the product (marked product_status: coming-soon), and the catalog also carries 371 scaffolded directory entries that are NOT built, for 630 rows in total — quote the live figure, never the total. Filterable by category and keyword.",
+    "description": "List the HelloGrowthCRM integrations catalog mirrored from hellogrowthcrm.com/integrations. 180 integrations work today across 115 categories; 3 more are listed as live on the website but show Coming soon in the product (marked product_status: coming-soon), and the catalog also carries 430 scaffolded directory entries that are NOT built, for 630 rows in total — quote the live figure, never the total. Filterable by category and keyword.",
     "inputSchema": {
       "type": "object",
       "properties": {
