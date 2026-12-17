@@ -48,8 +48,8 @@
     "contact": {
       "region": "IN",
       "label": "India support",
-      "phoneE164": "+917069083968",
-      "phoneDisplay": "+91 70690 83968",
+      "phoneE164": "+919898329556",
+      "phoneDisplay": "+91 98983 29556",
       "addressLabel": "Ahmedabad, India",
       "addressLines": [
         "902, 903, Shivalik Complex, Panchvati Cir, opp. Bank of Baroda nr",
@@ -316,7 +316,7 @@
         "Dallas",
         "Boston"
       ],
-      "compliance": "SOC 2, HIPAA and IRS filings",
+      "compliance": "SOC 2 security reviews",
       "tax_ref": "sales tax"
     },
     "pricing_summary": {
@@ -1354,7 +1354,7 @@
         "Ottawa",
         "Edmonton"
       ],
-      "compliance": "PIPEDA, CRA filings and provincial HST/GST",
+      "compliance": "PIPEDA and provincial HST/GST",
       "tax_ref": "HST/GST"
     },
     "pricing_summary": {

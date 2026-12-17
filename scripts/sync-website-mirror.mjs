@@ -113,6 +113,13 @@ if (!fs.existsSync(path.join(WEBSITE, "src/lib/integrations-catalog-data.ts"))) 
 /**
  * Import a website module by rewriting its `@/lib/...` specifiers to absolute
  * file URLs in a temp copy outside both repos. Node ≥22.18 strips the types.
+ *
+ * The temp copy is written with a `.mts` extension, NOT `.ts`: it lives in the
+ * OS temp dir, which has no package.json, so under Node ≥23 a `.ts` there is
+ * treated as CommonJS and its own `import` lines throw "Cannot use import
+ * statement outside a module" before type-stripping runs. `.mts` is
+ * unconditionally ESM. The website's own `.ts` files (loaded by the file URLs
+ * below) are auto-detected as ESM from their syntax, so they need no rename.
  */
 async function loadWebsiteModule(rel) {
   const origDir = path.dirname(path.join(WEBSITE, rel));
@@ -137,7 +144,7 @@ async function loadWebsiteModule(rel) {
       const file = abs.endsWith(".ts") ? abs : `${abs}.ts`;
       return `from ${JSON.stringify(pathToFileURL(file).href)}`;
     });
-  const tmp = path.join(os.tmpdir(), `hgcrm-mirror-${path.basename(rel)}-${process.pid}.ts`);
+  const tmp = path.join(os.tmpdir(), `hgcrm-mirror-${path.basename(rel)}-${process.pid}.mts`);
   fs.writeFileSync(tmp, src, "utf8");
   try {
     return await import(pathToFileURL(tmp).href);
