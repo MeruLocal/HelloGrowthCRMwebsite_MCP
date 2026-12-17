@@ -95,7 +95,7 @@ const GLOBAL_TIERS: ReadonlyArray<RevOpsTier> = [
   {
     id: "growth-engine",
     name: "Growth Engine",
-    price_label: "$1,499/mo flat",
+    price_label: "$1,500/mo flat",
     price_currency: "USD",
     popular: true,
     features: [
@@ -111,7 +111,7 @@ const GLOBAL_TIERS: ReadonlyArray<RevOpsTier> = [
   {
     id: "revops-partner",
     name: "RevOps Partner",
-    price_label: "$3,999/mo flat",
+    price_label: "$4,000/mo flat",
     price_currency: "USD",
     features: [
       "Everything in Growth Engine, plus:",
@@ -302,7 +302,7 @@ const REVOPS_MARKETS: ReadonlyArray<RevOpsMarket> = [
       {
         id: "growth-engine",
         name: "Growth Engine",
-        price_label: "$1,499/mo flat",
+        price_label: "$1,500/mo flat",
         price_currency: "USD",
         popular: true,
         features: [
@@ -318,7 +318,7 @@ const REVOPS_MARKETS: ReadonlyArray<RevOpsMarket> = [
       {
         id: "revops-partner",
         name: "RevOps Partner",
-        price_label: "$3,999/mo flat",
+        price_label: "$4,000/mo flat",
         price_currency: "USD",
         features: [
           "Everything in Growth Engine, plus:",
@@ -854,8 +854,8 @@ const CITY_SHARED_OFFER = {
   service_type: "Managed Revenue Operations (Service schema, areaServed: City, US)",
   delivery: "100% remote — Revenue Specialists operate inside your HelloGrowthCRM instance during US business hours.",
   tiers: [
-    { name: "Growth Engine", price: "$1,499/mo", summary: "Named Revenue Specialist, same-business-day SLA on inbound, email & SMS sequence execution, pipeline cleanup, weekly KPI report." },
-    { name: "RevOps Partner", price: "$3,999/mo", summary: "Everything in Growth Engine plus a dedicated automation specialist, lead-scoring tuning, quarterly funnel reviews, and a monthly strategy call." },
+    { name: "Growth Engine", price: "$1,500/mo", summary: "Named Revenue Specialist, same-business-day SLA on inbound, email & SMS sequence execution, pipeline cleanup, weekly KPI report." },
+    { name: "RevOps Partner", price: "$4,000/mo", summary: "Everything in Growth Engine plus a dedicated automation specialist, lead-scoring tuning, quarterly funnel reviews, and a monthly strategy call." },
   ],
   onboarding: "Most clients are live within 5–7 business days of signing; first weekly pipeline report arrives in week two.",
   cta: "https://calendly.com/hellogrowthcrm-sales/demo",
@@ -932,7 +932,7 @@ export const solutionsGetManagedRevops = defineTool({
         city: entry.city,
         slug: entry.slug,
         url: `https://hellogrowthcrm.com/managed-revops-${entry.slug}`,
-        summary: `Done-for-you revenue operations for ${entry.city} small businesses: lead follow-up, pipeline hygiene, SLA-based response, and weekly reporting from $1,499/mo.`,
+        summary: `Done-for-you revenue operations for ${entry.city} small businesses: lead follow-up, pipeline hygiene, SLA-based response, and weekly reporting from $1,500/mo.`,
         offer: CITY_SHARED_OFFER,
         national_service_page: "https://hellogrowthcrm.com/usa/services/managed-revops",
       });
@@ -958,7 +958,7 @@ export const solutionsGetManagedRevops = defineTool({
       },
       city_pages: {
         count: REVOPS_CITIES.length,
-        note: "US city landing pages share a uniform USD offer (Growth Engine $1,499/mo, RevOps Partner $3,999/mo). Pass `city` for a specific page.",
+        note: "US city landing pages share a uniform USD offer (Growth Engine $1,500/mo, RevOps Partner $4,000/mo). Pass `city` for a specific page.",
         cities: REVOPS_CITIES.map((c) => ({
           city: c.city,
           slug: c.slug,

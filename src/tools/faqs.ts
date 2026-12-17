@@ -104,7 +104,7 @@ const SITE_FAQ_ITEMS: SiteFaqItem[] = [
   {
     q: "Does HelloGrowthCRM have a built-in phone dialer?",
     a: "Yes. HelloGrowthCRM includes a Twilio-powered click-to-call dialer with automatic call logging, AI call summaries, voicemail drop, call recording, and real-time analytics - all built directly into the CRM at no extra cost.",
-    links: [{ text: "See dialer features", href: "/features/built-in-dialer" }],
+    links: [{ text: "See dialer features", href: "/features/crm-dialer" }],
   },
   {
     q: "Does HelloGrowthCRM support WhatsApp and SMS?",

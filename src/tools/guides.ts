@@ -6,7 +6,7 @@ import { defineTool, fail, ok } from "./tool-types.js";
 // differ from the website source file; re-extract and bump SYNCED_AT instead.
 //
 // Source: hellocrmwebsite/src/lib/feature-guide-data.ts (FEATURE_GUIDE +
-//         JOB_CATEGORIES) — SYNCED_AT 2026-12-10
+//         JOB_CATEGORIES) — SYNCED_AT 2026-12-17
 // Route:  hellocrmwebsite/src/app/(public)/feature-guide/[slug]/page.tsx
 //         → https://hellogrowthcrm.com/feature-guide/{slug}
 // Only summary fields are mirrored (slug, name, tagline, job category,
@@ -15,7 +15,7 @@ import { defineTool, fail, ok } from "./tool-types.js";
 // on the website page itself.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const GUIDES_SYNCED_AT = "2026-12-10";
+const GUIDES_SYNCED_AT = "2026-12-17";
 
 type GuideCategory =
   | "capture-organize"

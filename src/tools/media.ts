@@ -280,48 +280,48 @@ const TEXT_TESTIMONIALS: Array<{
   {
     quote:
       "We were tracking 400+ leads in Excel across 3 salespeople. HelloGrowthCRM's AI scoring tells us exactly who to call first — we closed 3x more deals in the first month.",
-    name: "Rajesh Mehta",
-    role: "Sales Director, Mehta Pharma Distributors, Mumbai",
+    name: "Sales Director",
+    role: "Pharma distribution company, Mumbai",
     rating: 5,
     metric: "3x deals in month one",
   },
   {
     quote:
       "The WhatsApp integration was the dealbreaker for us. Our clients respond to WhatsApp immediately but ignore email. Now every conversation is tracked in our pipeline automatically.",
-    name: "Priya Sharma",
-    role: "Founder, Sharma Legal Associates, Bangalore",
+    name: "Founding Partner",
+    role: "Legal services firm, Bangalore",
     rating: 5,
     metric: "100% WhatsApp conversations tracked",
   },
   {
     quote:
       "We get leads from IndiaMART and JustDial every day but were losing half of them to slow follow-up. HelloGrowthCRM auto-assigns and triggers WhatsApp within 2 minutes. Conversions are up 50%.",
-    name: "Vikram Agarwal",
-    role: "Managing Director, Agarwal Steel Traders, Ahmedabad",
+    name: "Managing Director",
+    role: "Steel trading company, Ahmedabad",
     rating: 5,
     metric: "50% more conversions",
   },
   {
     quote:
       "We evaluated HubSpot, Pipedrive, and Salesforce. HelloGrowthCRM gave us the same core features at a fraction of the cost — and actually works the way Indian sales teams operate.",
-    name: "Siddharth Kapoor",
-    role: "VP Sales, Kapoor Logistics Pvt Ltd, Delhi",
+    name: "VP Sales",
+    role: "Logistics company, Delhi",
     rating: 5,
     metric: "70% cost reduction vs HubSpot",
   },
   {
     quote:
       "The AI lead scoring is genuinely useful. In our first week we identified our top 20% of coaching enquiries and conversion from enquiry to enrolment jumped from 18% to 31%.",
-    name: "Ananya Krishnamurthy",
-    role: "Founder, Krishnamurthy Learning Academy, Chennai",
+    name: "Founder",
+    role: "Coaching and education academy, Chennai",
     rating: 5,
     metric: "31% enquiry-to-enrolment rate",
   },
   {
     quote:
       "During Diwali season our enquiries tripled but our team stayed the same size. HelloGrowthCRM's automated sequences handled follow-ups overnight — we didn't miss a single lead.",
-    name: "Suresh Bhatia",
-    role: "Head of Sales, Bhatia Real Estate, Pune",
+    name: "Head of Sales",
+    role: "Real estate agency, Pune",
     rating: 5,
     metric: "Zero leads lost in peak season",
   },
