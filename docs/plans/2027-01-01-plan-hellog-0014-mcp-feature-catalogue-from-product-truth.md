@@ -1,4 +1,4 @@
-# Plan — MCP: serve the full publicly-claimed feature catalogue from a pinned Product-Truth feature export  *(rev 2 — folds Sol r1 REJECT: D-SRC is a precondition of PR-A; exact ID manifest; per-slug diff; response budget; fail-closed lifecycle; bad-but-green rollback; PR-D de-automated)*
+# Plan — MCP: serve the full publicly-claimed feature catalogue from a pinned Product-Truth feature export  *(rev 3 — folds Sol r1 REJECT and Astra r2 ACCEPT_WITH_CHANGES: adds §2a cross-cutting contracts — unknown-value/availability, withdrawal-survives-rollback, exact-equality manifest, response-budget limits, one expected-diff oracle, publication boundary; D-SCOPE now a prerequisite)*
 
 - **Plan id:** PLAN-HELLOG-0014 (allocated by `plan-id.mjs next` after PLAN-HELLOG-0013; `plan-id.mjs check` to be re-run after the branch is pushed — `next` could not fetch the trunk because the estate default remote name is `master` while this repo's trunk is `main`)
 - **Branch:** `plan/hellog-0014-mcp-feature-catalogue-from-product-truth` · **Repo:** MeruLocal/HelloGrowthCRMwebsite_MCP · **Trunk:** `main` (head `486f30d`, verified `origin/HEAD -> origin/main`)
@@ -69,7 +69,17 @@ Four small additive BUILDs, each its own PR, each on the one pattern PT-A alread
 
 Explicitly **out of scope:** prices and money copy (PT-B); tool transport/schema changes (HELLOG-0003 later phases); the ~316 infra/internal/security/no-area live rows (correctly not served); any public deploy (frozen).
 
-## 3. Acceptance criteria (frozen at P2)
+## 2a. Cross-cutting contracts (Sol r1 + Astra r2 — settle before the PR they gate)
+
+- **C1 · Unknown-value / availability contract (Astra "ONE THING").** Before PR-B, specify the *wire representation* of an unknown plan flag or availability, and the approved *provenance* for each availability field. A description's publication approval is **not** evidence of plan entitlement. AC-02 (omit where no PT-A fact), PR-A (field-complete), and §5 (only-added-rows) are reconciled by this rule: an unsupported flag is **represented as unknown, never asserted**, and any change to an existing card's asserted flag is an intended entry in the expected-diff oracle (C4), not a silent edit.
+- **C2 · Withdrawal survives rollback.** A **versioned withdrawal/exclusion list** takes precedence over catalogue data and aliases across **all** surfaces (tools, `website-mirror.ts`, generated `llms`). Rolling back to an older pin MUST NOT resurrect a withdrawn claim. Test: an old pin containing a later-withdrawn feature, rolled forward/back, never serves it. This **narrows "additive only" (G13)**: withdrawal is the one allowed removal and follows the removal procedure.
+- **C3 · Exact-equality manifest validation.** Generation **fails** (does not silently omit) if any approved-manifest ID is unpublishable (unknown lifecycle/scope); publishable-source IDs, approved-manifest IDs and generated IDs MUST be exactly equal; explicit exclusions MUST be disjoint from the manifest.
+- **C4 · One expected-diff oracle.** A single machine-readable artifact — exact published IDs, each intended existing-card change, alias outcomes, response shapes — is the only oracle; AC-01/AC-04, §5 and the smoke test all read it (so they cannot disagree), and it covers `features_list`, `features_get`, `features_list_products` and the mirror-derived `llms` corpus.
+- **C5 · Response-budget limits (not just measurements).** PR-C names supported client configs, **max response bytes, latency/concurrency targets and a truncation-detection test**. If the full set breaks the unchanged default response, the run **stops and re-reviews an explicit API change** — compaction/paging is not relabelled "contract-preserving".
+- **C6 · Publication boundary (the real isolation boundary here — not CRM RLS).** Validate public fields and an **allowlist of URL schemes/hosts**; excluded or raw source fields (internal notes, private URLs, customer names) MUST NOT reach the generated module or the corpus. A spreadsheet export is untrusted input.
+- **C7 · Release baseline.** Because BUILDs sit behind the G1–G5 freeze, the before/after contract baseline is re-captured against the **actual post-G1–G5 release candidate**, not only today's deployed artifact.
+
+## 3. Acceptance criteria (frozen at P2 — all read the C4 expected-diff oracle)
 
 - **AC-01** `features_list` returns **exactly the IDs in the versioned manifest** (PR-A), with every manifest ID present and no ID outside it — reconciliation lists any missing/extra ID, duplicates fail. No "≥ target". *(Negative: an infra/internal/unknown-lifecycle row is absent.)*
 - **AC-02** Every served card's `free`/`growth` flags and any availability trace to a **provenance** (PT-A fact where one exists; otherwise the field is omitted, never asserted from a marketing claim); a planted hand edit fails `check:features`.
@@ -96,12 +106,12 @@ Grounded in memory (competitors hub: Zoho, HubSpot, Kylas, GoHighLevel, Salesfor
 
 ## 7. Chatbot KB & help content (owed by `customer_visible`)
 
-- **Chatbot KB (P3c):** this change is MCP-internal (it changes what AI assistants read, not a product screen), so no in-product capability is added. The KB note records that the MCP now serves the full claimed catalogue and that `features_list` is the source of truth for "what features does HelloGrowthCRM have"; the onboarding bot needs no new screen pointer. Recorded in `adapters.json → chatbot_sources` at build time.
+- **Chatbot KB (P3c):** this change is MCP-internal (it changes what AI assistants read, not a product screen), so no in-product capability is added. The KB note records that the MCP now serves the full claimed catalogue and that `features_list` is the **approved public catalogue** for "what features does HelloGrowthCRM have" — **not** the product's entitlement authority nor a complete inventory of everything implemented (Astra r2); the onboarding bot needs no new screen pointer. Recorded in `adapters.json → chatbot_sources` at build time.
 - **Help content:** none owed in-product; the "feature list" help article (if any references the MCP/llms surface) is checked for staleness in PR-C.
 
 ## 8. Smoke test (env: live MCP `mcp.hellogrowthcrm.com`, read-only; or local `npm run dev` for built PRs)
 
-1. ⭐ Call `features_list`. **Expected:** count ≥ the PR-A target (v9.9 claimed set), not 75. **(new)**
+1. ⭐ Call `features_list`. **Expected:** the served IDs equal the C4 expected-diff manifest exactly (no missing, no extra, no duplicate), not 75. **(new)**
 2. ⭐ Call `features_list` and filter to a vertical (e.g. "insurance"/"study abroad"). **Expected:** vertical cards present. **(new)**
 3. Call `features_get` for a legacy slug served today (e.g. `dashboard`). **Expected:** still resolves (no regression). *(regression, untouched-path)*
 4. ⭐ **Negative:** search `features_list` for an infra/internal feature on the do-not-publish list (e.g. "edge function runtime"). **Expected:** absent / `not_available`, never a fabricated card.
@@ -114,7 +124,7 @@ Grounded in memory (competitors hub: Zoho, HubSpot, Kylas, GoHighLevel, Salesfor
 ## 9. Founder decisions (genuinely the founder's — named, not made)
 
 - **D-SRC — source of the descriptions.** Two options: **(a)** generate the catalogue from the **v9.9 Product-Truth spreadsheet** directly (fast; the sheet already has titles/areas/descriptions for 567), pinned by sha256; or **(b)** wait for / request a **hellocrm feature-catalogue export** in the PT program (PT-A/B/C/D family) so app, website and MCP share one upstream source. Recommendation: **(a) now, migrate to (b) when the PT program ships a feature export** — it unblocks immediately without new upstream work. *Founder's call.*
-- **D-SCOPE — how wide.** On-website claimed set **~567** (recommended), all real customer-facing **~683**, or verticals-plus-top-gaps first **~150**. Recommendation: **~567**.
+- **D-SCOPE — how wide (a settled *prerequisite*, alongside D-SRC — Astra r2: the three are materially different publication contracts).** On-website claimed set **~567** (recommended), all real customer-facing **~683**, or verticals-plus-top-gaps first **~150**. The manifest (C3) cannot be frozen until this is chosen. Recommendation: **~567**.
 - **D-DEPLOY — release.** Even once built and green, public deploy waits on **G1–G5** and a founder release word. No deploy is requested by this plan.
 
 ## Review record
@@ -122,7 +132,7 @@ Grounded in memory (competitors hub: Zoho, HubSpot, Kylas, GoHighLevel, Salesfor
 - Reviewers (user-selectable): **Sol → Astra (second blind)** [default]. To change: `state.mjs set --reviewers a,b`.
 - _Sol (rev 1, plan `04355d60`):_ **REJECT.** Blockers: D-SRC undecided and no field-complete source proven (PR-A cannot be specified); AC-01 "≥ target" would pass duplicates/prohibited rows; "only added rows" unproven — need per-slug diff; ~567 cards need a measured response budget. Risks: marketing claim ≠ entitlement; "on website" filter is a weak publication boundary (fail-closed); re-pin timestamp ≠ fact freshness. Cut PR-D automation and the competitor-scan-as-gate.
 - _Fold (rev 2, accepted):_ D-SRC made a **precondition** of PR-A; PR-A now owes an **exact versioned ID manifest + field-level mapping + approver + fail-closed lifecycle**; AC-01 rewritten to exact-manifest with reconciliation; AC-04 rewritten to **per-slug before/after diff + alias-collision**; AC-06 added (response budget); PR-C gains a response budget + bad-but-green rollback; PR-D **de-automated** to a reviewed manual re-pin with overdue `/health`; competitor scan marked non-gating. Rejected: none.
-- _Astra (rev 2, blind):_ pending.
-- _Reconciliation:_ pending.
+- _Astra (rev 2, blind, plan `b5beb466`):_ **ACCEPT_WITH_CHANGES** — resolves Sol's r1 REJECT. Blockers (all accepted, folded into rev 3 §2a): availability/unknown-value contract (C1); withdrawal-survives-rollback (C2); exact-equality manifest validation (C3); one expected-diff oracle reconciling AC-01/AC-04/§5/smoke (C4); response-budget pass/fail limits (C5). Risks/missing folded: publication boundary + URL allowlist (C6); release-candidate baseline (C7); derive expiry from source-as-of; §7 "approved public catalogue" wording; D-SCOPE a prerequisite. Cut (accepted): competitor research out of BUILDs; speculative paging/compaction out of committed scope; stale "refresh job" label removed.
+- _Reconciliation:_ Sol REJECT → folded (rev 2) → Astra ACCEPT_WITH_CHANGES (resolves the REJECT). All Astra blockers accepted and folded into rev 3 §2a/§3/§7/§9; **none rejected.** Outstanding items are the three founder decisions (D-SRC, D-SCOPE, D-DEPLOY), which gate PR-A and are the founder's by design — not reviewer blockers. Plan is ready to freeze at P2; no BUILD starts until the founder settles D-SRC + D-SCOPE and G1–G5 clears.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
