@@ -1,4 +1,4 @@
-# Plan — MCP: serve the full publicly-claimed feature catalogue from a pinned Product-Truth feature export
+# Plan — MCP: serve the full publicly-claimed feature catalogue from a pinned Product-Truth feature export  *(rev 2 — folds Sol r1 REJECT: D-SRC is a precondition of PR-A; exact ID manifest; per-slug diff; response budget; fail-closed lifecycle; bad-but-green rollback; PR-D de-automated)*
 
 - **Plan id:** PLAN-HELLOG-0014 (allocated by `plan-id.mjs next` after PLAN-HELLOG-0013; `plan-id.mjs check` to be re-run after the branch is pushed — `next` could not fetch the trunk because the estate default remote name is `master` while this repo's trunk is `main`)
 - **Branch:** `plan/hellog-0014-mcp-feature-catalogue-from-product-truth` · **Repo:** MeruLocal/HelloGrowthCRMwebsite_MCP · **Trunk:** `main` (head `486f30d`, verified `origin/HEAD -> origin/main`)
@@ -24,11 +24,13 @@
 
 - [x] `docs/plans/2027-01-01-plan-hellog-0014-mcp-feature-catalogue-from-product-truth.md` — this plan
 
+**Precondition before any child BUILD (Sol r1):** **D-SRC is settled** and the chosen source is shown to contain a **field-complete, publication-approved** card for each ID in an **exact versioned ID manifest** — every field (title, category, summary, bullets, plan flags, availability, country scope, lifecycle, learn-more URL) present or explicitly null with a recorded null-handling rule and a named publication approver. PR-A is not specified until this holds.
+
 Child BUILD PRs, built later (each `Implements: PLAN-HELLOG-0014 (PR-x)`; paths to be verified on `main` at build time):
-- [ ] **PR-A — source & schema.** A feature-catalogue export contract (descriptive card: id, title, category, summary, bullets, plan flags, availability, learn-more URL, country scope, lifecycle) + JSON schema + a pinned sample under `test-data/product-truth/<version>/` (or a dedicated `test-data/feature-catalogue/`), sha256-pinned like PT-A. Source per Founder decision **D-SRC**.
+- [ ] **PR-A — source, schema & ID manifest.** A feature-catalogue export contract (card fields above) + JSON schema + an **exact versioned manifest of publishable IDs with explicit exclusions** + a **signed-off field-level mapping** from the source (null handling, provenance, approver) + a pinned sample under `test-data/feature-catalogue/<version>/`, sha256-pinned like PT-A. **Fail-closed:** any row with unknown/draft lifecycle or unknown scope is excluded, never published. Source per Founder decision **D-SRC**.
 - [ ] **PR-B — generator + reader + ratchet.** `scripts/build-feature-catalogue.mjs` (mirrors `build-product-truth.mjs`) → a generated module; a single reader; `check:features` wired into `verify`/`prepublishOnly`; literal-ratchet so a hand-typed card fails the build.
-- [ ] **PR-C — consume into the tools.** `features_list`/`features_get` (and the feature surfaces of `website-mirror.ts`) render from the generated catalogue; legacy slugs preserved; zero-result contract from HELLOG-0003 respected (`not_available` ≠ "no entry").
-- [ ] **PR-D — refresh job.** A scheduled/committed refresh (reviewed PR that re-pins a fresh export) so the catalogue cannot silently expire the way the PT-A pin did (`valid_until 2026-11-18`, expired); `/health` freshness surface extended to the feature catalogue.
+- [ ] **PR-C — consume into the tools.** `features_list`/`features_get` (and the feature surfaces of `website-mirror.ts`) render from the generated catalogue; **legacy slug/alias map with collision detection**; zero-result contract from HELLOG-0003 respected (`not_available` ≠ "no entry"). **Before committing PR-C, measure a response budget** — serialized `features_list` size, latency and any client truncation at the full set; if the unchanged tool shape cannot carry it, a **contract-preserving** option (compact fields behind the same schema, or opt-in paging that defaults to today's behaviour) is chosen and re-reviewed, never a silent contract change. Ship a **rollback for a bad-but-green pin** (revert to the previous pinned version without restoring retired claims).
+- [ ] **PR-D — reviewed manual re-pin + freshness (de-automated, Sol r1 CUT).** No scheduled automation initially: a **reviewed manual re-pin** PR plus `/health` reporting **source-as-of, expiry and overdue** behaviour for the feature catalogue, so staleness is visible and fails loud. (Does not repair the other 12 stale mirrors — those stay on their own tracks.)
 - [ ] tests: one per acceptance criterion; contract baseline before/after.
 
 ## 0b. What we already know (G4)
@@ -69,11 +71,12 @@ Explicitly **out of scope:** prices and money copy (PT-B); tool transport/schema
 
 ## 3. Acceptance criteria (frozen at P2)
 
-- **AC-01** `features_list` returns ≥ the reconciled claimed-feature target (v9.9 on-website set; exact number set in PR-A against the then-current export), not 75. *(Negative: an infra/internal row from the "do-not-publish" set is absent.)*
-- **AC-02** Every served card's `free`/`growth` flags and any availability trace to the pin; a planted hand edit fails `check:features`.
-- **AC-03** Vertical/industry features are represented: served vertical count rises from the 2026-12-24 ~20% toward parity with the claimed vertical set (exact target in PR-A).
-- **AC-04** No tool name/schema/field removed or renamed; the before/after contract baseline of `tools/list` and `features_list` shape is identical except added rows. *(Regression on an untouched tool: `pricing_get_plans` output byte-identical.)*
-- **AC-05** `/health` reports a feature-catalogue freshness stamp, and it advances after a refresh re-pin.
+- **AC-01** `features_list` returns **exactly the IDs in the versioned manifest** (PR-A), with every manifest ID present and no ID outside it — reconciliation lists any missing/extra ID, duplicates fail. No "≥ target". *(Negative: an infra/internal/unknown-lifecycle row is absent.)*
+- **AC-02** Every served card's `free`/`growth` flags and any availability trace to a **provenance** (PT-A fact where one exists; otherwise the field is omitted, never asserted from a marketing claim); a planted hand edit fails `check:features`.
+- **AC-03** Vertical/industry features are represented: served vertical count rises from the 2026-12-24 ~20% toward the manifest's vertical set (exact target in PR-A).
+- **AC-04** **Per-slug before/after diff for every existing slug:** no existing card's slug, title, category, URL or `features_get` result changes unless the diff lists it as an intended, reviewed change; no slug/alias collision; `tools/list` and `features_list` response *shape* unchanged except added rows. *(Regression: `pricing_get_plans` output byte-identical.)*
+- **AC-05** `/health` reports feature-catalogue **source-as-of, expiry and overdue**; the stamp advances after a re-pin and reads `overdue` past expiry.
+- **AC-06** Measured `features_list` response budget recorded (serialized bytes, latency) and the unchanged API shown to carry the full set, or the contract-preserving fallback proven.
 
 ## 4. Blast radius & caller inventory
 
@@ -89,6 +92,7 @@ Capture the deployed artifact's `initialize`, `tools/list` (with schemas) and a 
 Grounded in memory (competitors hub: Zoho, HubSpot, Kylas, GoHighLevel, Salesforce) and to be confirmed on both engines (Astra + one WebSearch agent per competitor) at build time:
 - The differentiator here is **machine-readable completeness**: whether rivals expose a full, current feature surface to LLMs (MCP server / `llms.txt` / structured feature pages). HubSpot and Zoho publish extensive structured feature/docs pages that LLMs ingest; few expose a dedicated MCP. HelloGrowthCRM already *has* an MCP — the gap is that it under-serves our own catalogue, so a rival's richer HTML can out-rank our thinner machine surface in AI answers.
 - **Honest position:** we are *ahead* on having an MCP at all, *behind* on catalogue completeness versus the big players' structured docs. This plan closes the completeness gap. *(Two-engine verification owed in the first BUILD that touches positioning copy.)*
+- **Sol r1 note:** the competitor scan is context, not a gate — it does **not** establish catalogue correctness or release safety, which AC-01/AC-04 and the field-mapping do.
 
 ## 7. Chatbot KB & help content (owed by `customer_visible`)
 
@@ -116,8 +120,8 @@ Grounded in memory (competitors hub: Zoho, HubSpot, Kylas, GoHighLevel, Salesfor
 ## Review record
 
 - Reviewers (user-selectable): **Sol → Astra (second blind)** [default]. To change: `state.mjs set --reviewers a,b`.
-- _Sol (rev 1):_ pending.
-- _Fold:_ pending.
+- _Sol (rev 1, plan `04355d60`):_ **REJECT.** Blockers: D-SRC undecided and no field-complete source proven (PR-A cannot be specified); AC-01 "≥ target" would pass duplicates/prohibited rows; "only added rows" unproven — need per-slug diff; ~567 cards need a measured response budget. Risks: marketing claim ≠ entitlement; "on website" filter is a weak publication boundary (fail-closed); re-pin timestamp ≠ fact freshness. Cut PR-D automation and the competitor-scan-as-gate.
+- _Fold (rev 2, accepted):_ D-SRC made a **precondition** of PR-A; PR-A now owes an **exact versioned ID manifest + field-level mapping + approver + fail-closed lifecycle**; AC-01 rewritten to exact-manifest with reconciliation; AC-04 rewritten to **per-slug before/after diff + alias-collision**; AC-06 added (response budget); PR-C gains a response budget + bad-but-green rollback; PR-D **de-automated** to a reviewed manual re-pin with overdue `/health`; competitor scan marked non-gating. Rejected: none.
 - _Astra (rev 2, blind):_ pending.
 - _Reconciliation:_ pending.
 
